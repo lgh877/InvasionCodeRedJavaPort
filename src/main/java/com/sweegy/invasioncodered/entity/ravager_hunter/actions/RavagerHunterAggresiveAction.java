@@ -22,11 +22,11 @@ public class RavagerHunterAggresiveAction {
                 double yDiff = target.getY() - mob.getY();
                 double minDist = (mob.getBbWidth() + target.getBbWidth())/2;
                 boolean yVailid = yDiff < mob.getBbHeight() && yDiff > -target.getBbHeight();
-                mob.blockAfterMelee = mob.getRandom().nextFloat() > 0.9f;
-                if(flatDist < minDist + mob.getBbWidth() * 2 && yVailid){
+                mob.blockAfterMelee = mob.getRandom().nextFloat() > 0.95f;
+                if(flatDist < minDist + mob.getBbWidth() * 2.5 && yVailid){
                     mob.doHurtTarget(target);
                     mob.swing(InteractionHand.MAIN_HAND);
-                    mob.blockAfterMelee = mob.getRandom().nextFloat() > 0.7f;
+                    mob.blockAfterMelee = mob.getRandom().nextFloat() > 0.85f;
                 }else if(!yVailid || flatDist > minDist + mob.getBbWidth() * 12){
                     mob.setActionState(RavagerHunterAnimationIndex.anims_bowwalk);
                     mob.equipBow();

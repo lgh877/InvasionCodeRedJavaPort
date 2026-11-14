@@ -2,8 +2,11 @@ package com.sweegy.invasioncodered.entity.stonecutterman.actions;
 
 import com.sweegy.invasioncodered.client.model.animations.indices.StoneCutterManAnimationIndex;
 import com.sweegy.invasioncodered.entity.stonecutterman.StoneCutterManEntity;
+import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModParticleTypes;
 import com.sweegy.invasioncodered.util.EntityUtil;
+import com.sweegy.invasioncodered.util.ServerLevelRelatedUtils;
 import com.sweegy.invasioncodered.util.math.VectorHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -63,6 +66,11 @@ public class StoneCutterManJumpAction {
             launch(mob);
             applyJumpRoar(mob);
             mob.actionProgress = 1;
+            ServerLevelRelatedUtils.sendParticles(
+                    (ServerLevel) world,
+                    InvasioncoderedsweegyportModParticleTypes.STONE_CUTTER_LAND.get(),
+                    mob.getX(), mob.getY() + 0.2, mob.getZ(),
+                    50, 0,0, 0, 1);
             return;
         }
 

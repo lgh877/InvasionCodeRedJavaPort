@@ -2,6 +2,7 @@ package com.sweegy.invasioncodered.entity.stonecutterman.actions;
 
 import com.sweegy.invasioncodered.client.model.animations.indices.StoneCutterManAnimationIndex;
 import com.sweegy.invasioncodered.entity.stonecutterman.StoneCutterManEntity;
+import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModParticleTypes;
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModSounds;
 import com.sweegy.invasioncodered.util.math.VectorHelper;
 import net.minecraft.core.BlockPos;
@@ -132,7 +133,7 @@ public class StoneCutterManRamMode1Action {
         double width = mob.getBbWidth();
 
         serverLevel.sendParticles(
-                ParticleTypes.CAMPFIRE_COSY_SMOKE,
+                InvasioncoderedsweegyportModParticleTypes.BLACK_SMOKE.get(),
                 mob.getX(),
                 mob.getEyeY(),
                 mob.getZ(),

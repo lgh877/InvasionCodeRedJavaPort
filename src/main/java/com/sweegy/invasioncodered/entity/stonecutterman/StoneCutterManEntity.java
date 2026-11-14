@@ -8,10 +8,11 @@ import com.sweegy.invasioncodered.entity.ai.DoNothingGoal;
 import com.sweegy.invasioncodered.entity.ai.RecentAttackerTracker;
 import com.sweegy.invasioncodered.entity.ai.actions.ActionCommand;
 import com.sweegy.invasioncodered.entity.cuccita.CuccitaEntity;
+import com.sweegy.invasioncodered.entity.cuccita.CuccitaTamedEntity;
 import com.sweegy.invasioncodered.entity.stonecutterman.actions.StoneCutterManActionSelector;
 import com.sweegy.invasioncodered.entity.stonecutterman.actions.StoneCutterManActions;
 import com.sweegy.invasioncodered.entity.stonecutterman.control.StoneCutterManBodyRotationControl;
-import com.sweegy.invasioncodered.entity.stonecutterman.control.StoneCutterManMoveControl;
+import com.sweegy.invasioncodered.entity.control.movecontrol.SpeedySlowRotMoveControl;
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModEntities;
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModSounds;
 import com.sweegy.invasioncodered.interfaces.FadingOutAnimation;
@@ -75,7 +76,7 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
     private EntityModelCache animCache;
     private ActionCommand<StoneCutterManEntity> currentAction;
     public ArrayList<FadingOutAnimation> fadingAnims = new ArrayList<FadingOutAnimation>();
-    public StoneCutterManMoveControl stoneCutterManMoveControl;
+    public SpeedySlowRotMoveControl stoneCutterManMoveControl;
 
     public StoneCutterManEntity(PlayMessages.SpawnEntity packet, Level world) {
         this(InvasioncoderedsweegyportModEntities.STONE_CUTTER_MAN.get(), world);
@@ -89,7 +90,7 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
         setNoAi(false);
         setPersistenceRequired();
         setMaxUpStep(1.1f);
-        stoneCutterManMoveControl = new StoneCutterManMoveControl(this);
+        stoneCutterManMoveControl = new SpeedySlowRotMoveControl(this);
         moveControl = stoneCutterManMoveControl;
     }
 
@@ -410,7 +411,7 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
 //			return this.getTeam() == null && p_32665_.getTeam() == null;
 //		}
         else {
-            return p_32665_ instanceof CuccitaEntity;
+            return (p_32665_ instanceof CuccitaEntity) || (p_32665_ instanceof CuccitaTamedEntity);
         }
     }
 

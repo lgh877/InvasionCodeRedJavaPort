@@ -1,6 +1,7 @@
 package com.sweegy.invasioncodered.entity.stonecutterman.actions;
 
 import com.sweegy.invasioncodered.entity.stonecutterman.StoneCutterManEntity;
+import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModParticleTypes;
 import com.sweegy.invasioncodered.util.ServerLevelRelatedUtils;
 import com.sweegy.invasioncodered.util.math.VectorHelper;
 import net.minecraft.core.particles.ParticleTypes;
@@ -24,7 +25,7 @@ public class StoneCutterManKnockedAction {
             mob.push(lookVec.x, 0, lookVec.z);
             ServerLevelRelatedUtils.sendParticles(
                     (ServerLevel) world,
-                    ParticleTypes.CAMPFIRE_COSY_SMOKE,
+                    InvasioncoderedsweegyportModParticleTypes.STONE_CUTTER_MAN_SIDE_STEP.get(),
                     mob.getX(), mob.getEyeY(), mob.getZ(),
                     1, 0,0, 0, 0);
         } else {

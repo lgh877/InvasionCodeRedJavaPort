@@ -8,7 +8,7 @@ import net.minecraft.world.phys.Vec2;
 
 public class RavagerHunterBowActiveAction {
     public static void execute(LevelAccessor world, RavagerHunterEntity mob, double x, double y, double z) {
-        if((mob.tickCount & 15) == 0 && mob.getRandom().nextBoolean()){
+        if((mob.tickCount & 31) == 0 && mob.getRandom().nextFloat()>0.3){
             LivingEntity target = mob.getTarget();
             if(target != null && target.isAlive()){
                 double flatDist = new Vec2((float) (target.getX() - mob.getX()), (float) (target.getZ() - mob.getZ())).length();

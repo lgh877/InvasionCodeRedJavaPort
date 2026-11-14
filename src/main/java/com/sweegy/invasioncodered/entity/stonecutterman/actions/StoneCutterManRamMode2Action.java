@@ -2,9 +2,11 @@ package com.sweegy.invasioncodered.entity.stonecutterman.actions;
 
 import com.sweegy.invasioncodered.client.model.animations.indices.StoneCutterManAnimationIndex;
 import com.sweegy.invasioncodered.entity.stonecutterman.StoneCutterManEntity;
+import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModParticleTypes;
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModSounds;
 import com.sweegy.invasioncodered.util.math.VectorHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -62,6 +64,19 @@ public class StoneCutterManRamMode2Action {
                     mob.level().destroyBlock(blockpos, true, mob);
                 }
             }
+        double width = mob.getBbWidth();
+
+        ((ServerLevel)mob.level()).sendParticles(
+                InvasioncoderedsweegyportModParticleTypes.BLACK_SMOKE.get(),
+                mob.getX(),
+                mob.getEyeY(),
+                mob.getZ(),
+                3,
+                width * 0.5D,
+                width * 0.25D,
+                width * 0.5D,
+                0.01D
+        );
 
         for (LivingEntity target : targets) {
             target.invulnerableTime = 0;

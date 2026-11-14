@@ -2,11 +2,14 @@ package com.sweegy.invasioncodered.entity.stonecutterman.actions;
 
 import com.sweegy.invasioncodered.client.model.animations.indices.StoneCutterManAnimationIndex;
 import com.sweegy.invasioncodered.entity.stonecutterman.StoneCutterManEntity;
+import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModParticleTypes;
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModSounds;
 import com.sweegy.invasioncodered.util.EntityUtil;
+import com.sweegy.invasioncodered.util.ServerLevelRelatedUtils;
 import com.sweegy.invasioncodered.util.math.RotatableHitbox;
 import com.sweegy.invasioncodered.util.math.VectorHelper;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -29,9 +32,19 @@ public class StoneCutterManMeleeSpamAction {
             if((actionTicks & 1) == 0) mob.playSound(InvasioncoderedsweegyportModSounds.STONECUTTERMAN_ATTACK.get());
             attack(world, mob, x, y, z);
             Entity target = mob.getTarget();
+
             if (target != null) {
                 EntityUtil.lookAt(mob, target.getEyePosition(), 60);
             }
+            Vec3 flatLookVecRotated =
+                    VectorHelper.calculateFlatViewVector(mob.yBodyRot+90);
+            ServerLevelRelatedUtils.sendParticles(
+                    (ServerLevel) world,
+                    InvasioncoderedsweegyportModParticleTypes.SLICE.get(),
+                    mob.getX() + flatLookVecRotated.x() * mob.getBbWidth() * 0.5,
+                    mob.getEyeY(),
+                    mob.getZ() + flatLookVecRotated.z() * mob.getBbWidth() * 0.5,
+                    1, 0,0, 0, 0);
             Vec3 flatLookVec =
                     VectorHelper.calculateFlatViewVector(mob.yBodyRot)
                             .scale(mob.getAttributeValue(Attributes.MOVEMENT_SPEED) * 5);
@@ -40,34 +53,6 @@ public class StoneCutterManMeleeSpamAction {
                 mob.setInAction(false);
                 mob.setActionState(0);
             }
-//            int processedActionTicks = (actionTicks & 3);
-//            if (processedActionTicks == 0) {
-//                Entity target = mob.getTarget();
-//                if (target != null) {
-//                    EntityUtil.lookAt(mob, target.getEyePosition(), 60);
-//                }
-//                Vec3 flatLookVec =
-//                        VectorHelper.calculateFlatViewVector(mob.yBodyRot)
-//                                .scale(mob.getAttributeValue(Attributes.MOVEMENT_SPEED) * 5);
-//                mob.setDeltaMovement(flatLookVec.x, mob.getDeltaMovement().y(), flatLookVec.z);
-//            } else if (processedActionTicks == 1) {
-//                attack(world, mob, x, y, z);
-//            } else if (processedActionTicks == 2) {
-//                Entity target = mob.getTarget();
-//                if (target != null) {
-//                    EntityUtil.lookAt(mob, target.getEyePosition(), 60);
-//                }
-//                Vec3 flatLookVec =
-//                        VectorHelper.calculateFlatViewVector(mob.yBodyRot)
-//                                .scale(mob.getAttributeValue(Attributes.MOVEMENT_SPEED) * 5);
-//                mob.setDeltaMovement(flatLookVec.x, mob.getDeltaMovement().y(), flatLookVec.z);
-//            } else {
-//                attack(world, mob, x, y, z);
-//                if (mob.spamComboCount++ > 6 || mob.spamComboSucceedCount > 3) {
-//                    mob.setInAction(false);
-//                    mob.setActionState(0);
-//                }
-//            }
         }
     }
 

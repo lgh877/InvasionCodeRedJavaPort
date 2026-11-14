@@ -20,5 +20,6 @@ public class InvasioncoderedsweegyportModEntityRenderers {
 		event.registerEntityRenderer(InvasioncoderedsweegyportModEntities.STONE_CUTTER_MAN.get(), StoneCutterManRenderer::new);
 		event.registerEntityRenderer(InvasioncoderedsweegyportModEntities.RAVAGER_HUNTER.get(), RavagerHunterRenderer::new);
 		event.registerEntityRenderer(InvasioncoderedsweegyportModEntities.CUCCITA.get(), CuccitaRenderer::new);
-	}
+        event.registerEntityRenderer(InvasioncoderedsweegyportModEntities.CUCCITA_TAMED.get(), CuccitaTamedRenderer::new);
+    }
 }

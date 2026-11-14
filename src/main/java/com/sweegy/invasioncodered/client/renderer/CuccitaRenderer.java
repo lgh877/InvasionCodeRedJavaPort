@@ -2,7 +2,6 @@ package com.sweegy.invasioncodered.client.renderer;
 
 import com.sweegy.invasioncodered.client.model.CuccitaAnimatedModel;
 import com.sweegy.invasioncodered.client.model.unprocessed.ModelCuccita;
-import com.sweegy.invasioncodered.client.model.unprocessed.ModelRavagerHunter;
 import com.sweegy.invasioncodered.entity.cuccita.CuccitaEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;

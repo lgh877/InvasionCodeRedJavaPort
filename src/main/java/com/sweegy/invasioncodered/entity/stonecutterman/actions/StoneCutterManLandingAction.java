@@ -1,8 +1,12 @@
 package com.sweegy.invasioncodered.entity.stonecutterman.actions;
 import com.sweegy.invasioncodered.entity.stonecutterman.StoneCutterManEntity;
+import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModParticleTypes;
+import com.sweegy.invasioncodered.util.ServerLevelRelatedUtils;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -11,10 +15,7 @@ import java.util.List;
 
 public class StoneCutterManLandingAction {
 
-    private static final int LANDING_DURATION = 6;
-
-    private static final double ATTACK_RADIUS = 1.0D;
-    private static final float ATTACK_DAMAGE = 23.0F;
+    private static final int LANDING_DURATION = 14;
 
     public static void execute(
             LevelAccessor world,
@@ -26,7 +27,7 @@ public class StoneCutterManLandingAction {
         if (actionTicks == 0) {
             mob.setInAction(true);
             mob.setStopLegAnim(true);
-            mob.setAnimSpeed(3);
+            mob.setAnimSpeed(1);
 
             mob.addEffect(new MobEffectInstance(
                     MobEffects.DAMAGE_RESISTANCE,
@@ -49,16 +50,23 @@ public class StoneCutterManLandingAction {
 
         if (actionTicks < LANDING_DURATION) {
             attack(mob);
+            ServerLevelRelatedUtils.sendParticles(
+                    (ServerLevel) world,
+                    InvasioncoderedsweegyportModParticleTypes.STONE_CUTTER_LAND.get(),
+                    mob.getX(), mob.getEyeY(), mob.getZ(),
+                    30, 0,0, 0, 1);
         } else {
             finish(mob);
         }
     }
 
     private static void attack(StoneCutterManEntity mob) {
+        float attackDamage =
+                (float) mob.getAttributeValue(Attributes.ATTACK_DAMAGE) * mob.getDamageMultiplier();
         AABB area = mob.getBoundingBox().inflate(
-                ATTACK_RADIUS,
+                mob.getBbWidth() * 2,
                 0.25D,
-                ATTACK_RADIUS
+                mob.getBbWidth() * 2
         );
 
         List<LivingEntity> targets =
@@ -73,16 +81,15 @@ public class StoneCutterManLandingAction {
             double dz = target.getZ() - mob.getZ();
 
             if (dx * dx + dz * dz
-                    > ATTACK_RADIUS * ATTACK_RADIUS) {
+                    > mob.getBbWidth() * 2 * mob.getBbWidth() * 2) {
                 continue;
             }
 
-            // 원본의 damage_per_tick 동작에 가깝게 처리
             target.invulnerableTime = 0;
 
             target.hurt(
                     mob.damageSources().mobAttack(mob),
-                    ATTACK_DAMAGE
+                    attackDamage
             );
         }
     }

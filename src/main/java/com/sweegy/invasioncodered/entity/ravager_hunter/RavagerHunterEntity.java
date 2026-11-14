@@ -5,6 +5,7 @@ import com.sweegy.invasioncodered.config.InvasionCodeRedConfig;
 import com.sweegy.invasioncodered.entity.ai.DoNothingGoal;
 import com.sweegy.invasioncodered.entity.ai.actions.ActionCommand;
 import com.sweegy.invasioncodered.entity.cuccita.CuccitaEntity;
+import com.sweegy.invasioncodered.entity.cuccita.CuccitaTamedEntity;
 import com.sweegy.invasioncodered.entity.ravager_hunter.actions.RavagerHunterActions;
 import com.sweegy.invasioncodered.entity.ravager_hunter.actions.RavagerHunterPursuitGoal;
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModSounds;
@@ -52,7 +53,6 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
     private static final EntityDataAccessor<Boolean> DATA_IN_ACTION = SynchedEntityData.defineId(RavagerHunterEntity.class, EntityDataSerializers.BOOLEAN);
 
     public int actionTicks, actionProgress;
-    public int rangedCooldown;
 
     public int armAnimAmpO = 0, armAnimAmp = 0, legAnimAmpO = 0, legAnimAmp = 0, nextBlockDuration;
 
@@ -128,8 +128,6 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
         if (!cuccitaSpawned && (tickCount == 1 || (tickCount & 15) == 0)) {
             spawnLeashedCuccita();
         }
-
-        if (rangedCooldown > 0) rangedCooldown--;
 
         if (getActionState() != 0) {
             if(currentAction != null) {
@@ -247,8 +245,6 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
 
     public void equipBow(){
         ItemStack bow = new ItemStack(Items.BOW);
-        bow.enchant(Enchantments.POWER_ARROWS, 3);
-        bow.enchant(Enchantments.PUNCH_ARROWS, 1);
         setItemSlot(EquipmentSlot.MAINHAND, bow);
     }
 
@@ -332,7 +328,7 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
 //			return this.getTeam() == null && p_32665_.getTeam() == null;
 //		}
         else {
-            return p_32665_ instanceof CuccitaEntity;
+            return (p_32665_ instanceof CuccitaEntity) || (p_32665_ instanceof CuccitaTamedEntity);
         }
     }
 

@@ -17,7 +17,11 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -30,9 +34,12 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.decoration.LeashFenceKnotEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.network.PlayMessages;
 
 import javax.annotation.Nullable;
@@ -126,8 +133,81 @@ public class CuccitaEntity extends Monster implements TraceableEntity, IUsingSim
         if (sourceEntity != null && isAlliedTo(sourceEntity)) {
             return false;
         }
-        super.tickLeash();
         return super.hurt(source, amount);
+    }
+
+    private static final float TAME_SUCCESS_CHANCE = 0.2F;
+
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!stack.is(Items.IRON_INGOT)) {
+            return super.mobInteract(player, hand);
+        }
+
+        if (level().isClientSide()) {
+            return InteractionResult.SUCCESS;
+        }
+
+        if (!(level() instanceof ServerLevel server)) {
+            return InteractionResult.PASS;
+        }
+
+        // One ingot is consumed per attempt, as in the previous Cuccita taming logic.
+        if (!player.getAbilities().instabuild) {
+            stack.shrink(1);
+        }
+        if (getRandom().nextFloat() >= TAME_SUCCESS_CHANCE) {
+            server.broadcastEntityEvent(this, (byte) 6);
+            return InteractionResult.CONSUME;
+        }
+
+        CuccitaTamedEntity tamed = InvasioncoderedsweegyportModEntities.CUCCITA_TAMED.get().create(server);
+        if (tamed == null) {
+            return InteractionResult.CONSUME;
+        }
+
+        tamed.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
+        tamed.yBodyRot = yBodyRot;
+        tamed.yHeadRot = yHeadRot;
+        tamed.setDeltaMovement(getDeltaMovement());
+        tamed.setCustomName(getCustomName());
+        tamed.setCustomNameVisible(isCustomNameVisible());
+        tamed.setSilent(isSilent());
+        tamed.setNoAi(isNoAi());
+        for (String tag : getTags()) {
+            tamed.addTag(tag);
+        }
+        for (MobEffectInstance effect : getActiveEffects()) {
+            tamed.addEffect(new MobEffectInstance(effect));
+        }
+
+        // The Forge taming event requires an Animal, so fire it for the new type.
+        if (ForgeEventFactory.onAnimalTame(tamed, player)) {
+            server.broadcastEntityEvent(this, (byte) 6);
+            return InteractionResult.CONSUME;
+        }
+
+        tamed.tame(player);
+        tamed.setOrderedToSit(false);
+        tamed.setHealth(tamed.getMaxHealth());
+        tamed.setPersistenceRequired();
+        tamed.inheritLeash(getLeashHolder(), pendingLeashHolderUUID, pendingLeashFencePos);
+
+        if (!server.addFreshEntity(tamed)) {
+            server.broadcastEntityEvent(this, (byte) 6);
+            return InteractionResult.CONSUME;
+        }
+
+        // The old monster is replaced only after the new tameable has been spawned.
+        if (isLeashed()) {
+            dropLeash(true, false);
+        }
+        pendingLeashHolderUUID = null;
+        pendingLeashFencePos = null;
+        discard();
+        server.broadcastEntityEvent(tamed, (byte) 7);
+        return InteractionResult.CONSUME;
     }
 
     @Override
@@ -138,7 +218,6 @@ public class CuccitaEntity extends Monster implements TraceableEntity, IUsingSim
         }
     }
 
-    /** Reconnect without invoking PathfinderMob's vanilla 10-block leash logic. */
     private void restoreExtendedLeash(ServerLevel server) {
         if (pendingLeashHolderUUID != null) {
             Entity found = server.getEntity(pendingLeashHolderUUID);
@@ -166,9 +245,9 @@ public class CuccitaEntity extends Monster implements TraceableEntity, IUsingSim
         }
     }
 
-    private static final float LEASH_FOLLOW_DISTANCE = 20.0F;
-    private static final float LEASH_PULL_DISTANCE = 20.0F;
-    private static final float LEASH_BREAK_DISTANCE = 50;
+    private static final float LEASH_FOLLOW_DISTANCE = 10.0F;
+    private static final float LEASH_PULL_DISTANCE = 10.0F;
+    private static final float LEASH_BREAK_DISTANCE = 30;
 
     @Override
     protected void tickLeash() {
@@ -181,15 +260,12 @@ public class CuccitaEntity extends Monster implements TraceableEntity, IUsingSim
         }
 
         if (holder == null) {
-            // No leash, or its saved holder has not loaded yet.
-            // In either case do NOT call dropLeash().
             if (pendingLeashHolderUUID == null && pendingLeashFencePos == null) {
                 clearRestriction();
             }
             return;
         }
 
-        // An actual attached leash supersedes any saved pending leash.
         pendingLeashHolderUUID = null;
         pendingLeashFencePos = null;
 
@@ -209,7 +285,6 @@ public class CuccitaEntity extends Monster implements TraceableEntity, IUsingSim
             return;
         }
 
-        // Keep the user's combat-target condition unchanged.
         if (distance > LEASH_FOLLOW_DISTANCE
                 && (getTarget() == null || !getTarget().isAlive())) {
             if ((tickCount & 3) == 0) {

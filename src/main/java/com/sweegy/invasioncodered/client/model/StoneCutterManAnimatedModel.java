@@ -89,7 +89,7 @@ public class StoneCutterManAnimatedModel extends ModelStonecutterMan<StoneCutter
 
     @Override
     public void setupAnim(StoneCutterManEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        int currentStep = (int) (ageInTicks * InvasionCodeRedConfig.GASHSLIT_ANIM_FRAME.get() * 0.05f);
+        int currentStep = (int) (ageInTicks * InvasionCodeRedConfig.STONE_CUTTER_MAN_ANIM_FRAME.get() * 0.05f);
 
         EntityModelCache cache = entity.getAnimCache();
         if (!cache.canReuse(currentStep)) {
