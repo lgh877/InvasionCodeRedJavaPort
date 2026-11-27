@@ -16,7 +16,7 @@
     "hidden": false
   },
   "criteria": {
-    "invasioncodered:gashslit": {
+    "kill_gashslit": {
       "conditions": {
         "entity": [
           {

@@ -17,9 +17,10 @@ public class InvasioncoderedsweegyportModEntityRenderers {
 		event.registerEntityRenderer(InvasioncoderedsweegyportModEntities.GASHSLIT_SLASH_BIG_PROJECTILE.get(), GashslitSlashBigProjectileRenderer::new);
 		event.registerEntityRenderer(InvasioncoderedsweegyportModEntities.GASHSLIT_DRAGON.get(), GashslitDragonRenderer::new);
 		event.registerEntityRenderer(InvasioncoderedsweegyportModEntities.DAMAGE_CONFIGURABLE_SMALL_FIREBALL.get(), ThrownItemRenderer::new);
-		event.registerEntityRenderer(InvasioncoderedsweegyportModEntities.STONE_CUTTER_MAN.get(), StoneCutterManRenderer::new);
+		event.registerEntityRenderer(InvasioncoderedsweegyportModEntities.STONECUTTER_MAN.get(), StoneCutterManRenderer::new);
 		event.registerEntityRenderer(InvasioncoderedsweegyportModEntities.RAVAGER_HUNTER.get(), RavagerHunterRenderer::new);
 		event.registerEntityRenderer(InvasioncoderedsweegyportModEntities.CUCCITA.get(), CuccitaRenderer::new);
         event.registerEntityRenderer(InvasioncoderedsweegyportModEntities.CUCCITA_TAMED.get(), CuccitaTamedRenderer::new);
+        event.registerEntityRenderer(InvasioncoderedsweegyportModEntities.GASHSLIT_DRAGON_TAMED.get(), GashslitDragonTamedRenderer::new);
     }
 }

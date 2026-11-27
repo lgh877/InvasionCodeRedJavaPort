@@ -136,7 +136,6 @@ public class GashslitAnimatedModel extends ModelGashslit<GashslitEntity> impleme
         EntityModelCache cache = entity.getAnimCache();
         if (!cache.canReuse(currentStep)) {
             animator.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-            trueHead.resetPose();
             if (entity.isCelebrating()) {
                 float t = ageInTicks / 30.0f;
                 this.head.x += Mth.sin(t * 10.0f);
@@ -156,11 +155,11 @@ public class GashslitAnimatedModel extends ModelGashslit<GashslitEntity> impleme
                 this.leftLeg.xRot = -1.4137167F;
                 this.leftLeg.yRot = -((float)Math.PI / 10F);
             }
-            super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
             cache.capture(allPartsFlat);
             cache.markCaptured(currentStep);
         } else {
             cache.apply(allPartsFlat);
         }
+        super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
     }
 }

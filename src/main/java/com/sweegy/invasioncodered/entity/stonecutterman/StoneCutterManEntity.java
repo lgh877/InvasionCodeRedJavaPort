@@ -3,8 +3,8 @@ package com.sweegy.invasioncodered.entity.stonecutterman;
 import com.sweegy.invasioncodered.client.model.animations.indices.GashslitAnimationIndex;
 import com.sweegy.invasioncodered.client.model.animations.indices.StoneCutterManAnimationIndex;
 import com.sweegy.invasioncodered.config.InvasionCodeRedConfig;
-import com.sweegy.invasioncodered.entity.ai.AvoidTargetGoal;
-import com.sweegy.invasioncodered.entity.ai.DoNothingGoal;
+import com.sweegy.invasioncodered.entity.ai.goals.AvoidTargetGoal;
+import com.sweegy.invasioncodered.entity.ai.goals.DoNothingGoal;
 import com.sweegy.invasioncodered.entity.ai.RecentAttackerTracker;
 import com.sweegy.invasioncodered.entity.ai.actions.ActionCommand;
 import com.sweegy.invasioncodered.entity.cuccita.CuccitaEntity;
@@ -79,7 +79,7 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
     public SpeedySlowRotMoveControl stoneCutterManMoveControl;
 
     public StoneCutterManEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(InvasioncoderedsweegyportModEntities.STONE_CUTTER_MAN.get(), world);
+        this(InvasioncoderedsweegyportModEntities.STONECUTTER_MAN.get(), world);
     }
 
     public StoneCutterManEntity(EntityType<StoneCutterManEntity> type, Level world) {

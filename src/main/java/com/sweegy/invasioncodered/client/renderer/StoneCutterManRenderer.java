@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 public class StoneCutterManRenderer extends MobRenderer<StoneCutterManEntity, StoneCutterManAnimatedModel> {
     private static final ResourceLocation entityTexture = ResourceLocation.tryParse("invasioncodered:textures/entities/stonecutterman_saw1.png");
     private static final ResourceLocation entityTexture2 = ResourceLocation.tryParse("invasioncodered:textures/entities/stonecutterman_saw2.png");
+    private static final ResourceLocation death = ResourceLocation.tryParse("invasioncodered:textures/entities/stonecutterman_death.png");
 
     public StoneCutterManRenderer(EntityRendererProvider.Context context) {
         super(context, new StoneCutterManAnimatedModel(context.bakeLayer(ModelStonecutterMan.LAYER_LOCATION)), 0.5f);
@@ -27,6 +28,7 @@ public class StoneCutterManRenderer extends MobRenderer<StoneCutterManEntity, St
 
     @Override
     public ResourceLocation getTextureLocation(StoneCutterManEntity entity) {
+        if(entity.isInDeathAction()) return death;
         return ((entity.tickCount / 2) & 1) == 0 ? entityTexture : entityTexture2;
     }
 }

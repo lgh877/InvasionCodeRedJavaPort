@@ -20,6 +20,7 @@ public class InvasioncoderedsweegyportModItems {
     public static final RegistryObject<Item> ROSE_DIAMOND_SWORD;
     public static final RegistryObject<Item> ICR_TAB_ITEM;
     public static final RegistryObject<Item> GASHSLIT_DRAGON_SPAWN_EGG;
+    public static final RegistryObject<Item> GASHSLIT_DRAGON_TAMED_SPAWN_EGG;
     public static final RegistryObject<Item> GASH_INGOT;
     public static final RegistryObject<Item> GASH_UPGRADE_SMITHING_TEMPLATE;
     public static final RegistryObject<Item> CURSED_ARMOR_HELMET;
@@ -29,6 +30,8 @@ public class InvasioncoderedsweegyportModItems {
     public static final RegistryObject<Item> RED_COIN;
     public static final RegistryObject<Item> STONE_CUTTER_MAN_SPAWN_EGG;
     public static final RegistryObject<Item> RAVAGER_HUNTER_SPAWN_EGG;
+    public static final RegistryObject<Item> CUCCITA_SPAWN_EGG;
+    public static final RegistryObject<Item> CUCCITA_TAMED_SPAWN_EGG;
 
     static {
         GASHSLIT_SPAWN_EGG = REGISTRY.register("gashslit_spawn_egg", () -> new ForgeSpawnEggItem(InvasioncoderedsweegyportModEntities.GASHSLIT, -1, -1, new Item.Properties()) {
@@ -37,7 +40,7 @@ public class InvasioncoderedsweegyportModItems {
                 return ((MutableComponent) super.getName(stack)).withStyle(ChatFormatting.RED);
             }
         });
-        STONE_CUTTER_MAN_SPAWN_EGG = REGISTRY.register("stonecutterman_spawn_egg", () -> new ForgeSpawnEggItem(InvasioncoderedsweegyportModEntities.STONE_CUTTER_MAN, -1, -1, new Item.Properties()) {
+        STONE_CUTTER_MAN_SPAWN_EGG = REGISTRY.register("stonecutterman_spawn_egg", () -> new ForgeSpawnEggItem(InvasioncoderedsweegyportModEntities.STONECUTTER_MAN, -1, -1, new Item.Properties()) {
             @Override
             public Component getName(ItemStack stack) {
                 return ((MutableComponent) super.getName(stack)).withStyle(ChatFormatting.GRAY);
@@ -49,9 +52,27 @@ public class InvasioncoderedsweegyportModItems {
                 return ((MutableComponent) super.getName(stack)).withStyle(ChatFormatting.GRAY);
             }
         });
+        CUCCITA_TAMED_SPAWN_EGG = REGISTRY.register("cuccita_tamed_spawn_egg", () -> new ForgeSpawnEggItem(InvasioncoderedsweegyportModEntities.CUCCITA_TAMED, -1, -1, new Item.Properties()) {
+            @Override
+            public Component getName(ItemStack stack) {
+                return ((MutableComponent) super.getName(stack)).withStyle(ChatFormatting.GRAY);
+            }
+        });
+        CUCCITA_SPAWN_EGG = REGISTRY.register("cuccita_spawn_egg", () -> new ForgeSpawnEggItem(InvasioncoderedsweegyportModEntities.CUCCITA, -1, -1, new Item.Properties()) {
+            @Override
+            public Component getName(ItemStack stack) {
+                return ((MutableComponent) super.getName(stack)).withStyle(ChatFormatting.GRAY);
+            }
+        });
         ROSE_DIAMOND_SWORD = REGISTRY.register("rose_diamond_sword", RoseDiamondSwordItem::new);
         ICR_TAB_ITEM = REGISTRY.register("icr_tab_item", ICRTabItemItem::new);
         GASHSLIT_DRAGON_SPAWN_EGG = REGISTRY.register("gashslit_dragon_spawn_egg", () -> new ForgeSpawnEggItem(InvasioncoderedsweegyportModEntities.GASHSLIT_DRAGON, -1, -1, new Item.Properties()){
+            @Override
+            public Component getName(ItemStack stack) {
+                return ((MutableComponent) super.getName(stack)).withStyle(ChatFormatting.RED);
+            }
+        });
+        GASHSLIT_DRAGON_TAMED_SPAWN_EGG = REGISTRY.register("gashslit_dragon_tamed_spawn_egg", () -> new ForgeSpawnEggItem(InvasioncoderedsweegyportModEntities.GASHSLIT_DRAGON_TAMED, -1, -1, new Item.Properties()){
             @Override
             public Component getName(ItemStack stack) {
                 return ((MutableComponent) super.getName(stack)).withStyle(ChatFormatting.RED);

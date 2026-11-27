@@ -94,8 +94,6 @@ public class StoneCutterManAnimatedModel extends ModelStonecutterMan<StoneCutter
         EntityModelCache cache = entity.getAnimCache();
         if (!cache.canReuse(currentStep)) {
             animator.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-            this.trueHead.yRot = netHeadYaw / (180F / (float) Math.PI);
-            this.trueHead.xRot = headPitch / (180F / (float) Math.PI);
 
             float legAnimActive = Mth.lerp(ageInTicks - entity.tickCount, entity.legActiveTickO, entity.legActiveTick) * 0.2f;
             if(legAnimActive > 0) {
@@ -113,5 +111,7 @@ public class StoneCutterManAnimatedModel extends ModelStonecutterMan<StoneCutter
         } else {
             cache.apply(allPartsFlat);
         }
+        this.trueHead.yRot = netHeadYaw / (180F / (float) Math.PI);
+        this.trueHead.xRot = headPitch / (180F / (float) Math.PI);
     }
 }

@@ -1,6 +1,7 @@
 package com.sweegy.invasioncodered.entity.cuccita;
 
-import com.sweegy.invasioncodered.entity.ai.CopyOwnerTargetGoal;
+import com.sweegy.invasioncodered.client.model.animations.indices.CuccitaAnimationIndex;
+import com.sweegy.invasioncodered.entity.ai.goals.CopyOwnerTargetGoal;
 import com.sweegy.invasioncodered.entity.ravager_hunter.RavagerHunterEntity;
 import com.sweegy.invasioncodered.entity.stonecutterman.StoneCutterManEntity;
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModEntities;
@@ -21,7 +22,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -81,7 +81,7 @@ public class CuccitaEntity extends Monster implements TraceableEntity, IUsingSim
 
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 200.0D)
+                .add(Attributes.MAX_HEALTH, 100.0D)
                 .add(Attributes.ATTACK_DAMAGE, 8.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.32D)
                 .add(Attributes.FOLLOW_RANGE, 64)
@@ -308,17 +308,17 @@ public class CuccitaEntity extends Monster implements TraceableEntity, IUsingSim
         simpleFade.transitionTo(animIdx);
         simpleFade.tick();
         if(swinging){
-            animIdx = 2;
+            animIdx = CuccitaAnimationIndex.anims_attack;
         } else if (walkAnimation.isMoving()) {
-            animIdx = 1;
+            animIdx = CuccitaAnimationIndex.anims_run;
         } else{
-            animIdx = 0;
+            animIdx = CuccitaAnimationIndex.anims_pose;
         }
     }
 
     @Override
     protected void updateSwingTime() {
-        int i = 10;
+        int i = 8;
         if (this.swinging) {
             ++this.swingTime;
             if (this.swingTime >= i) {

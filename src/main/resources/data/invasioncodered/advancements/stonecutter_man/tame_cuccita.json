@@ -1,0 +1,29 @@
+
+{
+  "parent": "invasioncodered:stonecutter_man/kill_stonecutter_man",
+  "display": {
+    "icon": {
+      "item": "invasioncodered:cuccita_tamed_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.invasioncodered.tame_cuccita.title"
+    },
+    "description": {
+      "translate": "advancements.invasioncodered.tame_cuccita.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tame_cuccita": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "invasioncodered:cuccita_tamed"
+        }
+      }
+    }
+  }
+}

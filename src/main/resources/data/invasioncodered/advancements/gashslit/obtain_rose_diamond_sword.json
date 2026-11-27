@@ -1,0 +1,33 @@
+
+{
+  "parent": "invasioncodered:gashslit/kill_gashslit",
+  "display": {
+    "icon": {
+      "item": "invasioncodered:rose_diamond_sword"
+    },
+    "title": {
+      "translate": "advancements.invasioncodered.obtain_rose_diamond_sword.title"
+    },
+    "description": {
+      "translate": "advancements.invasioncodered.obtain_rose_diamond_sword.descr"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain_rose_diamond_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "invasioncodered:rose_diamond_sword"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

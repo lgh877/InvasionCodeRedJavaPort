@@ -1,0 +1,41 @@
+
+{
+  "parent": "invasioncodered:root",
+  "display": {
+    "icon": {
+      "item": "invasioncodered:icr_tab_item"
+    },
+    "title": {
+      "translate": "advancements.invasioncodered.kill_all_bosses.title"
+    },
+    "description": {
+      "translate": "advancements.invasioncodered.kill_all_bosses.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "gashslit": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "invasioncodered:gashslit"
+        }
+      }
+    },
+    "stonecutter_man": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "invasioncodered:stonecutter_man"
+        }
+      }
+    }
+  },
+  "requirements": [
+    ["gashslit"],
+    ["stonecutter_man"]
+  ]
+}

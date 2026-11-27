@@ -49,16 +49,12 @@ public class RavagerHunterAnimatedModel extends ModelRavagerHunter<RavagerHunter
         int currentStep = (int) (ageInTicks * InvasionCodeRedConfig.RAVAGER_HUNTER_ANIM_FRAME.get() * 0.05F);
         float partialTicks = ageInTicks - entity.tickCount;
         EntityModelCache cache = entity.getAnimCache();
+        float armAnimAmp = entity.getArmAnimAmp(partialTicks);
         if (!cache.canReuse(currentStep)) {
             animator.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-            super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
             if (!this.riding) {
-                float walkAnim = Mth.cos(limbSwing * 0.6662F) * 2.0F * limbSwingAmount * 0.5F;
-                float armAnimAmp = entity.getArmAnimAmp(partialTicks);
                 float legAnimAmp = entity.getLegAnimAmp(partialTicks);
-                arms.xRot = (1 - armAnimAmp) * headPitch / (180F / (float) Math.PI);
-                whole.yRot = trueHead.yRot * (1-armAnimAmp);
-                trueHead.yRot *= armAnimAmp;
+                float walkAnim = Mth.cos(limbSwing * 0.6662F) * 2.0F * limbSwingAmount * 0.5F;
                 LeftArm.xRot += walkAnim * armAnimAmp;
                 RightArm.xRot -= walkAnim * armAnimAmp;
                 LeftLeg.xRot -= walkAnim * 0.7f * legAnimAmp;
@@ -81,6 +77,10 @@ public class RavagerHunterAnimatedModel extends ModelRavagerHunter<RavagerHunter
         } else {
             cache.apply(allPartsFlat);
         }
+        super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+        whole.yRot = trueHead.yRot * (1-armAnimAmp);
+        trueHead.yRot *= armAnimAmp;
+        arms.xRot = (1 - armAnimAmp) * headPitch / (180F / (float) Math.PI);
     }
 
     @Override

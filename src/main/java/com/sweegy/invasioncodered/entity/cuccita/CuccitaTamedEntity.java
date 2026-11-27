@@ -1,5 +1,6 @@
 package com.sweegy.invasioncodered.entity.cuccita;
 
+import com.sweegy.invasioncodered.client.model.animations.indices.CuccitaAnimationIndex;
 import com.sweegy.invasioncodered.entity.ravager_hunter.RavagerHunterEntity;
 import com.sweegy.invasioncodered.entity.stonecutterman.StoneCutterManEntity;
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModEntities;
@@ -40,9 +41,11 @@ import net.minecraft.world.entity.decoration.LeashFenceKnotEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.network.PlayMessages;
 
 import javax.annotation.Nullable;
@@ -78,7 +81,7 @@ public class CuccitaTamedEntity extends TamableAnimal implements IUsingSimpleFad
                 .add(Attributes.ATTACK_DAMAGE, 8.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.32D)
                 .add(Attributes.FOLLOW_RANGE, 64.0D)
-                .add(Attributes.ARMOR, 0.0D);
+                .add(Attributes.ARMOR, 20.0D);
     }
 
     public EntityModelCache getAnimCache() {
@@ -106,7 +109,7 @@ public class CuccitaTamedEntity extends TamableAnimal implements IUsingSimpleFad
 
     @Override
     public boolean canAttack(LivingEntity target) {
-        if (target == null || target == getOwner() || isAlliedTo(target)) {
+        if (target == getOwner() || isAlliedTo(target)) {
             return false;
         }
         if (target instanceof RavagerHunterEntity
@@ -143,7 +146,7 @@ public class CuccitaTamedEntity extends TamableAnimal implements IUsingSimpleFad
     @Override
     public boolean hurt(DamageSource source, float amount) {
         Entity attacker = source.getEntity();
-        if (attacker instanceof Player || (attacker != null && isAlliedTo(attacker))) {
+        if (attacker != null && isAlliedTo(attacker)) {
             return false;
         }
         return super.hurt(source, amount);
@@ -151,7 +154,32 @@ public class CuccitaTamedEntity extends TamableAnimal implements IUsingSimpleFad
 
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (isOwnedBy(player) && player.getItemInHand(hand).isEmpty()) {
+        ItemStack stack = player.getItemInHand(hand);
+
+        if (!this.isTame() && stack.is(Items.IRON_INGOT)) {
+            if (!this.level().isClientSide()) {
+                if (!player.getAbilities().instabuild) {
+                    stack.shrink(1);
+                }
+
+                if (this.getRandom().nextInt(5) == 0
+                        && !ForgeEventFactory.onAnimalTame(this, player)) {
+
+                    this.tame(player);
+                    this.getNavigation().stop();
+                    this.setTarget(null);
+                    this.setHealth(this.getMaxHealth());
+                    this.setPersistenceRequired();
+
+                    this.level().broadcastEntityEvent(this, (byte) 7);
+                } else {
+                    this.level().broadcastEntityEvent(this, (byte) 6);
+                }
+            }
+
+            return InteractionResult.sidedSuccess(this.level().isClientSide());
+        }
+        else if (isOwnedBy(player) && player.getItemInHand(hand).isEmpty()) {
             if (!level().isClientSide()) {
                 setOrderedToSit(!isOrderedToSit());
                 setTarget(null);
@@ -186,6 +214,7 @@ public class CuccitaTamedEntity extends TamableAnimal implements IUsingSimpleFad
     @Override
     public void tick() {
         super.tick();
+        updateSwingTime();
         if (!level().isClientSide() && isOrderedToSit() && getTarget() != null) {
             setTarget(null);
         }
@@ -200,20 +229,20 @@ public class CuccitaTamedEntity extends TamableAnimal implements IUsingSimpleFad
     }
 
     private void handleClientAnimation() {
-        if (swinging) {
-            animIdx = 2;
-        } else if (walkAnimation.isMoving()) {
-            animIdx = 1;
-        } else {
-            animIdx = 0;
-        }
         simpleFade.transitionTo(animIdx);
         simpleFade.tick();
+        if(swinging){
+            animIdx = CuccitaAnimationIndex.anims_attack;
+        } else if (walkAnimation.isMoving()) {
+            animIdx = CuccitaAnimationIndex.anims_run;
+        } else{
+            animIdx = CuccitaAnimationIndex.anims_pose;
+        }
     }
 
     @Override
     protected void updateSwingTime() {
-        int duration = 10;
+        int duration = 8;
         if (swinging) {
             if (++swingTime >= duration) {
                 swingTime = 0;

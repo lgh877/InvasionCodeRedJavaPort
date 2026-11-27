@@ -1,0 +1,67 @@
+
+{
+  "parent": "invasioncodered:gashslit/obtain_cursed_ingot",
+  "display": {
+    "icon": {
+      "item": "invasioncodered:cursed_armor_chestplate"
+    },
+    "title": {
+      "translate": "advancements.invasioncodered.obtain_cursed_armors.title"
+    },
+    "description": {
+      "translate": "advancements.invasioncodered.obtain_cursed_armors.descr"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["invasioncodered:cursed_armor_helmet"]
+          }
+        ]
+      }
+    },
+    "get_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["invasioncodered:cursed_armor_chestplate"]
+          }
+        ]
+      }
+    },
+    "get_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["invasioncodered:cursed_armor_leggings"]
+          }
+        ]
+      }
+    },
+    "get_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["invasioncodered:cursed_armor_boots"]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["get_helmet"],
+    ["get_chestplate"],
+    ["get_leggings"],
+    ["get_boots"]
+  ]
+}

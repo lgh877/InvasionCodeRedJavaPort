@@ -1,0 +1,33 @@
+
+{
+  "parent": "invasioncodered:gashslit/kill_gashslit",
+  "display": {
+    "icon": {
+      "item": "invasioncodered:gash_ingot"
+    },
+    "title": {
+      "translate": "advancements.invasioncodered.obtain_cursed_ingot.title"
+    },
+    "description": {
+      "translate": "advancements.invasioncodered.obtain_cursed_ingot.descr"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain_gash_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "invasioncodered:gash_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

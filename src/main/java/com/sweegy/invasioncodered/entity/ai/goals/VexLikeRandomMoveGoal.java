@@ -12,7 +12,7 @@
  *
  * This class will be added in the mod root package.
 */
-package com.sweegy.invasioncodered.entity.ai;
+package com.sweegy.invasioncodered.entity.ai.goals;
 
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.PathfinderMob;

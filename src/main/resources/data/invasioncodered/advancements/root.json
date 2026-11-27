@@ -4,10 +4,10 @@
       "item": "invasioncodered:icr_tab_item"
     },
     "title": {
-      "text": "advancements.invasioncodered.adventure.root.title"
+      "translate": "advancements.invasioncodered.adventure.root.title"
     },
     "description": {
-      "text": ""
+      "translate": "advancements.invasioncodered.adventure.root.descr"
     },
     "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
     "frame": "task",

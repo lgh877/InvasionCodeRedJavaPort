@@ -2,7 +2,7 @@ package com.sweegy.invasioncodered.entity.ravager_hunter;
 
 import com.sweegy.invasioncodered.client.model.animations.indices.RavagerHunterAnimationIndex;
 import com.sweegy.invasioncodered.config.InvasionCodeRedConfig;
-import com.sweegy.invasioncodered.entity.ai.DoNothingGoal;
+import com.sweegy.invasioncodered.entity.ai.goals.DoNothingGoal;
 import com.sweegy.invasioncodered.entity.ai.actions.ActionCommand;
 import com.sweegy.invasioncodered.entity.cuccita.CuccitaEntity;
 import com.sweegy.invasioncodered.entity.cuccita.CuccitaTamedEntity;
@@ -40,7 +40,6 @@ import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec2;
@@ -297,7 +296,7 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
             LivingEntity target = getTarget();
             if (target != null && target.isAlive() && target.level() == level() && level() instanceof ServerLevel server) {
                 transformedOnDeath = true;
-                StoneCutterManEntity successor = InvasioncoderedsweegyportModEntities.STONE_CUTTER_MAN.get().create(server);
+                StoneCutterManEntity successor = InvasioncoderedsweegyportModEntities.STONECUTTER_MAN.get().create(server);
                 if (successor != null) {
                     successor.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
                     successor.setYBodyRot(yBodyRot);

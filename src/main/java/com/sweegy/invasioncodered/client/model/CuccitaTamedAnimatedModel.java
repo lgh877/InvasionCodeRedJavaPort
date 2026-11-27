@@ -38,7 +38,6 @@ public class CuccitaTamedAnimatedModel extends ModelCuccita<CuccitaTamedEntity> 
     @Override
     public void setupAnim(CuccitaTamedEntity entity, float limbSwing, float limbSwingAmount,
                           float ageInTicks, float netHeadYaw, float headPitch) {
-        // Keep the same frame-rate setting as the existing CuccitaAnimatedModel.
         int currentStep = (int) (ageInTicks * InvasionCodeRedConfig.RAVAGER_HUNTER_ANIM_FRAME.get() * 0.05F);
         EntityModelCache cache = entity.getAnimCache();
         if (!cache.canReuse(currentStep)) {

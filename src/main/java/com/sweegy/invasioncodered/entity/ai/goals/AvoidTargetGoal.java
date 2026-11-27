@@ -1,4 +1,4 @@
-package com.sweegy.invasioncodered.entity.ai;
+package com.sweegy.invasioncodered.entity.ai.goals;
 
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.pathfinder.Path;

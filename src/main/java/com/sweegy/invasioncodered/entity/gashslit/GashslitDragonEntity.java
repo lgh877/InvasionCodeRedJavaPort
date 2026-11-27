@@ -40,14 +40,22 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraftforge.event.ForgeEventFactory;
+
 import javax.annotation.Nullable;
 
 import java.util.UUID;
 
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModEntities;
-import com.sweegy.invasioncodered.entity.ai.VexLikeRandomMoveGoal;
-import com.sweegy.invasioncodered.entity.ai.DoNothingGoalUniversal;
-import com.sweegy.invasioncodered.entity.ai.CopyOwnerTargetGoal;
+import com.sweegy.invasioncodered.entity.ai.goals.VexLikeRandomMoveGoal;
+import com.sweegy.invasioncodered.entity.ai.goals.DoNothingGoalUniversal;
+import com.sweegy.invasioncodered.entity.ai.goals.CopyOwnerTargetGoal;
 
 public class GashslitDragonEntity extends Monster implements TraceableEntity {
 	public static final EntityDataAccessor<Boolean> DATA_isShooting = SynchedEntityData.defineId(GashslitDragonEntity.class, EntityDataSerializers.BOOLEAN);
@@ -230,6 +238,75 @@ public class GashslitDragonEntity extends Monster implements TraceableEntity {
             this.ownerUUID = compound.getUUID("Owner");
         }
 	}
+
+    private static final float TAME_SUCCESS_CHANCE = 0.2F;
+
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!stack.is(Items.NETHER_WART)) {
+            return super.mobInteract(player, hand);
+        }
+        if (level().isClientSide()) {
+            return InteractionResult.SUCCESS;
+        }
+        if (!(level() instanceof ServerLevel server) || !isAlive()) {
+            return InteractionResult.PASS;
+        }
+        if (!player.getAbilities().instabuild) {
+            stack.shrink(1);
+        }
+        if (getRandom().nextFloat() >= TAME_SUCCESS_CHANCE) {
+            spawnTameFailureParticles(server);
+            return InteractionResult.CONSUME;
+        }
+
+        GashslitDragonTamedEntity tamed = InvasioncoderedsweegyportModEntities
+                .GASHSLIT_DRAGON_TAMED.get().create(server);
+        if (tamed == null) {
+            spawnTameFailureParticles(server);
+            return InteractionResult.CONSUME;
+        }
+        tamed.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
+        tamed.yBodyRot = yBodyRot;
+        tamed.yHeadRot = yHeadRot;
+        tamed.setDeltaMovement(getDeltaMovement());
+        tamed.setCustomName(getCustomName());
+        tamed.setCustomNameVisible(isCustomNameVisible());
+        tamed.setSilent(isSilent());
+        for (String tag : getTags()) {
+            tamed.addTag(tag);
+        }
+        for (MobEffectInstance effect : getActiveEffects()) {
+            tamed.addEffect(new MobEffectInstance(effect));
+        }
+        if (ForgeEventFactory.onAnimalTame(tamed, player)) {
+            spawnTameFailureParticles(server);
+            return InteractionResult.CONSUME;
+        }
+        tamed.setOwnerUUID(player.getUUID());
+        tamed.setTame(true);
+        tamed.setHealth(tamed.getMaxHealth());
+        tamed.setPersistenceRequired();
+        if (!server.addFreshEntity(tamed)) {
+            spawnTameFailureParticles(server);
+            return InteractionResult.CONSUME;
+        }
+        tamed.tame(player);
+        Entity leashHolder = getLeashHolder();
+        if (leashHolder != null) {
+            dropLeash(true, false);
+            tamed.setLeashedTo(leashHolder, true);
+        }
+        discard();
+        server.broadcastEntityEvent(tamed, (byte) 7);
+        return InteractionResult.CONSUME;
+    }
+
+    private void spawnTameFailureParticles(ServerLevel server) {
+        server.sendParticles(ParticleTypes.SMOKE, getX(), getY(0.5D), getZ(),
+                7, 0.25D, 0.25D, 0.25D, 0.02D);
+    }
 
 	@Override
 	public void baseTick() {

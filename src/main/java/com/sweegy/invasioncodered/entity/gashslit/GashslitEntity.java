@@ -2,7 +2,7 @@ package com.sweegy.invasioncodered.entity.gashslit;
 
 import com.sweegy.invasioncodered.client.model.animations.indices.GashslitAnimationIndex;
 import com.sweegy.invasioncodered.config.InvasionCodeRedConfig;
-import com.sweegy.invasioncodered.entity.ai.DoNothingGoal;
+import com.sweegy.invasioncodered.entity.ai.goals.DoNothingGoal;
 import com.sweegy.invasioncodered.entity.ai.RecentAttackerTracker;
 import com.sweegy.invasioncodered.entity.gashslit.actions.GashslitActionSelector;
 import com.sweegy.invasioncodered.entity.gashslit.actions.GashslitActions;
@@ -19,7 +19,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.npc.AbstractVillager;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.network.PlayMessages;

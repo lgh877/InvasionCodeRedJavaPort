@@ -17,7 +17,7 @@ public class StoneCutterManExplodeAction {
             mob.isKnocked = true;
             mob.setInAction(true);
         }
-        else if(actionTicks < 40){
+        else if(actionTicks < 44){
             ServerLevelRelatedUtils.sendParticles(
                     (ServerLevel) world,
                     ParticleTypes.CAMPFIRE_COSY_SMOKE,
@@ -25,7 +25,7 @@ public class StoneCutterManExplodeAction {
                     (actionTicks + 5)/10, 0, 0, 0, (double) (actionTicks + 5) * 0.01);
             mob.setDeltaMovement(Vec3.ZERO);
         }else{
-            mob.level().explode(mob, x,y,z, (float)4, Level.ExplosionInteraction.MOB);
+            mob.level().explode(mob, x,y,z, (float)6, Level.ExplosionInteraction.MOB);
             mob.setActionState(StoneCutterManAnimationIndex.anims_dead);
         }
     }
