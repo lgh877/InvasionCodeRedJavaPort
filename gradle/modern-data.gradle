@@ -1,0 +1,35 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+def renamedDirectories = [
+    advancements: 'advancement',
+    loot_tables: 'loot_table',
+    recipes: 'recipe'
+]
+
+tasks.named('processResources', ProcessResources) {
+    includeEmptyDirs = false
+    eachFile { resource ->
+        List<String> path = resource.relativePath.segments.toList()
+        if (path.size() > 3 && path[0] == 'data') {
+            path[2] = renamedDirectories.getOrDefault(path[2], path[2])
+            if (path.size() > 4 && path[2] == 'tags' && path[3] == 'items') {
+                path[3] = 'item'
+            }
+            resource.path = path.join('/')
+        }
+    }
+    doLast {
+        def parser = new JsonSlurper()
+        fileTree(destinationDir).matching {
+            include 'data/*/recipe/**/*.json', 'data/*/advancement/**/*.json'
+        }.each { file ->
+            def json = parser.parse(file)
+            def stack = json.result instanceof Map ? json.result : json.display?.icon
+            if (stack instanceof Map && stack.containsKey('item')) {
+                stack.id = stack.remove('item')
+                file.setText(JsonOutput.prettyPrint(JsonOutput.toJson(json)) + '\n', 'UTF-8')
+            }
+        }
+    }
+}
