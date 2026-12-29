@@ -1,7 +1,14 @@
 package com.sweegy.invasioncodered.client.particle;
 
+//? if <1.21.1 {
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
+//?} else {
+
+/*import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+
+*///?}
 
 import net.minecraft.util.Mth;
 import net.minecraft.core.particles.SimpleParticleType;

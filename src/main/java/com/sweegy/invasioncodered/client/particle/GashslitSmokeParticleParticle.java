@@ -1,7 +1,14 @@
 package com.sweegy.invasioncodered.client.particle;
 
+//? if <1.21.1 {
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
+//?} else {
+
+/*import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+
+*///?}
 
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.client.particle.TextureSheetParticle;
@@ -43,9 +50,9 @@ public class GashslitSmokeParticleParticle extends TextureSheetParticle {
 		this.yd = vy;
 		this.zd = vz;
 		this.setSpriteFromAge(spriteSet);
-		this.rCol = 0.2666F; // 68/255
-		this.gCol = 0.0862F; // 22/255
-		this.bCol = 0.5294F; // 135/255
+		this.rCol = 0.2666F;
+		this.gCol = 0.0862F;
+		this.bCol = 0.5294F;
 	}
 
 	@Override
@@ -64,9 +71,9 @@ public class GashslitSmokeParticleParticle extends TextureSheetParticle {
 		if (!this.removed) {
 			this.setSpriteFromAge(this.spriteSet);
 			float colorProgress = this.age * 0.0277777F;
-			this.rCol = 0.2666F + (0.5176F * colorProgress); // (200-68)/255
-			this.gCol = 0.0862F - (0.0862F * colorProgress); // (0-22)/255
-			this.bCol = 0.5294F - (0.4901F * colorProgress); // (10-135)/255
+			this.rCol = 0.2666F + (0.5176F * colorProgress);
+			this.gCol = 0.0862F - (0.0862F * colorProgress);
+			this.bCol = 0.5294F - (0.4901F * colorProgress);
 			if (this.age > 25) {
 				float shrinkProgress = (this.age - 25) * 0.090909F;
 				this.quadSize = 0.55f * (1.0f - shrinkProgress);

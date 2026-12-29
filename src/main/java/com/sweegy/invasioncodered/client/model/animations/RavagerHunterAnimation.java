@@ -5,11 +5,6 @@ import net.minecraft.client.animation.Keyframe;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.AnimationChannel;
 
-/**
- * Made with Blockbench 5.1.3
- * Exported for Minecraft version 1.19 or later with Mojang mappings
- * @author Author
- */
 public class RavagerHunterAnimation {
     public static final AnimationDefinition bowstay = AnimationDefinition.Builder.withLength(0.3333F).looping()
             .addAnimation("LeftLeg", new AnimationChannel(AnimationChannel.Targets.POSITION,

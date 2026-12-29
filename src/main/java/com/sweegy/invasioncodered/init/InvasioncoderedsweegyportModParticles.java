@@ -1,12 +1,31 @@
 package com.sweegy.invasioncodered.init;
 
+//? if >=1.21.1 {
+
+/*import net.neoforged.fml.common.EventBusSubscriber;
+
+*///?}
 import com.sweegy.invasioncodered.client.particle.*;
+//? if <1.21.1 {
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.api.distmarker.Dist;
+//?} else {
 
+/*import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.api.distmarker.Dist;
+
+*///?}
+
+//? if <1.21.1 {
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+//?} else {
+
+/*@EventBusSubscriber(value = Dist.CLIENT)
+
+*///?}
 public class InvasioncoderedsweegyportModParticles {
 	@SubscribeEvent
 	public static void registerParticles(RegisterParticleProvidersEvent event) {

@@ -12,7 +12,7 @@ public class GashslitActions {
 
     static {
         COMMAND_MAP.put(GashslitAnimationIndex.anims_attack, GashslitAttackAction::execute);
-        COMMAND_MAP.put(GashslitAnimationIndex.anims_slowattack, GashslitSlowAttackAction::handleSlowAttack); // 또는 execute
+        COMMAND_MAP.put(GashslitAnimationIndex.anims_slowattack, GashslitSlowAttackAction::handleSlowAttack);
         COMMAND_MAP.put(GashslitAnimationIndex.anims_quickat1, GashslitQuickAttackAction::execute);
         COMMAND_MAP.put(GashslitAnimationIndex.anims_quickat2, GashslitQuickAttackAction::execute);
         COMMAND_MAP.put(GashslitAnimationIndex.anims_quickat4, GashslitQuickAttackAction::execute);

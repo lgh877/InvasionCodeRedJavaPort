@@ -5,17 +5,6 @@ import net.minecraft.util.Mth;
 
 import javax.annotation.Nullable;
 
-/**
- * Optional, client-side timer/state helper for IUsingSimpleFadingAnims.
- *
- * <p>Call transitionTo() and tick() on the CLIENT each entity tick. The
- * controller holds the current animation and a single outgoing animation.
- * It does not synchronize an action state or select combat actions; those
- * remain the responsibility of the owning entity.</p>
- *
- * <p>Index -1 means no current AnimationDefinition (useful for IDLE).
- * A transition to -1 still fades out the outgoing animation.</p>
- */
 public final class SimpleFadingAnimationController {
     private final float fadeInDuration;
     private final float fadeOutDuration;
@@ -42,22 +31,17 @@ public final class SimpleFadingAnimationController {
         this.fadeOutDuration = fadeOutDuration;
     }
 
-    /**
-     * Call with the model's ZERO-BASED index, not necessarily the networked
-     * action-state ID. Repeated calls with the same index do nothing.
-     */
     public void transitionTo(int newIndex) {
         if (newIndex == animIndex) return;
         startNewAnimation(newIndex);
     }
 
-    /** Replays the same animation too, useful for repeated action events. */
     public void restart(int newIndex) {
         startNewAnimation(newIndex);
     }
 
     private void startNewAnimation(int newIndex) {
-        // The old fading reference is ALWAYS replaced: never accumulate a list.
+
         if (animIndex >= 0 && animTicks > 0.0F && fadeOutDuration > 0.0F) {
             fadingOutAnimation = new SimpleFadingOutAnimation(
                     animTicks, Math.min(animTicks, fadeOutDuration), animIndex);
@@ -69,7 +53,6 @@ public final class SimpleFadingAnimationController {
         fadeInTicks = fadeInTicksO = 0.0F;
     }
 
-    /** Call once per CLIENT entity tick, AFTER transitionTo()/restart(). */
     public void tick() {
         animTicksO = animTicks;
         animTicks += 1.0F;
@@ -107,7 +90,6 @@ public final class SimpleFadingAnimationController {
         fadingOutAnimation = animation;
     }
 
-    /** For entity removal/reinitialization, not normal animation transitions. */
     public void reset() {
         animIndex = -1;
         animTicks = animTicksO = fadeInTicks = fadeInTicksO = 0.0F;

@@ -15,7 +15,7 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.EntityModel;
 
 public class ModelRavagerHunter<T extends Entity> extends EntityModel<T> {
-    // This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
+
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.tryParse("invasioncodered:brawler"), "main");
     public final ModelPart whole;
     public final ModelPart bone;
@@ -88,7 +88,14 @@ public class ModelRavagerHunter<T extends Entity> extends EntityModel<T> {
     }
 
     @Override
+    //? if <1.21.1 {
     public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
         whole.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+    //?} else {
+    
+    /*public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+        whole.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
+    
+    *///?}
     }
 }

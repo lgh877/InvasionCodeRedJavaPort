@@ -1,17 +1,5 @@
-/**
- * The code of this mod element is always locked.
- *
- * You can register new events in this class too.
- *
- * If you want to make a plain independent class, create it using
- * Project Browser -> New... and make sure to make the class
- * outside com.sweegy.invasioncoderedjavaport as this package is managed by MCreator.
- *
- * If you change workspace package, modid or prefix, you will need
- * to manually adapt this file to these changes or remake it.
- *
- * This class will be added in the mod root package.
-*/
+
+
 package com.sweegy.invasioncodered.client.model;
 
 import net.minecraft.world.entity.LivingEntity;
@@ -45,7 +33,7 @@ public class GashslitLeggingsAnimatedModel<T extends LivingEntity> extends Human
 		PartDefinition partdefinition = meshdefinition.getRoot();
 		partdefinition.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
 		partdefinition.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
-		//partdefinition.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.ZERO);
+
 		partdefinition.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.ZERO);
 		partdefinition.addOrReplaceChild("left_arm", CubeListBuilder.create(), PartPose.ZERO);
 		partdefinition.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.ZERO);

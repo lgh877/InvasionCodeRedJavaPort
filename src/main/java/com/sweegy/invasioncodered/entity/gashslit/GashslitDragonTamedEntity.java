@@ -1,7 +1,7 @@
 package com.sweegy.invasioncodered.entity.gashslit;
 
 import com.sweegy.invasioncodered.config.InvasionCodeRedConfig;
-import com.sweegy.invasioncodered.entity.ai.goals.DoNothingGoalUniversal;
+import com.sweegy.invasioncodered.entity.ai.goals.DoNothingGoalGlobal;
 import com.sweegy.invasioncodered.entity.ai.goals.HeightLimitedRandomMoveGoal;
 import com.sweegy.invasioncodered.entity.projectile.DamageConfigurableSmallFireballEntity;
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModEntities;
@@ -9,8 +9,10 @@ import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModSounds;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+//? if <1.21.1 {
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
+//?}
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -49,20 +51,26 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
+//? if <1.21.1 {
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.network.PlayMessages;
+//?} else {
+
+/*import net.neoforged.neoforge.event.EventHooks;
+
+*///?}
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
 
 public class GashslitDragonTamedEntity extends TamableAnimal {
-    private static final EntityDataAccessor<Boolean> DATA_IS_SHOOTING =
+    private static final EntityDataAccessor<Boolean> DATA_isShooting =
             SynchedEntityData.defineId(GashslitDragonTamedEntity.class, EntityDataSerializers.BOOLEAN);
 
-    private static final EntityDataAccessor<Boolean> DATA_HOVERING =
+    private static final EntityDataAccessor<Boolean> DATA_hovering =
             SynchedEntityData.defineId(GashslitDragonTamedEntity.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Boolean> DATA_RETURNING_TO_HOVER =
+    private static final EntityDataAccessor<Boolean> DATA_returningToHover =
             SynchedEntityData.defineId(GashslitDragonTamedEntity.class, EntityDataSerializers.BOOLEAN);
 
     private static final double HOVER_START_SQR = 0.9D * 0.9D;
@@ -85,13 +93,21 @@ public class GashslitDragonTamedEntity extends TamableAnimal {
     @Nullable
     private Vec3 hoverPosition;
 
+    //? if <1.21.1 {
     public GashslitDragonTamedEntity(PlayMessages.SpawnEntity packet, Level level) {
         this(InvasioncoderedsweegyportModEntities.GASHSLIT_DRAGON_TAMED.get(), level);
     }
 
+    //?}
     public GashslitDragonTamedEntity(EntityType<? extends GashslitDragonTamedEntity> type, Level level) {
         super(type, level);
+        //? if <1.21.1 {
         setMaxUpStep(0.6F);
+        //?} else {
+        
+        /*getAttribute(Attributes.STEP_HEIGHT).setBaseValue(0.6F);
+        
+        *///?}
         xpReward = 0;
         setPersistenceRequired();
         setNoGravity(true);
@@ -132,6 +148,7 @@ public class GashslitDragonTamedEntity extends TamableAnimal {
     }
 
     @Override
+    //? if <1.21.1 {
     public Packet<ClientGamePacketListener> getAddEntityPacket() {
         return NetworkHooks.getEntitySpawningPacket(this);
     }
@@ -139,9 +156,18 @@ public class GashslitDragonTamedEntity extends TamableAnimal {
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
-        entityData.define(DATA_IS_SHOOTING, false);
-        entityData.define(DATA_HOVERING, false);
-        entityData.define(DATA_RETURNING_TO_HOVER, false);
+        entityData.define(DATA_isShooting, false);
+        entityData.define(DATA_hovering, false);
+        entityData.define(DATA_returningToHover, false);
+    //?} else {
+    
+    /*protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_isShooting, false);
+        builder.define(DATA_hovering, false);
+        builder.define(DATA_returningToHover, false);
+    
+    *///?}
     }
 
     @Override
@@ -163,7 +189,7 @@ public class GashslitDragonTamedEntity extends TamableAnimal {
             }
         };
         goalSelector.addGoal(0, new ReturnFlightGoal());
-        goalSelector.addGoal(1, new DoNothingGoalUniversal(this) {
+        goalSelector.addGoal(1, new DoNothingGoalGlobal(this) {
             @Override
             public boolean isInAction() {
                 return getShootingState();
@@ -184,11 +210,11 @@ public class GashslitDragonTamedEntity extends TamableAnimal {
     }
 
     public boolean isHovering() {
-        return entityData.get(DATA_HOVERING);
+        return entityData.get(DATA_hovering);
     }
 
     public boolean isReturningToHover() {
-        return entityData.get(DATA_RETURNING_TO_HOVER);
+        return entityData.get(DATA_returningToHover);
     }
 
     private boolean isReturnFlightActive() {
@@ -196,18 +222,18 @@ public class GashslitDragonTamedEntity extends TamableAnimal {
     }
 
     public boolean getShootingState() {
-        return entityData.get(DATA_IS_SHOOTING);
+        return entityData.get(DATA_isShooting);
     }
 
     private void setShootingState(boolean shooting) {
-        entityData.set(DATA_IS_SHOOTING, shooting);
+        entityData.set(DATA_isShooting, shooting);
     }
 
     private void setHovering(boolean hovering) {
         setOrderedToSit(false);
         setInSittingPose(false);
-        entityData.set(DATA_HOVERING, hovering);
-        entityData.set(DATA_RETURNING_TO_HOVER, false);
+        entityData.set(DATA_hovering, hovering);
+        entityData.set(DATA_returningToHover, false);
         hoverPosition = hovering ? position() : null;
         returningToOwner = false;
         cancelAttack();
@@ -225,7 +251,13 @@ public class GashslitDragonTamedEntity extends TamableAnimal {
                 }
 
                 if (this.getRandom().nextInt(5) == 0
+                        //? if <1.21.1 {
                         && !ForgeEventFactory.onAnimalTame(this, player)) {
+                        //?} else {
+                        
+                        /*&& !EventHooks.onAnimalTame(this, player)) {
+                        
+                        *///?}
 
                     this.tame(player);
                     this.getNavigation().stop();
@@ -325,7 +357,7 @@ public class GashslitDragonTamedEntity extends TamableAnimal {
             boolean returning = !isPassenger() && !isLeashed()
                     && (wasReturning ? distanceSqr > HOVER_STOP_SQR : distanceSqr > HOVER_START_SQR);
             if (returning != wasReturning) {
-                entityData.set(DATA_RETURNING_TO_HOVER, returning);
+                entityData.set(DATA_returningToHover, returning);
                 stopReturnMovement();
             }
             return;
@@ -521,8 +553,8 @@ public class GashslitDragonTamedEntity extends TamableAnimal {
         boolean hovering = tag.contains("Hovering") ? tag.getBoolean("Hovering") : isOrderedToSit();
         setOrderedToSit(false);
         setInSittingPose(false);
-        entityData.set(DATA_HOVERING, hovering);
-        entityData.set(DATA_RETURNING_TO_HOVER, false);
+        entityData.set(DATA_hovering, hovering);
+        entityData.set(DATA_returningToHover, false);
         hoverPosition = hovering && tag.contains("HoverX") && tag.contains("HoverY") && tag.contains("HoverZ")
                 ? new Vec3(tag.getDouble("HoverX"), tag.getDouble("HoverY"), tag.getDouble("HoverZ")) : null;
         returningToOwner = false;
@@ -592,8 +624,15 @@ public class GashslitDragonTamedEntity extends TamableAnimal {
     }
 
     @Override
+    //? if <1.21.1 {
     public boolean canBeLeashed(Player player) {
         return !isHovering() && super.canBeLeashed(player);
+    //?} else {
+    
+    /*public boolean canBeLeashed() {
+        return !isHovering() && super.canBeLeashed();
+    
+    *///?}
     }
 
     @Override

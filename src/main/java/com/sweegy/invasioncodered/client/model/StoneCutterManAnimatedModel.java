@@ -33,25 +33,15 @@ public class StoneCutterManAnimatedModel extends ModelStonecutterMan<StoneCutter
                 part.resetPose();
             }
 
-            //float legAnimTicks = entity.getLegAnimTicks(partialTicks) * 0.2f;
             animateWalk(StonecutterManAnimation.runningpose, 1, Mth.lerp(ageInTicks - entity.tickCount, entity.sprintTickO, entity.sprintTick) * 0.2f, 1f, 1f);
             applyFadingAnims(entity, partialTicks, StoneCutterManAnimationIndex.anims);
 
-
-            //AnimUtil.animateWalkAmplitude(this, gashslitAnimation.walk, limbSwing, 1f, (1f - legAnimTicks) * limbSwingAmount * 1.5f);
-            //AnimUtil.animateWalkAmplitude(this, gashslitAnimation.run, limbSwing, 1.1f, legAnimTicks * limbSwingAmount * 1.5f);
         }
 
         @Override
         public void applyFadingAnims(StoneCutterManEntity entity, float partialTicks, AnimationDefinition[] animations) {
             List<FadingOutAnimation> list = entity.getFadingAnims();
             float animTicks = entity.getAnimTicks(partialTicks);
-//            float progress = Mth.lerp(partialTicks, (float) entity.rageTicksO, (float) entity.rageTicks);
-//
-//            if (progress > 0) {
-//                progress *= 0.025f;
-//                animateWalk(gashslitAnimation.ragepose, 1, progress, 1f, 1f);
-//            }
 
             int index = entity.getAnimIndex();
             if (index >= 0 && index < animations.length) {

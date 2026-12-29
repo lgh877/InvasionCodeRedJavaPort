@@ -1,4 +1,16 @@
 package com.sweegy.invasioncodered.util;
+//? if >=1.21.1 {
+
+
+/*import net.minecraft.world.entity.EquipmentSlotGroup;
+
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+
+import net.minecraft.resources.ResourceLocation;
+
+import net.minecraft.core.Holder;
+
+*///?}
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
@@ -61,17 +73,33 @@ public final class ItemModifierUtils {
         return new UUID(base.getMostSignificantBits(), base.getLeastSignificantBits() + subIndex);
     }
 
+    //? if <1.21.1 {
     public static Multimap<Attribute, AttributeModifier> appendModifier(
             Multimap<Attribute, AttributeModifier> baseModifiers,
             Attribute attribute,
             UUID uuid,
             String name,
+    //?} else {
+    
+    /*public static ItemAttributeModifiers appendModifier(
+            ItemAttributeModifiers baseModifiers,
+            Holder<Attribute> attribute,
+            ResourceLocation id,
+            EquipmentSlotGroup group,
+    
+    *///?}
             double amount,
             AttributeModifier.Operation operation
     ) {
+        //? if <1.21.1 {
         ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
         builder.putAll(baseModifiers);
         builder.put(attribute, new AttributeModifier(uuid, name, amount, operation));
         return builder.build();
+        //?} else {
+        
+        /*return baseModifiers.withModifierAdded(attribute, new AttributeModifier(id, amount, operation), group);
+        
+        *///?}
     }
 }

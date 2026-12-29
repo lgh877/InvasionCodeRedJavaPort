@@ -1,6 +1,8 @@
 package com.sweegy.invasioncodered.entity.projectile;
 
+//? if <1.21.1 {
 import net.minecraftforge.network.PlayMessages;
+//?}
 
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.LivingEntity;
@@ -10,10 +12,12 @@ import net.minecraft.util.RandomSource;
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModEntities;
 
 public class GashslitSlashBigProjectileEntity extends GashSlitSlashProjectileEntity {
+	//? if <1.21.1 {
 	public GashslitSlashBigProjectileEntity(PlayMessages.SpawnEntity packet, Level world) {
 		super(InvasioncoderedsweegyportModEntities.GASHSLIT_SLASH_BIG_PROJECTILE.get(), world);
 	}
 
+	//?}
 	public GashslitSlashBigProjectileEntity(EntityType<? extends GashslitSlashBigProjectileEntity> type, Level world) {
 		super(type, world);
 	}

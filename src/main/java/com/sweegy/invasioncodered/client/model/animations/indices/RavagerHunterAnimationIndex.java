@@ -4,11 +4,11 @@ import com.sweegy.invasioncodered.client.model.animations.RavagerHunterAnimation
 import net.minecraft.client.animation.AnimationDefinition;
 
 public class RavagerHunterAnimationIndex {
-    public static final AnimationDefinition anims[] = {//
-            RavagerHunterAnimation.block, //
-            RavagerHunterAnimation.bowstay, //
-            RavagerHunterAnimation.bowwalk, //
-            RavagerHunterAnimation.aggressive, //
+    public static final AnimationDefinition anims[] = {
+            RavagerHunterAnimation.block,
+            RavagerHunterAnimation.bowstay,
+            RavagerHunterAnimation.bowwalk,
+            RavagerHunterAnimation.aggressive,
     };
     public static final int
             anims_block = 1,

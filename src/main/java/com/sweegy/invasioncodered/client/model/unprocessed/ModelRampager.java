@@ -116,7 +116,14 @@ public class ModelRampager<T extends Entity> extends EntityModel<T> {
     }
 
     @Override
+    //? if <1.21.1 {
     public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
         whole.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+    //?} else {
+    
+    /*public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+        whole.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
+    
+    *///?}
     }
 }

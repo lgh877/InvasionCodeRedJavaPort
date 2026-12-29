@@ -15,12 +15,8 @@ import net.minecraft.client.model.EntityModel;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
-// Made with Blockbench 5.1.3
-// Exported for Minecraft version 1.17 or later with Mojang mappings
-// Paste this class into your mod and generate all required imports
 public class ModelgashslitHeadArmor<T extends Entity> extends EntityModel<T> {
-	// This layer location should be baked with EntityRendererProvider.Context in
-	// the entity renderer and passed into this model's constructor
+
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.tryParse("invasioncodered:modelgashslit_head_armor"), "main");
     public final ModelPart waist;
     public final ModelPart body;
@@ -66,7 +62,14 @@ public class ModelgashslitHeadArmor<T extends Entity> extends EntityModel<T> {
     }
 
     @Override
+    //? if <1.21.1 {
     public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
         waist.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+    //?} else {
+    
+    /*public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+        waist.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
+    
+    *///?}
     }
 }

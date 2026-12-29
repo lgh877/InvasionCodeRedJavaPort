@@ -1,5 +1,6 @@
 package com.sweegy.invasioncodered.raid;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.mojang.logging.LogUtils;
 import com.sweegy.invasioncodered.interfaces.IRaidSpecialSpawns;
 import net.minecraft.commands.CommandSourceStack;
@@ -13,7 +14,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.apache.logging.log4j.core.jmx.Server;
 import org.slf4j.Logger;
 
@@ -40,6 +40,11 @@ public final class SpecialRaiderSpawner {
             return;
         }
 
+        //? if >=1.21.1 {
+        
+        /*spawnConfiguredRaiders(raid, spawnPos, level, currentWave);
+        
+        *///?}
         RandomSource random = level.random;
         IRaidSpecialSpawns specialSpawns = (IRaidSpecialSpawns) raid;
 
@@ -53,7 +58,13 @@ public final class SpecialRaiderSpawner {
 
             int difficultyIndex = level.getDifficulty().getId() - 1;
             int waveIndex = currentWave - 1;
+            //? if <1.21.1 {
             int omenIndex = raid.getBadOmenLevel() - 1;
+            //?} else {
+            
+            /*int omenIndex = raid.getRaidOmenLevel() - 1;
+            
+            *///?}
             float difficultyMultiplier = getMultiplier(data.difficultyMultiplier, difficultyIndex);
             float waveMultiplier = getMultiplier(data.waveMultiplier, waveIndex);
             float levelMultiplier = getMultiplier(data.levelMultiplier, omenIndex);
@@ -73,6 +84,37 @@ public final class SpecialRaiderSpawner {
 
             if (spawned && data.shouldAppearOnlyOnce) {
                 specialSpawns.invasioncodered$addSpawnedSpecial(data.id);
+            //? if >=1.21.1 {
+            
+            /*}
+        }
+    }
+
+    private static void spawnConfiguredRaiders(Raid raid, BlockPos pos, ServerLevel level, int wave) {
+        int waveIndex = Math.min(wave, raid.getNumGroups(level.getDifficulty()));
+        for (String entry : com.sweegy.invasioncodered.config.InvasionCodeRedConfig.CUSTOM_RAIDER_LIST.get()) {
+            String[] parts = entry.split("[|]", -1);
+            if (parts.length != 2) {
+                LOGGER.warn("Invalid custom raider entry {}", entry);
+                continue;
+            }
+            ResourceLocation id = ResourceLocation.tryParse(parts[0].trim());
+            EntityType<?> type = id == null ? null : BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
+            String[] counts = parts[1].split(",");
+            if (type == null || waveIndex >= counts.length) continue;
+            try {
+                int count = Integer.parseInt(counts[waveIndex].trim());
+                for (int i = 0; i < count; i++) {
+                    if (!(type.create(level) instanceof Raider raider)) {
+                        LOGGER.warn("Custom raider {} does not extend Raider", id);
+                        break;
+                    }
+                    raid.joinRaid(wave, raider, pos, false);
+                }
+            } catch (NumberFormatException error) {
+                LOGGER.warn("Invalid wave count for custom raider {} on wave {}", id, wave);
+            
+            *///?}
             }
         }
     }
@@ -122,7 +164,7 @@ public final class SpecialRaiderSpawner {
             return false;
         }
 
-        EntityType<?> entityType = ForgeRegistries.ENTITY_TYPES.getValue(entityId);
+        EntityType<?> entityType = BuiltInRegistries.ENTITY_TYPE.getOptional(entityId).orElse(null);
 
         if (entityType == null) {
             LOGGER.warn("Special raider definition {} references missing entity type {}", data.id, entityId);
@@ -131,20 +173,17 @@ public final class SpecialRaiderSpawner {
 
         Entity entity = entityType.create(level);
 
-//        if (!(entity instanceof Raider raider)) {
-//            LOGGER.warn("Special raider definition {} references entity {} which does not extend Raider", data.id, entityId);
-//
-//            if (entity != null) {
-//                entity.discard();
-//            }
-//
-//            return false;
-//        }
         if (entity instanceof Raider raider) {
             raid.joinRaid(wave, raider, spawnPos, false);
         } else if (entity instanceof Mob mob) {
             mob.setPos((double) spawnPos.getX() + 0.5D, (double) spawnPos.getY() + 1.0D, (double) spawnPos.getZ() + 0.5D);
+            //? if <1.21.1 {
             mob.finalizeSpawn((ServerLevelAccessor) raid.getLevel(), raid.getLevel().getCurrentDifficultyAt(spawnPos), MobSpawnType.EVENT, (SpawnGroupData) null, (CompoundTag) null);
+            //?} else {
+            
+            /*mob.finalizeSpawn((ServerLevelAccessor) raid.getLevel(), raid.getLevel().getCurrentDifficultyAt(spawnPos), MobSpawnType.EVENT, (SpawnGroupData) null);
+            
+            *///?}
             mob.setOnGround(true);
             ((ServerLevel) raid.getLevel()).addFreshEntityWithPassengers(mob);
         }

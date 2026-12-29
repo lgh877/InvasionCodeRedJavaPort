@@ -1,24 +1,11 @@
 package com.sweegy.invasioncodered.client.gui;
 
-import com.sweegy.invasioncodered.InvasioncoderedsweegyportMod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.api.distmarker.Dist;
-
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.UUID;
 import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
-@OnlyIn(Dist.CLIENT)
-@Mod.EventBusSubscriber(modid = InvasioncoderedsweegyportMod.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
-public class BossBarClientSetup {
-	@SubscribeEvent
-	public static void init(FMLCommonSetupEvent event) {
-		MinecraftForge.EVENT_BUS.register(new BossBarClientEvent());
-	}
+public final class BossBarClientSetup {
+    private BossBarClientSetup() {}
 
 	public static final Map<UUID, Integer> bossBarRenderTypes = new ConcurrentHashMap<>();
 

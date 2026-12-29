@@ -37,7 +37,13 @@ public class GashSlitSlashProjectileRenderer extends EntityRenderer<GashSlitSlas
 		poseStack.translate(0.0F, -1.501F, 0.0F);
 		model.whole.xRot = (-Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())) * Mth.DEG_TO_RAD;
 		model.whole.yRot = (-Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) + 180) * Mth.DEG_TO_RAD;
+		//? if <1.21.1 {
 		model.renderToBuffer(poseStack, vb, packedLightIn, OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
+		//?} else {
+		
+		/*model.renderToBuffer(poseStack, vb, packedLightIn, OverlayTexture.NO_OVERLAY);
+		
+		*///?}
 		poseStack.popPose();
 		super.render(entityIn, entityYaw, partialTicks, poseStack, bufferIn, packedLightIn);
 	}

@@ -1,4 +1,10 @@
 package com.sweegy.invasioncodered.util;
+//? if >=1.21.1 {
+
+
+/*import net.minecraft.resources.ResourceLocation;
+
+*///?}
 
 import com.sweegy.invasioncodered.entity.stonecutterman.StoneCutterManEntity;
 import com.sweegy.invasioncodered.util.math.VectorHelper;
@@ -12,25 +18,38 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.phys.Vec3;
 
+//? if <1.21.1 {
 import java.util.UUID;
+//?}
 
 public class EntityUtil {
 	public static boolean canDestroy(BlockState p_31492_) {
 		return !p_31492_.isAir() && !p_31492_.is(BlockTags.WITHER_IMMUNE);
 	}
 
-    //source from : https://github.com/lender544/new1.20.1/blob/master/src/main/java/com/github/L_Ender/cataclysm/entity/Pet/AnimationPet.java#L67
     public static void setConfigattribute(LivingEntity entity, double hpconfig, double dmgconfig) {
         AttributeInstance maxHealthAttr = entity.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealthAttr != null) {
             double difference = maxHealthAttr.getBaseValue() * hpconfig - maxHealthAttr.getBaseValue();
+            //? if <1.21.1 {
             maxHealthAttr.addTransientModifier(new AttributeModifier(UUID.fromString("36b1441b-4dd7-4ba3-90a0-0618bb37dede"), "Health config multiplier", difference, AttributeModifier.Operation.ADDITION));
+            //?} else {
+            
+            /*maxHealthAttr.addTransientModifier(new AttributeModifier(ResourceLocation.fromNamespaceAndPath("invasioncodered", "health_config"), difference, AttributeModifier.Operation.ADD_VALUE));
+            
+            *///?}
             entity.setHealth(entity.getMaxHealth());
         }
         AttributeInstance attackDamageAttr = entity.getAttribute(Attributes.ATTACK_DAMAGE);
         if (attackDamageAttr != null) {
             double difference = attackDamageAttr.getBaseValue() * dmgconfig - attackDamageAttr.getBaseValue();
+            //? if <1.21.1 {
             attackDamageAttr.addTransientModifier(new AttributeModifier(UUID.fromString("6920e51b-c80a-4482-831c-f630a35fa2d7"), "Attack config multiplier", difference, AttributeModifier.Operation.ADDITION));
+            //?} else {
+            
+            /*attackDamageAttr.addTransientModifier(new AttributeModifier(ResourceLocation.fromNamespaceAndPath("invasioncodered", "attack_config"), difference, AttributeModifier.Operation.ADD_VALUE));
+            
+            *///?}
         }
     }
 
@@ -38,7 +57,13 @@ public class EntityUtil {
         AttributeInstance maxHealthAttr = entity.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealthAttr != null) {
             double difference = maxHealthAttr.getBaseValue() * hpconfig - maxHealthAttr.getBaseValue();
+            //? if <1.21.1 {
             maxHealthAttr.addTransientModifier(new AttributeModifier(UUID.fromString("36b1441b-4dd7-4ba3-90a0-0618bb37dede"), "Health config multiplier", difference, AttributeModifier.Operation.ADDITION));
+            //?} else {
+            
+            /*maxHealthAttr.addTransientModifier(new AttributeModifier(ResourceLocation.fromNamespaceAndPath("invasioncodered", "health_config"), difference, AttributeModifier.Operation.ADD_VALUE));
+            
+            *///?}
             entity.setHealth(entity.getMaxHealth());
         }
     }

@@ -99,7 +99,13 @@ public class StoneCutterManRamMode1Action {
                 Attributes.ATTACK_DAMAGE
         ) * 0.4736f * mob.getDamageMultiplier();
 
+        //? if <1.21.1 {
         if (net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(mob.level(), mob))
+        //?} else {
+        
+        /*if (net.neoforged.neoforge.event.EventHooks.canEntityGrief(mob.level(), mob))
+        
+        *///?}
             for (BlockPos blockpos : BlockPos.betweenClosed(Mth.floor(hitbox.minX), Mth.floor(hitbox.minY), Mth.floor(hitbox.minZ), Mth.floor(hitbox.maxX), Mth.floor(hitbox.maxY), Mth.floor(hitbox.maxZ))) {
                 BlockState blockstate = mob.level().getBlockState(blockpos);
                 Block block = blockstate.getBlock();
@@ -144,7 +150,7 @@ public class StoneCutterManRamMode1Action {
                 0.01D
         );
     }
-    
+
     private static void finish(StoneCutterManEntity mob){
         mob.setActionState(0);
         mob.getNavigation().stop();

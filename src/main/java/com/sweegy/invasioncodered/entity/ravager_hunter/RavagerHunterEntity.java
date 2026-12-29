@@ -43,13 +43,15 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec2;
+//? if <1.21.1 {
 import net.minecraftforge.network.PlayMessages;
+//?}
 
 import javax.annotation.Nullable;
 
 public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsingSimpleFadingAnims {
-    private static final EntityDataAccessor<Integer> DATA_ACTION_STATE = SynchedEntityData.defineId(RavagerHunterEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Boolean> DATA_IN_ACTION = SynchedEntityData.defineId(RavagerHunterEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> DATA_actionState = SynchedEntityData.defineId(RavagerHunterEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> DATA_inAction = SynchedEntityData.defineId(RavagerHunterEntity.class, EntityDataSerializers.BOOLEAN);
 
     public int actionTicks, actionProgress;
 
@@ -59,15 +61,16 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
     private boolean cuccitaSpawned;
     private ActionCommand<RavagerHunterEntity> currentAction;
 
-    // Client-side AnimationDefinition timer and exactly ONE outgoing animation.
     private final SimpleFadingAnimationController simpleFade =
             new SimpleFadingAnimationController(5.0F, 5.0F);
     private final EntityModelCache animCache = new EntityModelCache();
 
+    //? if <1.21.1 {
     public RavagerHunterEntity(PlayMessages.SpawnEntity packet, Level world) {
         this(InvasioncoderedsweegyportModEntities.RAVAGER_HUNTER.get(), world);
     }
 
+    //?}
     public RavagerHunterEntity(EntityType<RavagerHunterEntity> type, Level level) {
         super(type, level);
         this.xpReward = 10;
@@ -85,10 +88,19 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
     }
 
     @Override
+    //? if <1.21.1 {
     protected void defineSynchedData() {
         super.defineSynchedData();
-        entityData.define(DATA_ACTION_STATE, 0);
-        entityData.define(DATA_IN_ACTION, false);
+        entityData.define(DATA_actionState, 0);
+        entityData.define(DATA_inAction, false);
+    //?} else {
+    
+    /*protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_actionState, 0);
+        builder.define(DATA_inAction, false);
+    
+    *///?}
     }
 
     @Override
@@ -167,10 +179,7 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
     }
 
     private void handleClientTick() {
-        // Animation IDs in BrawlerAnimationIndex start at 1; the array is zero-based.
-        // State 0 (idle) maps to -1, allowing the previous action to fade out.
-        // transitionTo() ignores repeated IDs, so looping poses do NOT restart each tick.
-//        simpleFade.transitionTo(getActionState() - 1);
+
         simpleFade.tick();
 
         this.armAnimAmpO = this.armAnimAmp;
@@ -203,7 +212,7 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
     public void onSyncedDataUpdated(EntityDataAccessor<?> p_21104_) {
         super.onSyncedDataUpdated(p_21104_);
         if (level().isClientSide()) {
-            if (p_21104_.equals(DATA_ACTION_STATE)) simpleFade.transitionTo(getActionState() - 1);
+            if (p_21104_.equals(DATA_actionState)) simpleFade.transitionTo(getActionState() - 1);
         }
     }
 
@@ -215,11 +224,11 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
     }
 
     public int getActionState() {
-        return entityData.get(DATA_ACTION_STATE);
+        return entityData.get(DATA_actionState);
     }
 
     public void setActionState(int state) {
-        entityData.set(DATA_ACTION_STATE, state);
+        entityData.set(DATA_actionState, state);
         currentAction = RavagerHunterActions.COMMAND_MAP.get(state);
         actionTicks = 0;
         actionProgress = 0;
@@ -231,11 +240,11 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
     }
 
     public boolean isInAction() {
-        return entityData.get(DATA_IN_ACTION);
+        return entityData.get(DATA_inAction);
     }
 
     public void setInAction(boolean value) {
-        entityData.set(DATA_IN_ACTION, value);
+        entityData.set(DATA_inAction, value);
     }
 
     public void equipAxe(){
@@ -254,7 +263,7 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putInt("DataactionState", this.entityData.get(DATA_ACTION_STATE));
+        tag.putInt("DataactionState", this.entityData.get(DATA_actionState));
         tag.putBoolean("BrawlerCuccitaSpawned", cuccitaSpawned);
     }
 
@@ -262,8 +271,8 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("DataactionState")) {
-            this.entityData.set(DATA_ACTION_STATE, tag.getInt("DataactionState"));
-            currentAction = RavagerHunterActions.COMMAND_MAP.get(entityData.get(DATA_ACTION_STATE));
+            this.entityData.set(DATA_actionState, tag.getInt("DataactionState"));
+            currentAction = RavagerHunterActions.COMMAND_MAP.get(entityData.get(DATA_actionState));
         }
         cuccitaSpawned = tag.getBoolean("BrawlerCuccitaSpawned");
     }
@@ -301,19 +310,19 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
                     successor.moveTo(getX(), getY(), getZ(), getYRot(), getXRot());
                     successor.setYBodyRot(yBodyRot);
                     successor.setYHeadRot(yHeadRot);
+                    //? if <1.21.1 {
                     successor.finalizeSpawn((ServerLevel)this.level(), this.level().getCurrentDifficultyAt(blockPosition()), MobSpawnType.CONVERSION, (SpawnGroupData)null, (CompoundTag)null);
+                    //?} else {
+                    
+                    /*successor.finalizeSpawn((ServerLevel)this.level(), this.level().getCurrentDifficultyAt(blockPosition()), MobSpawnType.CONVERSION, (SpawnGroupData)null);
+                    
+                    *///?}
                     if (server.addFreshEntity(successor)) successor.setTarget(target);
                 }
                 discard();
             }
         }
     }
-
-//    @Override
-//    public void onAddedToWorld() {
-//        super.onAddedToWorld();
-//        if (!level().isClientSide() && getMainHandItem().isEmpty()) equipForMode();
-//    }
 
     public boolean isAlliedTo(Entity p_32665_) {
         if (p_32665_ == null) {
@@ -323,9 +332,7 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
         } else if (super.isAlliedTo(p_32665_)) {
             return true;
         }
-//		else if (p_32665_ instanceof LivingEntity && ((LivingEntity) p_32665_).getMobType() == MobType.ILLAGER) {
-//			return this.getTeam() == null && p_32665_.getTeam() == null;
-//		}
+
         else {
             return (p_32665_ instanceof CuccitaEntity) || (p_32665_ instanceof CuccitaTamedEntity);
         }
@@ -359,9 +366,21 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
 
     @Override
     @Nullable
+    //? if <1.21.1 {
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor p_34297_, DifficultyInstance p_34298_, MobSpawnType p_34299_, @Nullable SpawnGroupData p_34300_, @Nullable CompoundTag p_34301_) {
+    //?} else {
+    
+    /*public SpawnGroupData finalizeSpawn(ServerLevelAccessor p_34297_, DifficultyInstance p_34298_, MobSpawnType p_34299_, @Nullable SpawnGroupData p_34300_) {
+    
+    *///?}
         EntityUtil.setConfigattribute(this, InvasionCodeRedConfig.RAVAGER_HUNTER_HEALTH_MULTIPLIER.get());
+        //? if <1.21.1 {
         return super.finalizeSpawn(p_34297_, p_34298_, p_34299_, p_34300_, p_34301_);
+        //?} else {
+        
+        /*return super.finalizeSpawn(p_34297_, p_34298_, p_34299_, p_34300_);
+        
+        *///?}
     }
 
     @Override
@@ -375,6 +394,12 @@ public class RavagerHunterEntity extends Raider implements IActionStateMob, IUsi
     }
 
     @Override
+    //? if <1.21.1 {
     public void applyRaidBuffs(int num, boolean logic) {
+    //?} else {
+    
+    /*public void applyRaidBuffs(ServerLevel level, int num, boolean logic) {
+    
+    *///?}
     }
 }

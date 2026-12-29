@@ -1,4 +1,10 @@
 package com.sweegy.invasioncodered.client.renderer;
+//? if >=1.21.1 {
+
+
+/*import static com.sweegy.invasioncodered.client.renderer.CustomRenderTypes.packedColor;
+
+*///?}
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -36,7 +42,13 @@ public class GashslitRenderer extends MobRenderer<GashslitEntity, GashslitAnimat
 					transparency = Math.max(0, 80 - (float) entity.customDeathTicks + partialTicks) / 80f;
 				}
 				VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.entityTranslucentEmissive(LAYER_TEXTURE));
+				//? if <1.21.1 {
 				this.getParentModel().renderToBuffer(poseStack, vertexConsumer, 15728640, OverlayTexture.NO_OVERLAY, 1, 1, 1, transparency);
+				//?} else {
+				
+				/*this.getParentModel().renderToBuffer(poseStack, vertexConsumer, 15728640, OverlayTexture.NO_OVERLAY, packedColor(1, 1, 1, transparency));
+				
+				*///?}
 			}
 		});
 		addLayer(new GashslitSusanooLayer(this, context));

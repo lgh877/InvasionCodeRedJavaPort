@@ -18,7 +18,13 @@ public class RedCoinItem extends Item {
     }
 
     @Override
+    //? if <1.21.1 {
     public boolean canBeHurtBy(DamageSource p_41387_) {
+    //?} else {
+    
+    /*public boolean canBeHurtBy(ItemStack stack, DamageSource p_41387_) {
+    
+    *///?}
         return false;
     }
 }

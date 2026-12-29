@@ -172,7 +172,7 @@ public class StoneCutterManJumpAction {
 
     private static void beginLanding(StoneCutterManEntity mob) {
         mob.actionProgress = 0;
-        // 실제 프로젝트의 착지 애니메이션 인덱스로 교체
+
         mob.setActionState(
                 StoneCutterManAnimationIndex.anims_airland
         );

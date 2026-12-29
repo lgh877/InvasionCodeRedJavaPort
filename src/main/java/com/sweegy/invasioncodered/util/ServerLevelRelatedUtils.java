@@ -16,7 +16,7 @@ public class ServerLevelRelatedUtils {
 	private static List<ServerPlayer> getNearbyPlayers(ServerLevel level, Vec3 pos) {
 		List<ServerPlayer> validPlayers = new ArrayList<>();
 		for (ServerPlayer player : level.players()) {
-			if (player.level() == level && player.position().distanceToSqr(pos) < 262144.0D) { // 512^2
+			if (player.level() == level && player.position().distanceToSqr(pos) < 262144.0D) {
 				validPlayers.add(player);
 			}
 		}

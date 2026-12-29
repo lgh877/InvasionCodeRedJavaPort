@@ -1,17 +1,5 @@
-/**
- * The code of this mod element is always locked.
- *
- * You can register new events in this class too.
- *
- * If you want to make a plain independent class, create it using
- * Project Browser -> New... and make sure to make the class
- * outside com.sweegy.invasioncoderedjavaport as this package is managed by MCreator.
- *
- * If you change workspace package, modid or prefix, you will need
- * to manually adapt this file to these changes or remake it.
- *
- * This class will be added in the mod root package.
-*/
+
+
 package com.sweegy.invasioncodered.util.math;
 
 import net.minecraft.world.phys.Vec3;
@@ -33,16 +21,16 @@ public class RotatableHitbox {
 	private Vec3[] axes = new Vec3[3];
 	private static final double EPSILON = 1e-6;
 
-	public RotatableHitbox(Vec3 center, //
-			double sizeX, double sizeY, double sizeZ, //
+	public RotatableHitbox(Vec3 center,
+			double sizeX, double sizeY, double sizeZ,
 			double yaw, double pitch, double roll) {
 		this.center = center;
 		this.halfExtents = new Vec3(sizeX / 2.0, sizeY / 2.0, sizeZ / 2.0);
 		updateRotation(yaw, pitch, roll);
 	}
 
-	public RotatableHitbox(double centerX, double centerY, double centerZ, //
-			double sizeX, double sizeY, double sizeZ, //
+	public RotatableHitbox(double centerX, double centerY, double centerZ,
+			double sizeX, double sizeY, double sizeZ,
 			double yaw, double pitch, double roll) {
 		this(new Vec3(centerX, centerY, centerZ), sizeX, sizeY, sizeZ, yaw, pitch, roll);
 	}
@@ -51,12 +39,12 @@ public class RotatableHitbox {
 		double yaw = Math.toRadians(-yawDeg);
 		double pitch = Math.toRadians(-pitchDeg);
 		double roll = Math.toRadians(-rollDeg);
-		Vec3 worldX = new Vec3(1, 0, 0); // (X+) 동쪽
-		Vec3 worldY = new Vec3(0, 1, 0); // (Y+) 위쪽
-		Vec3 worldZ = new Vec3(0, 0, 1); // (Z+) 남쪽
-		axes[0] = rotateY(worldX, yaw); // 로컬 X축 (붉은색 선)
-		axes[1] = worldY; // 로컬 Y축 (위쪽)
-		axes[2] = rotateY(worldZ, yaw); // 로컬 Z축 (파란색 선)
+		Vec3 worldX = new Vec3(1, 0, 0);
+		Vec3 worldY = new Vec3(0, 1, 0);
+		Vec3 worldZ = new Vec3(0, 0, 1);
+		axes[0] = rotateY(worldX, yaw);
+		axes[1] = worldY;
+		axes[2] = rotateY(worldZ, yaw);
 		double pitchRad = -pitch;
 		Vec3 newY = rotateAxis(axes[1], axes[0], pitchRad);
 		Vec3 newZ = rotateAxis(axes[2], axes[0], pitchRad);
@@ -122,47 +110,47 @@ public class RotatableHitbox {
 		rb = obbEZ;
 		if (Math.abs(tx * r02 + ty * r12 + tz * r22) > ra + rb)
 			return false;
-		// AABB X x OBB X
+
 		ra = aabbEY * absR20 + aabbEZ * absR10;
 		rb = obbEY * absR02 + obbEZ * absR01;
 		if (Math.abs(tz * r10 - ty * r20) > ra + rb)
 			return false;
-		// AABB X x OBB Y
+
 		ra = aabbEY * absR21 + aabbEZ * absR11;
 		rb = obbEX * absR02 + obbEZ * absR00;
 		if (Math.abs(tz * r11 - ty * r21) > ra + rb)
 			return false;
-		// AABB X x OBB Z
+
 		ra = aabbEY * absR22 + aabbEZ * absR12;
 		rb = obbEX * absR01 + obbEY * absR00;
 		if (Math.abs(tz * r12 - ty * r22) > ra + rb)
 			return false;
-		// AABB Y x OBB X
+
 		ra = aabbEX * absR20 + aabbEZ * absR00;
 		rb = obbEY * absR12 + obbEZ * absR11;
 		if (Math.abs(tx * r20 - tz * r00) > ra + rb)
 			return false;
-		// AABB Y x OBB Y
+
 		ra = aabbEX * absR21 + aabbEZ * absR01;
 		rb = obbEX * absR12 + obbEZ * absR10;
 		if (Math.abs(tx * r21 - tz * r01) > ra + rb)
 			return false;
-		// AABB Y x OBB Z
+
 		ra = aabbEX * absR22 + aabbEZ * absR02;
 		rb = obbEX * absR11 + obbEY * absR10;
 		if (Math.abs(tx * r22 - tz * r02) > ra + rb)
 			return false;
-		// AABB Z x OBB X
+
 		ra = aabbEX * absR10 + aabbEY * absR00;
 		rb = obbEY * absR22 + obbEZ * absR21;
 		if (Math.abs(ty * r00 - tx * r10) > ra + rb)
 			return false;
-		// AABB Z x OBB Y
+
 		ra = aabbEX * absR11 + aabbEY * absR01;
 		rb = obbEX * absR22 + obbEZ * absR20;
 		if (Math.abs(ty * r01 - tx * r11) > ra + rb)
 			return false;
-		// AABB Z x OBB Z
+
 		ra = aabbEX * absR12 + aabbEY * absR02;
 		rb = obbEX * absR21 + obbEY * absR20;
 		if (Math.abs(ty * r02 - tx * r12) > ra + rb)
@@ -201,29 +189,6 @@ public class RotatableHitbox {
 		return new AABB(this.center.x - extentsX, this.center.y - extentsY, this.center.z - extentsZ, this.center.x + extentsX, this.center.y + extentsY, this.center.z + extentsZ);
 	}
 
-	/*public List<BlockPos> getIntersectingBlocks() {
-		Set<BlockPos> blocks = new HashSet<>();
-		double step = 0.5;
-		int stepsX = (int) Math.ceil((this.halfExtents.x * 2) / step) + 1;
-		int stepsY = (int) Math.ceil((this.halfExtents.y * 2) / step) + 1;
-		int stepsZ = (int) Math.ceil((this.halfExtents.z * 2) / step) + 1;
-		for (int i = 0; i < stepsX; i++) {
-			double lerpX = (stepsX == 0) ? 0.0 : ((double) i / stepsX) * 2.0 - 1.0;
-			Vec3 offsetX = this.axes[0].scale(this.halfExtents.x * lerpX);
-			for (int j = 0; j < stepsY; j++) {
-				double lerpY = (stepsY == 0) ? 0.0 : ((double) j / stepsY) * 2.0 - 1.0;
-				Vec3 offsetY = this.axes[1].scale(this.halfExtents.y * lerpY);
-				for (int k = 0; k < stepsZ; k++) {
-					double lerpZ = (stepsZ == 0) ? 0.0 : ((double) k / stepsZ) * 2.0 - 1.0;
-					Vec3 offsetZ = this.axes[2].scale(this.halfExtents.z * lerpZ);
-					Vec3 samplePoint = this.center.add(offsetX).add(offsetY).add(offsetZ);
-					blocks.add(new BlockPos(Mth.floor(samplePoint.x), Mth.floor(samplePoint.y), Mth.floor(samplePoint.z)));
-				}
-			}
-		}
-		return new ArrayList<>(blocks);
-	}
-	*/
 	public List<BlockPos> getIntersectingBlocks() {
 		LongSet blockSet = new LongOpenHashSet();
 		double step = 0.5;
@@ -288,17 +253,17 @@ public class RotatableHitbox {
 					}
 				}
 			}
-			// X
+
 			drawLine(level, particleOption, v[0], v[4], step);
 			drawLine(level, particleOption, v[1], v[5], step);
 			drawLine(level, particleOption, v[2], v[6], step);
 			drawLine(level, particleOption, v[3], v[7], step);
-			// Y
+
 			drawLine(level, particleOption, v[0], v[2], step);
 			drawLine(level, particleOption, v[1], v[3], step);
 			drawLine(level, particleOption, v[4], v[6], step);
 			drawLine(level, particleOption, v[5], v[7], step);
-			// Z
+
 			drawLine(level, particleOption, v[0], v[1], step);
 			drawLine(level, particleOption, v[2], v[3], step);
 			drawLine(level, particleOption, v[4], v[5], step);

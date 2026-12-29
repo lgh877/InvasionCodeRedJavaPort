@@ -1,16 +1,10 @@
-package com.sweegy.invasioncodered.client.model.animations;// Save this class in your mod and generate all required imports
+package com.sweegy.invasioncodered.client.model.animations;
 
 import net.minecraft.client.animation.KeyframeAnimations;
 import net.minecraft.client.animation.Keyframe;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.AnimationChannel;
 
-
-/**
- * Made with Blockbench 5.1.3
- * Exported for Minecraft version 1.19 or later with Mojang mappings
- * @author Author
- */
 public class StonecutterManAnimation {
     public static final AnimationDefinition dead = AnimationDefinition.Builder.withLength(0.0F).looping()
             .addAnimation("LeftLeg", new AnimationChannel(AnimationChannel.Targets.ROTATION,

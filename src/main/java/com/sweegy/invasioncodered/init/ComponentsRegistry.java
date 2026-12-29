@@ -24,23 +24,23 @@ public class ComponentsRegistry {
     private static final ResourceLocation EMPTY_SLOT_DIAMOND = ResourceLocation.tryParse("item/empty_slot_diamond");
     private static final ResourceLocation EMPTY_SLOT_LAPIS_LAZULI = ResourceLocation.tryParse("item/empty_slot_lapis_lazuli");
     private static final ResourceLocation EMPTY_SLOT_AMETHYST_SHARD = ResourceLocation.tryParse("item/empty_slot_amethyst_shard");
-	//
+
 	private static final ChatFormatting TITLE_FORMAT = ChatFormatting.GRAY;
 	private static final ChatFormatting DESCRIPTION_FORMAT = ChatFormatting.BLUE;
-	public static final Component GASHSLIT_UPGRADE_APPLIES_TO = Component.translatable(//
-			Util.makeDescriptionId("item", ResourceLocation.tryParse("invasioncodered:smithing_template.gashslit_upgrade.applies_to"))//
+	public static final Component GASHSLIT_UPGRADE_APPLIES_TO = Component.translatable(
+			Util.makeDescriptionId("item", ResourceLocation.tryParse("invasioncodered:smithing_template.gashslit_upgrade.applies_to"))
 	).withStyle(DESCRIPTION_FORMAT);
-	public static final Component GASHSLIT_UPGRADE_INGREDIENTS = Component.translatable(//
-			Util.makeDescriptionId("item", ResourceLocation.tryParse("invasioncodered:gash_ingot"))//
+	public static final Component GASHSLIT_UPGRADE_INGREDIENTS = Component.translatable(
+			Util.makeDescriptionId("item", ResourceLocation.tryParse("invasioncodered:gash_ingot"))
 	).withStyle(DESCRIPTION_FORMAT);
-	public static final Component GASHSLIT_UPGRADE = Component.translatable(//
-			Util.makeDescriptionId("upgrade", ResourceLocation.tryParse("invasioncodered:gashslit_upgrade"))//
+	public static final Component GASHSLIT_UPGRADE = Component.translatable(
+			Util.makeDescriptionId("upgrade", ResourceLocation.tryParse("invasioncodered:gashslit_upgrade"))
 	).withStyle(TITLE_FORMAT);
-	public static final Component GASHSLIT_UPGRADE_BASE_SLOT_DESCRIPTION = Component.translatable(//
-			Util.makeDescriptionId("item", ResourceLocation.tryParse("invasioncodered:smithing_template.gashslit_upgrade.base_slot_description"))//
+	public static final Component GASHSLIT_UPGRADE_BASE_SLOT_DESCRIPTION = Component.translatable(
+			Util.makeDescriptionId("item", ResourceLocation.tryParse("invasioncodered:smithing_template.gashslit_upgrade.base_slot_description"))
 	);
-	public static final Component GASHSLIT_UPGRADE_ADDITIONS_SLOT_DESCRIPTION = Component.translatable(//
-			Util.makeDescriptionId("item", ResourceLocation.tryParse("invasioncodered:smithing_template.gashslit_upgrade.additions_slot_description"))//
+	public static final Component GASHSLIT_UPGRADE_ADDITIONS_SLOT_DESCRIPTION = Component.translatable(
+			Util.makeDescriptionId("item", ResourceLocation.tryParse("invasioncodered:smithing_template.gashslit_upgrade.additions_slot_description"))
 	);
 
 	public static List<ResourceLocation> createUpgradeIconListArmorOnly() {

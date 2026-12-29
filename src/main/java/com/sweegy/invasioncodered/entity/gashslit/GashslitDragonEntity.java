@@ -9,8 +9,10 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
+//? if <1.21.1 {
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
+//?}
 
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.Level;
@@ -35,8 +37,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.EntityDataAccessor;
+//? if <1.21.1 {
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
+//?}
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 
@@ -46,7 +50,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.core.particles.ParticleTypes;
+//? if <1.21.1 {
 import net.minecraftforge.event.ForgeEventFactory;
+//?} else {
+
+/*import net.neoforged.neoforge.event.EventHooks;
+
+*///?}
 
 import javax.annotation.Nullable;
 
@@ -54,19 +64,27 @@ import java.util.UUID;
 
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModEntities;
 import com.sweegy.invasioncodered.entity.ai.goals.VexLikeRandomMoveGoal;
-import com.sweegy.invasioncodered.entity.ai.goals.DoNothingGoalUniversal;
+import com.sweegy.invasioncodered.entity.ai.goals.DoNothingGoalGlobal;
 import com.sweegy.invasioncodered.entity.ai.goals.CopyOwnerTargetGoal;
 
 public class GashslitDragonEntity extends Monster implements TraceableEntity {
 	public static final EntityDataAccessor<Boolean> DATA_isShooting = SynchedEntityData.defineId(GashslitDragonEntity.class, EntityDataSerializers.BOOLEAN);
 
+	//? if <1.21.1 {
 	public GashslitDragonEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(InvasioncoderedsweegyportModEntities.GASHSLIT_DRAGON.get(), world);
 	}
 
+	//?}
 	public GashslitDragonEntity(EntityType<GashslitDragonEntity> type, Level world) {
 		super(type, world);
+		//? if <1.21.1 {
 		setMaxUpStep(0.6f);
+		//?} else {
+		
+		/*getAttribute(Attributes.STEP_HEIGHT).setBaseValue(0.6f);
+		
+		*///?}
 		xpReward = 0;
 		setNoAi(false);
 		setPersistenceRequired();
@@ -80,12 +98,25 @@ public class GashslitDragonEntity extends Monster implements TraceableEntity {
 
     @Override
     @Nullable
+    //? if <1.21.1 {
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor p_34297_, DifficultyInstance p_34298_, MobSpawnType p_34299_, @Nullable SpawnGroupData p_34300_, @Nullable CompoundTag p_34301_) {
+    //?} else {
+    
+    /*public SpawnGroupData finalizeSpawn(ServerLevelAccessor p_34297_, DifficultyInstance p_34298_, MobSpawnType p_34299_, @Nullable SpawnGroupData p_34300_) {
+    
+    *///?}
         EntityUtil.setConfigattribute(this, InvasionCodeRedConfig.CURSED_DRAGON_HEALTH_MULTIPLIER.get(), InvasionCodeRedConfig.CURSED_DRAGON_DAMAGE_MULTIPLIER.get());
+        //? if <1.21.1 {
         return super.finalizeSpawn(p_34297_, p_34298_, p_34299_, p_34300_, p_34301_);
+        //?} else {
+        
+        /*return super.finalizeSpawn(p_34297_, p_34298_, p_34299_, p_34300_);
+        
+        *///?}
     }
 
 	@Override
+	//? if <1.21.1 {
 	public Packet<ClientGamePacketListener> getAddEntityPacket() {
 		return NetworkHooks.getEntitySpawningPacket(this);
 	}
@@ -94,6 +125,13 @@ public class GashslitDragonEntity extends Monster implements TraceableEntity {
 	protected void defineSynchedData() {
 		super.defineSynchedData();
 		this.entityData.define(DATA_isShooting, false);
+	//?} else {
+	
+	/*protected void defineSynchedData(SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(DATA_isShooting, false);
+	
+	*///?}
 	}
 
 	@Override
@@ -109,7 +147,7 @@ public class GashslitDragonEntity extends Monster implements TraceableEntity {
 				return getShootingState();
 			}
 		};
-		goalSelector.addGoal(0, new DoNothingGoalUniversal(this) {
+		goalSelector.addGoal(0, new DoNothingGoalGlobal(this) {
 			@Override
 			public boolean isInAction() {
 				return getShootingState();
@@ -182,10 +220,12 @@ public class GashslitDragonEntity extends Monster implements TraceableEntity {
 	{
 	}
 
+	//? if <1.21.1 {
 	@Override
 	public MobType getMobType() {
 		return MobType.UNDEFINED;
 	}
+	//?}
 
 	@Override
 	public boolean removeWhenFarAway(double distanceToClosestPlayer) {
@@ -280,12 +320,24 @@ public class GashslitDragonEntity extends Monster implements TraceableEntity {
         for (MobEffectInstance effect : getActiveEffects()) {
             tamed.addEffect(new MobEffectInstance(effect));
         }
+        //? if <1.21.1 {
         if (ForgeEventFactory.onAnimalTame(tamed, player)) {
+        //?} else {
+        
+        /*if (EventHooks.onAnimalTame(tamed, player)) {
+        
+        *///?}
             spawnTameFailureParticles(server);
             return InteractionResult.CONSUME;
         }
         tamed.setOwnerUUID(player.getUUID());
+        //? if <1.21.1 {
         tamed.setTame(true);
+        //?} else {
+        
+        /*tamed.setTame(true, true);
+        
+        *///?}
         tamed.setHealth(tamed.getMaxHealth());
         tamed.setPersistenceRequired();
         if (!server.addFreshEntity(tamed)) {

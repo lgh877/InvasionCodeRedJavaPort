@@ -21,7 +21,6 @@ import com.sweegy.invasioncodered.client.model.animations.GashslitAnimation;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-
 public class GashslitAnimatedModel extends ModelGashslit<GashslitEntity> implements ArmedModel, IHierachicalHeadedModel {
 
     public final ModelPart root;

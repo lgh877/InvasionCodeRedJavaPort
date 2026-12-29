@@ -1,10 +1,17 @@
 package com.sweegy.invasioncodered.entity.projectile;
 
+//? if >=1.21.1 {
+
+/*import net.minecraft.network.syncher.SynchedEntityData;
+
+*///?}
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModParticleTypes;
 import com.sweegy.invasioncodered.util.ServerLevelRelatedUtils;
 import net.minecraft.server.level.ServerLevel;
+//? if <1.21.1 {
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
+//?}
 
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.HitResult;
@@ -20,8 +27,10 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.sounds.SoundEvents;
+//? if <1.21.1 {
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
+//?}
 import net.minecraft.nbt.CompoundTag;
 
 import javax.annotation.Nullable;
@@ -44,12 +53,14 @@ public class GashSlitSlashProjectileEntity extends Projectile {
 	@Nullable
 	private List<Entity> piercedAndKilledEntities;
 
+	//? if <1.21.1 {
 	public GashSlitSlashProjectileEntity(PlayMessages.SpawnEntity packet, Level world) {
 		super(InvasioncoderedsweegyportModEntities.GASH_SLIT_SLASH_PROJECTILE.get(), world);
 		this.setNoGravity(true);
 		this.setInitialRotation();
 	}
 
+	//?}
 	public GashSlitSlashProjectileEntity(EntityType<? extends GashSlitSlashProjectileEntity> type, Level world) {
 		super(type, world);
 		this.setNoGravity(true);
@@ -67,12 +78,18 @@ public class GashSlitSlashProjectileEntity extends Projectile {
 	}
 
 	@Override
+	//? if <1.21.1 {
 	protected void defineSynchedData() {
 	}
 
 	@Override
 	public Packet<ClientGamePacketListener> getAddEntityPacket() {
 		return NetworkHooks.getEntitySpawningPacket(this);
+	//?} else {
+	
+	/*protected void defineSynchedData(SynchedEntityData.Builder builder) {
+	
+	*///?}
 	}
 
 	public void setInitialRotation() {
@@ -94,7 +111,14 @@ public class GashSlitSlashProjectileEntity extends Projectile {
 		}
 		if (!this.level().isClientSide()) {
 			HitResult hitresult = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
-			if (hitresult.getType() != HitResult.Type.MISS) {
+			if (hitresult.getType() != HitResult.Type.MISS
+					//? if <1.21.1 {
+					&& !net.minecraftforge.event.ForgeEventFactory.onProjectileImpact(this, hitresult)) {
+					//?} else {
+					
+					/*&& !net.neoforged.neoforge.event.EventHooks.onProjectileImpact(this, hitresult)) {
+					
+					*///?}
 				this.onHit(hitresult);
 				if (this.isRemoved())
 					return;

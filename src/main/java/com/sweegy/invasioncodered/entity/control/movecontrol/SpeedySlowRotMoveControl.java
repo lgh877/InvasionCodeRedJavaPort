@@ -1,6 +1,5 @@
 package com.sweegy.invasioncodered.entity.control.movecontrol;
 
-
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.level.ClipContext;

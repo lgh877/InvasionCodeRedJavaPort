@@ -146,14 +146,22 @@ public abstract class ItemRendererMixin {
     }
 
     @Inject(
+            //? if <1.21.1 {
             method = "getArmorFoilBuffer(Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/renderer/RenderType;ZZ)Lcom/mojang/blaze3d/vertex/VertexConsumer;",
+            //?} else {
+            
+            /*method = "getArmorFoilBuffer(Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/renderer/RenderType;Z)Lcom/mojang/blaze3d/vertex/VertexConsumer;",
+            
+            *///?}
             at = @At("HEAD"),
             cancellable = true
     )
     private static void swapArmorFoil(
             MultiBufferSource pBufferSource,
             RenderType pRenderType,
+            //? if <1.21.1 {
             boolean pNoEntity,
+            //?}
             boolean pWithGlint,
             CallbackInfoReturnable<VertexConsumer> cir) {
 
@@ -161,7 +169,6 @@ public abstract class ItemRendererMixin {
             return;
         }
 
-        // HumanoidArmorLayerMixin에서 캡처한 아이템을 가져옵니다.
         ItemStack stack = ICustomGlint.CURRENT_ITEM.get();
 
         if (stack == null || stack.isEmpty()) {

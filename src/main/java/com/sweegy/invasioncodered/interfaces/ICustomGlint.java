@@ -7,7 +7,7 @@ public interface ICustomGlint {
     ResourceLocation getCustomGlintTexture(ItemStack stack);
 
     default boolean hasCustomGlint(ItemStack stack) {
-        // isEnchanted()
+
         return stack.hasFoil();
     }
 

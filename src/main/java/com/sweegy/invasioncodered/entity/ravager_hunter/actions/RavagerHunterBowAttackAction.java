@@ -40,21 +40,24 @@ public class RavagerHunterBowAttackAction {
             LivingEntity target = mob.getTarget();
             mob.stopUsingItem();
             if (target != null && target.isAlive()) {
-//                Arrow arrow = new Arrow(mob.level(), mob);
-//                arrow.setBaseDamage(4.0D);
-//                arrow.setKnockback(1);
-//                double dx = target.getX() - mob.getX();
-//                double dy = target.getY(0.3333333333D) - arrow.getY();
-//                double dz = target.getZ() - mob.getZ();
-//                double horizontal = Math.sqrt(dx * dx + dz * dz);
-//                arrow.shoot(dx, dy + horizontal * 0.2D, dz, 1.6F, 8.0F);
-//                mob.level().addFreshEntity(arrow);
-//                mob.playSound(SoundEvents.ARROW_SHOOT, 1.0F, 1.0F);
+
                 ItemStack itemstack = mob.getProjectile(mob.getItemInHand(ProjectileUtil.getWeaponHoldingHand(mob, item -> item instanceof net.minecraft.world.item.BowItem)));
+                //? if <1.21.1 {
                 AbstractArrow abstractarrow = ProjectileUtil.getMobArrow(mob, itemstack, BowItem.getPowerForTime(20));
+                //?} else {
+                
+                /*AbstractArrow abstractarrow = ProjectileUtil.getMobArrow(mob, itemstack, BowItem.getPowerForTime(20), mob.getMainHandItem());
+                
+                *///?}
                 abstractarrow.setPos(mob.position().add(0,mob.getBbWidth()*1.642,0));
                 if (mob.getMainHandItem().getItem() instanceof net.minecraft.world.item.BowItem)
+                    //? if <1.21.1 {
                     abstractarrow = ((net.minecraft.world.item.BowItem)mob.getMainHandItem().getItem()).customArrow(abstractarrow);
+                    //?} else {
+                    
+                    /*abstractarrow = ((net.minecraft.world.item.BowItem)mob.getMainHandItem().getItem()).customArrow(abstractarrow, itemstack, mob.getMainHandItem());
+                    
+                    *///?}
                 double dx = target.getX() - mob.getX();
                 double dy = target.getY(0.3333333333D) - abstractarrow.getY();
                 double dz = target.getZ() - mob.getZ();

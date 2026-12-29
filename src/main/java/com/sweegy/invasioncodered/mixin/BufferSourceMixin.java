@@ -1,3 +1,4 @@
+//? if <1.21.1 {
 package com.sweegy.invasioncodered.mixin;
 
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -25,3 +26,4 @@ public class BufferSourceMixin {
         this.fixedBuffers = mutableBuffers;
     }
 }
+//?}

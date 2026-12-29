@@ -1,5 +1,10 @@
 package com.sweegy.invasioncodered.event.susanoo;
 
+//? if >=1.21.1 {
+
+/*import net.neoforged.fml.common.EventBusSubscriber;
+
+*///?}
 import com.sweegy.invasioncodered.InvasioncoderedsweegyportMod;
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModAttributes;
 import net.minecraft.client.Minecraft;
@@ -7,14 +12,28 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+//? if <1.21.1 {
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+//?} else {
+
+/*import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+
+*///?}
 
 import java.util.*;
 
+//? if <1.21.1 {
 @Mod.EventBusSubscriber(modid = InvasioncoderedsweegyportMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+//?} else {
+
+/*@EventBusSubscriber(modid = InvasioncoderedsweegyportMod.MODID, value = Dist.CLIENT)
+
+*///?}
 public class SusanooAlphaManager {
     private static final float MAX_ALPHA = 0.15f;
     private static final float FADE_SPEED = 0.0075f;
@@ -30,10 +49,17 @@ public class SusanooAlphaManager {
     private static ClientLevel trackedLevel;
 
     @SubscribeEvent
+    //? if <1.21.1 {
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) {
             return;
         }
+    //?} else {
+    
+    /*public static void onClientTick(ClientTickEvent.Post event) {
+
+    
+    *///?}
         Minecraft mc = Minecraft.getInstance();
         ClientLevel level = synchronizeLevel(mc);
         if (level == null || mc.isPaused()) {
@@ -63,7 +89,13 @@ public class SusanooAlphaManager {
         if (!entity.isAlive()) {
             return false;
         }
+        //? if <1.21.1 {
         AttributeInstance attribute = entity.getAttribute(InvasioncoderedsweegyportModAttributes.GASHSLIT_EQUITMENT_STATE_CHECKER.get());
+        //?} else {
+        
+        /*AttributeInstance attribute = entity.getAttribute(InvasioncoderedsweegyportModAttributes.GASHSLIT_EQUITMENT_STATE_CHECKER);
+        
+        *///?}
         if (attribute == null) {
             return false;
         }

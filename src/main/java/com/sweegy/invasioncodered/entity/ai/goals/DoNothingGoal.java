@@ -11,10 +11,10 @@ public class DoNothingGoal<T extends Mob & IActionStateMob> extends Goal {
 
 	public DoNothingGoal(T mob) {
 		this.mob = mob;
-		this.setFlags(EnumSet.of(//
-				Goal.Flag.MOVE, //
-				Goal.Flag.LOOK, //
-				Goal.Flag.JUMP//
+		this.setFlags(EnumSet.of(
+				Goal.Flag.MOVE,
+				Goal.Flag.LOOK,
+				Goal.Flag.JUMP
 		));
 	}
 

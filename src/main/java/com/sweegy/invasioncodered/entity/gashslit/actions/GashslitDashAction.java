@@ -51,10 +51,22 @@ public class GashslitDashAction {
             LaserHitbox hitbox = new LaserHitbox(x, y + width * 2, z, lookVec, lookVec.length(), width * 3);
             float attackDamage = (float) mob.getAttribute(Attributes.ATTACK_DAMAGE).getValue() * (mob.isIn2Phase() ? 1.46f : 3.53f) * InvasionCodeRedConfig.GASHSLIT_DAMAGE_MULTIPLIER.get().floatValue();
 
+            //? if <1.21.1 {
             if (net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(mob.level(), mob)) {
+            //?} else {
+            
+            /*if (net.neoforged.neoforge.event.EventHooks.canEntityGrief(mob.level(), mob)) {
+            
+            *///?}
                 for (BlockPos blockpos : hitbox.getIntersectingBlocks()) {
                     BlockState blockstate = world.getBlockState(blockpos);
+                    //? if <1.21.1 {
                     if (EntityUtil.canDestroy(blockstate) && net.minecraftforge.event.ForgeEventFactory.onEntityDestroyBlock(mob, blockpos, blockstate))
+                    //?} else {
+                    
+                    /*if (EntityUtil.canDestroy(blockstate) && net.neoforged.neoforge.event.EventHooks.onEntityDestroyBlock(mob, blockpos, blockstate))
+                    
+                    *///?}
                         world.destroyBlock(blockpos, true, mob);
                 }
             }

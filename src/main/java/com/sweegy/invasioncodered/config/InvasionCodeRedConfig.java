@@ -1,15 +1,22 @@
 package com.sweegy.invasioncodered.config;
 
+//? if <1.21.1 {
 import net.minecraftforge.common.ForgeConfigSpec;
+//?} else {
+
+/*import net.neoforged.neoforge.common.ModConfigSpec;
+
+*///?}
 
 import java.util.List;
 
 public class InvasionCodeRedConfig {
+    //? if <1.21.1 {
     public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
     public static final ForgeConfigSpec.ConfigValue<Double> GASHSLIT_HEALTH_MULTIPLIER;
     public static final ForgeConfigSpec.ConfigValue<Double> GASHSLIT_DAMAGE_MULTIPLIER;
-    public static final ForgeConfigSpec.ConfigValue<Float> GASHSLIT_ANIM_FRAME;
+    public static final ForgeConfigSpec.ConfigValue<Double> GASHSLIT_ANIM_FRAME;
     public static final ForgeConfigSpec.ConfigValue<Double> CURSED_DRAGON_HEALTH_MULTIPLIER;
     public static final ForgeConfigSpec.ConfigValue<Double> CURSED_DRAGON_DAMAGE_MULTIPLIER;
     public static final ForgeConfigSpec.ConfigValue<Double> CURSED_DRAGON_KNOCKBACK_MULTIPLIER;
@@ -21,18 +28,48 @@ public class InvasionCodeRedConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> STONE_CUTTER_MAN_SIDE_MOVE_CHANCE;
     public static final ForgeConfigSpec.ConfigValue<Double> STONE_CUTTER_MAN_HEALTH_MULTIPLIER;
     public static final ForgeConfigSpec.ConfigValue<Double> STONE_CUTTER_MAN_DAMAGE_MULTIPLIER;
-    public static final ForgeConfigSpec.ConfigValue<Float> STONE_CUTTER_MAN_ANIM_FRAME;
+    public static final ForgeConfigSpec.ConfigValue<Double> STONE_CUTTER_MAN_ANIM_FRAME;
     public static final ForgeConfigSpec.ConfigValue<Double> RAVAGER_HUNTER_HEALTH_MULTIPLIER;
     public static final ForgeConfigSpec.ConfigValue<Double> RAVAGER_HUNTER_DAMAGE_MULTIPLIER;
-    public static final ForgeConfigSpec.ConfigValue<Float> RAVAGER_HUNTER_ANIM_FRAME;
+    public static final ForgeConfigSpec.ConfigValue<Double> RAVAGER_HUNTER_ANIM_FRAME;
+    //?} else {
+    
+    /*public static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.ConfigValue<Double> GASHSLIT_HEALTH_MULTIPLIER;
+    public static final ModConfigSpec.ConfigValue<Double> GASHSLIT_DAMAGE_MULTIPLIER;
+    public static final ModConfigSpec.ConfigValue<Double> GASHSLIT_ANIM_FRAME;
+    public static final ModConfigSpec.ConfigValue<Double> CURSED_DRAGON_HEALTH_MULTIPLIER;
+    public static final ModConfigSpec.ConfigValue<Double> CURSED_DRAGON_DAMAGE_MULTIPLIER;
+    public static final ModConfigSpec.ConfigValue<Double> CURSED_DRAGON_KNOCKBACK_MULTIPLIER;
+    public static final ModConfigSpec.ConfigValue<Integer> CURSED_DRAGON_SHOOT_FREQUENCY;
+    public static final ModConfigSpec.ConfigValue<Double> CURSED_DRAGON_SHOOT_CHANCE;
+    public static final ModConfigSpec.ConfigValue<Integer> CURSED_DRAGON_LIFE_SPAN;
+    public static final ModConfigSpec.ConfigValue<Double> STONE_CUTTER_MAN_MELEE_COMBO_CHANCE;
+    public static final ModConfigSpec.ConfigValue<Integer> STONE_CUTTER_MAN_KNOCK_CHANCE;
+    public static final ModConfigSpec.ConfigValue<Integer> STONE_CUTTER_MAN_SIDE_MOVE_CHANCE;
+    public static final ModConfigSpec.ConfigValue<Double> STONE_CUTTER_MAN_HEALTH_MULTIPLIER;
+    public static final ModConfigSpec.ConfigValue<Double> STONE_CUTTER_MAN_DAMAGE_MULTIPLIER;
+    public static final ModConfigSpec.ConfigValue<Double> STONE_CUTTER_MAN_ANIM_FRAME;
+    public static final ModConfigSpec.ConfigValue<Double> RAVAGER_HUNTER_HEALTH_MULTIPLIER;
+    public static final ModConfigSpec.ConfigValue<Double> RAVAGER_HUNTER_DAMAGE_MULTIPLIER;
+    public static final ModConfigSpec.ConfigValue<Double> RAVAGER_HUNTER_ANIM_FRAME;
+    
+    *///?}
 
+    //? if <1.21.1 {
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> CUSTOM_RAIDER_LIST;
+    //?} else {
+    
+    /*public static final ModConfigSpec.ConfigValue<List<? extends String>> CUSTOM_RAIDER_LIST;
+    
+    *///?}
 
     static {
         BUILDER.push("Gashslit Details");
         GASHSLIT_HEALTH_MULTIPLIER = BUILDER.comment("Multiplies health of Gashslit").define("Health Multiplier", (double) 1);
         GASHSLIT_DAMAGE_MULTIPLIER = BUILDER.comment("Multiplies damage of Gashslit").define("Damage Multiplier", (double) 1);
-        GASHSLIT_ANIM_FRAME = BUILDER.comment("Sets the max framerate of Gashslit's animation\nGood for FPS optimization or funny look if you set the frame low").define("Framerate controller", 60f);
+        GASHSLIT_ANIM_FRAME = BUILDER.comment("Sets the max framerate of Gashslit's animation\nGood for FPS optimization or funny look if you set the frame low").define("Framerate controller", 60.0D);
         BUILDER.pop();
 
         BUILDER.push("Cursed Dragon Details");
@@ -47,7 +84,7 @@ public class InvasionCodeRedConfig {
         BUILDER.push("StoneCutterMan Details");
         STONE_CUTTER_MAN_HEALTH_MULTIPLIER = BUILDER.comment("Multiplies health of StoneCutterMan").define("Health Multiplier", (double) 1);
         STONE_CUTTER_MAN_DAMAGE_MULTIPLIER = BUILDER.comment("Multiplies damage of StoneCutterMan").define("Damage Multiplier", (double) 1);
-        STONE_CUTTER_MAN_ANIM_FRAME = BUILDER.comment("Sets the max framerate of StoneCutterMan's animation\nGood for FPS optimization or funny look if you set the frame low").define("Framerate controller", 60f);
+        STONE_CUTTER_MAN_ANIM_FRAME = BUILDER.comment("Sets the max framerate of StoneCutterMan's animation\nGood for FPS optimization or funny look if you set the frame low").define("Framerate controller", 60.0D);
         STONE_CUTTER_MAN_MELEE_COMBO_CHANCE = BUILDER.comment("Sets StoneCutterMan's chance to use melee attack in row").define("Melee Combo Chance", 0.3);
         STONE_CUTTER_MAN_KNOCK_CHANCE = BUILDER.comment("Sets StoneCutterMan's chance to be knocked when attacked. Cacluated with side move chance is added.").define("Knock Chance", 5);
         STONE_CUTTER_MAN_SIDE_MOVE_CHANCE = BUILDER.comment("Sets StoneCutterMan's chance to use side move when attacked. Cacluated with knock chance is added.").define("Side Move Chance", 10);
@@ -56,7 +93,7 @@ public class InvasionCodeRedConfig {
         BUILDER.push("Ravager Hunter Details");
         RAVAGER_HUNTER_HEALTH_MULTIPLIER = BUILDER.comment("Multiplies health of Ravager Hunter").define("Health Multiplier", (double) 1);
         RAVAGER_HUNTER_DAMAGE_MULTIPLIER = BUILDER.comment("Multiplies damage of Ravager Hunter").define("Damage Multiplier", (double) 1);
-        RAVAGER_HUNTER_ANIM_FRAME = BUILDER.comment("Sets the max framerate of Ravager Hunter's animation\nGood for FPS optimization or funny look if you set the frame low").define("Framerate controller", 60f);
+        RAVAGER_HUNTER_ANIM_FRAME = BUILDER.comment("Sets the max framerate of Ravager Hunter's animation\nGood for FPS optimization or funny look if you set the frame low").define("Framerate controller", 60.0D);
         BUILDER.pop();
 
         BUILDER.push("Custom Raiders");

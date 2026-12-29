@@ -1,4 +1,10 @@
 package com.sweegy.invasioncodered.client.renderer.layer;
+//? if >=1.21.1 {
+
+
+/*import static com.sweegy.invasioncodered.client.renderer.CustomRenderTypes.packedColor;
+
+*///?}
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -38,7 +44,13 @@ public class GlobalSusanooLayer<T extends LivingEntity, M extends EntityModel<T>
         float offset = ageInTicks * 0.03f % 1.0f;
 
         VertexConsumer vertexConsumer2 = bufferSource.getBuffer(CustomRenderTypes.customEnergySwirl2(LAYER_TEXTURE2, offset, offset));
+        //? if <1.21.1 {
         this.getParentModel().renderToBuffer(poseStack, vertexConsumer2, 15728640, OverlayTexture.NO_OVERLAY, alpha, alpha, alpha, 1.0f);
+        //?} else {
+        
+        /*this.getParentModel().renderToBuffer(poseStack, vertexConsumer2, 15728640, OverlayTexture.NO_OVERLAY, packedColor(alpha, alpha, alpha, 1));
+        
+        *///?}
 
         poseStack.pushPose();
         float scale = entity.getBbHeight() / 2.0f;
@@ -55,12 +67,18 @@ public class GlobalSusanooLayer<T extends LivingEntity, M extends EntityModel<T>
             setRotation(sharedModel.rightArm, hm.rightArm);
             setRotation(sharedModel.leftArm, hm.leftArm);
         }else if(this.getParentModel() instanceof IllagerModel<?> im){
-            setRotation(sharedModel.trueHead, im.head);
-            setRotation(sharedModel.rightArm, im.rightArm);
-            setRotation(sharedModel.leftArm, im.leftArm);
+            setRotation(sharedModel.trueHead, im.getHead());
+            setRotation(sharedModel.rightArm, im.root().getChild("right_arm"));
+            setRotation(sharedModel.leftArm, im.root().getChild("left_arm"));
         }
         VertexConsumer vertexConsumer = bufferSource.getBuffer(CustomRenderTypes.customEnergySwirl(LAYER_TEXTURE, offset, offset));
+        //? if <1.21.1 {
         sharedModel.renderToBuffer(poseStack, vertexConsumer, 15728640, OverlayTexture.NO_OVERLAY, alpha, alpha, alpha, 1.0f);
+        //?} else {
+        
+        /*sharedModel.renderToBuffer(poseStack, vertexConsumer, 15728640, OverlayTexture.NO_OVERLAY, packedColor(alpha, alpha, alpha, 1));
+        
+        *///?}
 
         poseStack.popPose();
     }

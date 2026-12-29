@@ -1,13 +1,22 @@
 pluginManagement {
     repositories {
+        maven { url = uri('https://maven.kikugie.dev/releases') }
+        maven { url = uri('https://maven.neoforged.net/releases') }
         gradlePluginPortal()
-        maven {
-            name = 'MinecraftForge'
-            url = 'https://maven.minecraftforge.net/'
-        }
+        mavenCentral()
     }
 }
 
 plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.7.0'
+    id 'dev.kikugie.stonecutter' version '0.6.2'
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.9.0'
+}
+
+rootProject.name = 'InvasionCodeRed'
+stonecutter {
+    create(rootProject) {
+        vers('1.20.1-forge', '1.20.1')
+        vers('1.21.1-neoforge', '1.21.1')
+        vcsVersion = '1.20.1-forge'
+    }
 }

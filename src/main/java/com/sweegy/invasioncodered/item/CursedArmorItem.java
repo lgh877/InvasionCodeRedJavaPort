@@ -1,21 +1,52 @@
 package com.sweegy.invasioncodered.item;
 
+//? if <1.21.1 {
 import com.google.common.collect.Multimap;
+//?} else {
+
+/*import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+
+import net.neoforged.fml.common.EventBusSubscriber;
+
+import net.neoforged.bus.api.SubscribeEvent;
+
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+
+import net.minecraft.world.entity.EquipmentSlotGroup;
+
+import com.sweegy.invasioncodered.init.CursedArmorMaterial;
+
+
+*///?}
 import com.sweegy.invasioncodered.init.CustomGlintRegistry;
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModAttributes;
+//? if <1.21.1 {
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModSounds;
+//?}
 import com.sweegy.invasioncodered.interfaces.ICustomGlint;
 import com.sweegy.invasioncodered.util.ItemModifierUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+//? if <1.21.1 {
 import net.minecraft.world.entity.ai.attributes.Attribute;
+//?}
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+//? if <1.21.1 {
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
+//?} else {
 
+/*import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+
+*///?}
+
+//? if <1.21.1 {
 import net.minecraft.world.item.crafting.Ingredient;
+//?}
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ArmorMaterial;
@@ -23,7 +54,9 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Entity;
+//? if <1.21.1 {
 import net.minecraft.sounds.SoundEvent;
+//?}
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.HumanoidModel;
@@ -41,6 +74,7 @@ import com.sweegy.invasioncodered.client.model.GashslitLeggingsAnimatedModel;
 
 public abstract class CursedArmorItem extends ArmorItem implements ICustomGlint {
 	public CursedArmorItem(ArmorItem.Type type, Item.Properties properties) {
+		//? if <1.21.1 {
 		super(new ArmorMaterial() {
 			@Override
 			public int getDurabilityForType(ArmorItem.Type type) {
@@ -82,6 +116,11 @@ public abstract class CursedArmorItem extends ArmorItem implements ICustomGlint 
 				return 0.1f;
 			}
 		}, type, properties);
+		//?} else {
+		
+		/*super(CursedArmorMaterial.CURSED_ARMOR, type, properties.durability(type.getDurability(37)));
+		
+		*///?}
 	}
 
     @Override
@@ -95,9 +134,22 @@ public abstract class CursedArmorItem extends ArmorItem implements ICustomGlint 
     }
 
     @Override
+    //? if <1.21.1 {
     public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
         Multimap<Attribute, AttributeModifier> defaultModifiers = super.getDefaultAttributeModifiers(slot);
+    //?} else {
+    
+    /*public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
+        EquipmentSlot slot = this.type.getSlot();
+        return ItemModifierUtils.appendModifier(super.getDefaultAttributeModifiers(stack),
+                InvasioncoderedsweegyportModAttributes.GASHSLIT_EQUITMENT_STATE_CHECKER,
+                ResourceLocation.fromNamespaceAndPath("invasioncodered", "cursed_armor/" + slot.getName()),
+                EquipmentSlotGroup.bySlot(slot), 1.0D, AttributeModifier.Operation.ADD_VALUE);
+    }
+    
+    *///?}
 
+        //? if <1.21.1 {
         if (slot == this.type.getSlot()) {
             return ItemModifierUtils.appendModifier(
                     defaultModifiers,
@@ -107,9 +159,32 @@ public abstract class CursedArmorItem extends ArmorItem implements ICustomGlint 
                     1.0D,
                     AttributeModifier.Operation.ADDITION
             );
+        //?} else {
+        
+    /*protected abstract void registerModel(Consumer<IClientItemExtensions> consumer);
+
+    @EventBusSubscriber(modid = "invasioncodered", value = Dist.CLIENT)
+    public static final class ClientModels {
+        @SubscribeEvent
+        public static void register(RegisterClientExtensionsEvent event) {
+            register(event, InvasioncoderedsweegyportModItems.CURSED_ARMOR_HELMET.get());
+            register(event, InvasioncoderedsweegyportModItems.CURSED_ARMOR_CHESTPLATE.get());
+            register(event, InvasioncoderedsweegyportModItems.CURSED_ARMOR_LEGGINGS.get());
+            register(event, InvasioncoderedsweegyportModItems.CURSED_ARMOR_BOOTS.get());
+        
+        *///?}
         }
 
+        //? if <1.21.1 {
         return defaultModifiers;
+        //?} else {
+        
+        /*private static void register(RegisterClientExtensionsEvent event, Item item) {
+            CursedArmorItem armor = (CursedArmorItem) item;
+            armor.registerModel(extension -> event.registerItem(extension, item));
+        }
+        
+        *///?}
     }
 
 	public static class Helmet extends CursedArmorItem {
@@ -118,7 +193,13 @@ public abstract class CursedArmorItem extends ArmorItem implements ICustomGlint 
 		}
 
 		@Override
+		//? if <1.21.1 {
 		public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+		//?} else {
+		
+		/*protected void registerModel(Consumer<IClientItemExtensions> consumer) {
+		
+		*///?}
 			consumer.accept(new IClientItemExtensions() {
 				private HumanoidModel armorModel = null;
 
@@ -141,8 +222,15 @@ public abstract class CursedArmorItem extends ArmorItem implements ICustomGlint 
 		}
 
 		@Override
+		//? if <1.21.1 {
 		public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
 			return "invasioncodered:textures/entities/gashslit_helmet_texture.png";
+		//?} else {
+		
+		/*public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
+			return ResourceLocation.parse("invasioncodered:textures/entities/gashslit_helmet_texture.png");
+		
+		*///?}
 		}
 	}
 
@@ -152,7 +240,13 @@ public abstract class CursedArmorItem extends ArmorItem implements ICustomGlint 
 		}
 
 		@Override
+		//? if <1.21.1 {
 		public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+		//?} else {
+		
+		/*protected void registerModel(Consumer<IClientItemExtensions> consumer) {
+		
+		*///?}
 			consumer.accept(new IClientItemExtensions() {
 				private HumanoidModel armorModel = null;
 
@@ -175,8 +269,15 @@ public abstract class CursedArmorItem extends ArmorItem implements ICustomGlint 
 		}
 
 		@Override
+		//? if <1.21.1 {
 		public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
 			return "invasioncodered:textures/entities/gashslit_armor.png";
+		//?} else {
+		
+		/*public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
+			return ResourceLocation.parse("invasioncodered:textures/entities/gashslit_armor.png");
+		
+		*///?}
 		}
 	}
 
@@ -186,7 +287,13 @@ public abstract class CursedArmorItem extends ArmorItem implements ICustomGlint 
 		}
 
 		@Override
+		//? if <1.21.1 {
 		public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+		//?} else {
+		
+		/*protected void registerModel(Consumer<IClientItemExtensions> consumer) {
+		
+		*///?}
 			consumer.accept(new IClientItemExtensions() {
 				private GashslitLeggingsAnimatedModel<LivingEntity> armorModel = null;
 
@@ -194,12 +301,18 @@ public abstract class CursedArmorItem extends ArmorItem implements ICustomGlint 
 				@OnlyIn(Dist.CLIENT)
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
 					if (armorModel == null) {
-						armorModel = new GashslitLeggingsAnimatedModel<>(//
-								Minecraft.getInstance().getEntityModels().bakeLayer(GashslitLeggingsAnimatedModel.LAYER_LOCATION)//
+						armorModel = new GashslitLeggingsAnimatedModel<>(
+								Minecraft.getInstance().getEntityModels().bakeLayer(GashslitLeggingsAnimatedModel.LAYER_LOCATION)
 						);
 					}
 					defaultModel.copyPropertiesTo((HumanoidModel) armorModel);
+					//? if <1.21.1 {
 					float partialTicks = Minecraft.getInstance().getFrameTime();
+					//?} else {
+					
+					/*float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
+					
+					*///?}
 					armorModel.setupCustomAnim(living, partialTicks);
 					return armorModel;
 				}
@@ -207,8 +320,15 @@ public abstract class CursedArmorItem extends ArmorItem implements ICustomGlint 
 		}
 
 		@Override
+		//? if <1.21.1 {
 		public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
 			return "invasioncodered:textures/entities/gashslit_armor.png";
+		//?} else {
+		
+		/*public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
+			return ResourceLocation.parse("invasioncodered:textures/entities/gashslit_armor.png");
+		
+		*///?}
 		}
 	}
 
@@ -218,7 +338,13 @@ public abstract class CursedArmorItem extends ArmorItem implements ICustomGlint 
 		}
 
 		@Override
+		//? if <1.21.1 {
 		public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+		//?} else {
+		
+		/*protected void registerModel(Consumer<IClientItemExtensions> consumer) {
+		
+		*///?}
 			consumer.accept(new IClientItemExtensions() {
 				private HumanoidModel armorModel = null;
 
@@ -241,8 +367,15 @@ public abstract class CursedArmorItem extends ArmorItem implements ICustomGlint 
 		}
 
 		@Override
+		//? if <1.21.1 {
 		public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
 			return "invasioncodered:textures/entities/gashslit_armor.png";
+		//?} else {
+		
+		/*public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
+			return ResourceLocation.parse("invasioncodered:textures/entities/gashslit_armor.png");
+		
+		*///?}
 		}
 	}
 }

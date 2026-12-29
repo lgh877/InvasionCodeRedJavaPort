@@ -48,10 +48,22 @@ public class GashslitBarrageChargeAction {
             ServerLevelRelatedUtils.sendRayRandomSpread((ServerLevel) world, InvasioncoderedsweegyportModParticleTypes.GASHSLIT_SLASH_BARRAGE_PARTICLE.get(), mob.position(), lookVec, lookVec.length(), 1.5,
                     new Vec3(width * 0.5, mob.getBbHeight() * 0.5, width * 0.5), 1);
             mob.prevPos = mob.position();
+            //? if <1.21.1 {
             if (mob.isIn2Phase() && net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(mob.level(), mob)) {
+            //?} else {
+            
+            /*if (mob.isIn2Phase() && net.neoforged.neoforge.event.EventHooks.canEntityGrief(mob.level(), mob)) {
+            
+            *///?}
                 for (BlockPos blockpos : hitbox.getIntersectingBlocks()) {
                     BlockState blockstate = world.getBlockState(blockpos);
+                    //? if <1.21.1 {
                     if (EntityUtil.canDestroy(blockstate) && net.minecraftforge.event.ForgeEventFactory.onEntityDestroyBlock(mob, blockpos, blockstate))
+                    //?} else {
+                    
+                    /*if (EntityUtil.canDestroy(blockstate) && net.neoforged.neoforge.event.EventHooks.onEntityDestroyBlock(mob, blockpos, blockstate))
+                    
+                    *///?}
                         world.destroyBlock(blockpos, true, mob);
                 }
             }

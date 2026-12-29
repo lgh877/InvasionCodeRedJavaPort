@@ -1,4 +1,10 @@
 package com.sweegy.invasioncodered.client.renderer.layer;
+//? if >=1.21.1 {
+
+
+/*import static com.sweegy.invasioncodered.client.renderer.CustomRenderTypes.packedColor;
+
+*///?}
 
 import com.sweegy.invasioncodered.client.renderer.CustomRenderTypes;
 import com.sweegy.invasioncodered.client.model.GashslitAnimatedModel;
@@ -29,21 +35,45 @@ public class GashslitDeathVisualLayer extends RenderLayer<GashslitEntity, Gashsl
 			float progress = (float) entity.customDeathTicks + partialTicks;
 			if (progress > 191) {
 				float rawProgress = (progress - 190f) / 70f;
-				float clampedProgress = Math.max(0, Math.min(1.0f, rawProgress));//Math.max(0.0001f, Math.min(1.0f, rawProgress));
+				float clampedProgress = Math.max(0, Math.min(1.0f, rawProgress));
 				float explodeAlpha = 1.0f - clampedProgress;
 				VertexConsumer vertexConsumerExplosion = bufferSource.getBuffer(CustomRenderTypes.customExplosionAlpha(entityTexture2));
+				//? if <1.21.1 {
 				getParentModel().renderToBuffer(poseStack, vertexConsumerExplosion, light, LivingEntityRenderer.getOverlayCoords(entity, 0), 1.0f, 1.0f, 1.0f, clampedProgress);
+				//?} else {
+				
+				/*getParentModel().renderToBuffer(poseStack, vertexConsumerExplosion, light, LivingEntityRenderer.getOverlayCoords(entity, 0), packedColor(1, 1, 1, clampedProgress));
+				
+				*///?}
 				VertexConsumer vertexConsumerDecal = bufferSource.getBuffer(DECAL);
+				//? if <1.21.1 {
 				getParentModel().renderToBuffer(poseStack, vertexConsumerDecal, light, LivingEntityRenderer.getOverlayCoords(entity, 0), 0.0f, 0.0f, 0.0f, explodeAlpha);
+				//?} else {
+				
+				/*getParentModel().renderToBuffer(poseStack, vertexConsumerDecal, light, LivingEntityRenderer.getOverlayCoords(entity, 0), packedColor(0, 0, 0, explodeAlpha));
+				
+				*///?}
 			} else if (progress > 120) {
 				float blackProgress = (progress - 120) / 70f;
 				blackProgress = Math.max(0.0f, Math.min(1.0f, blackProgress));
 				float rgbValues = 1.0f - blackProgress;
 				VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(entityTexture));
+				//? if <1.21.1 {
 				getParentModel().renderToBuffer(poseStack, vertexConsumer, light, LivingEntityRenderer.getOverlayCoords(entity, 0), rgbValues, rgbValues, rgbValues, 1.0f);
+				//?} else {
+				
+				/*getParentModel().renderToBuffer(poseStack, vertexConsumer, light, LivingEntityRenderer.getOverlayCoords(entity, 0), packedColor(rgbValues, rgbValues, rgbValues, 1));
+				
+				*///?}
 			} else {
 				VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(entityTexture));
+				//? if <1.21.1 {
 				getParentModel().renderToBuffer(poseStack, vertexConsumer, light, LivingEntityRenderer.getOverlayCoords(entity, 0), 1.0f, 1.0f, 1.0f, 1.0f);
+				//?} else {
+				
+				/*getParentModel().renderToBuffer(poseStack, vertexConsumer, light, LivingEntityRenderer.getOverlayCoords(entity, 0));
+				
+				*///?}
 			}
 		}
 	}

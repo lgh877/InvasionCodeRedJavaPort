@@ -1,7 +1,13 @@
 package com.sweegy.invasioncodered.client.gui;
 
 import net.minecraft.Util;
+//? if <1.21.1 {
 import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
+//?} else {
+
+/*import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
+
+*///?}
 
 import net.minecraft.world.BossEvent;
 import net.minecraft.resources.ResourceLocation;
@@ -33,98 +39,98 @@ public class CustomBossBar {
 	public static final float STONECUTTERMAN_FONT_SCALE = 1.2F;
 	public static final float STONECUTTERMAN_FILL_RATIO = 0.836F;
 	static {
-		// Create the custom colored title
-		Component gashslitTitle = Component.translatable(Util.makeDescriptionId("bossbar", ResourceLocation.tryParse("invasioncodered:gashslit_bossbar_first"))).//
-				withStyle(ChatFormatting.DARK_RED).//
-				append(Component.literal(" ")).//
-				append(Component.translatable(Util.makeDescriptionId("bossbar", ResourceLocation.tryParse("invasioncodered:gashslit_bossbar_second"))).//
+
+		Component gashslitTitle = Component.translatable(Util.makeDescriptionId("bossbar", ResourceLocation.tryParse("invasioncodered:gashslit_bossbar_first"))).
+				withStyle(ChatFormatting.DARK_RED).
+				append(Component.literal(" ")).
+				append(Component.translatable(Util.makeDescriptionId("bossbar", ResourceLocation.tryParse("invasioncodered:gashslit_bossbar_second"))).
 						withStyle(ChatFormatting.BLACK));
-		// Gashslit Bossbar for Phase 1
-		customBossBars.put(1, () -> new CustomBossBar(//
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_phase_1.png"), // baseTexture (Frame)
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"), // overlayTexture (Bars)
-                GASHSLIT_BOSSBAR_WIDTH, // barWidth
-                GASHSLIT_BOSSBAR_HEIGHT, // barHeight
-                GASHSLIT_BOSSBAR_OFFSET_Y, // baseOffsetY
-                GASHSLIT_BOSSBAR_INCREMENT, // verticalIncrement
-                gashslitTitle, // customTitle
-                GASHSLIT_TITLE_OFFSET_Y, // titleOffsetY
-                GASHSLIT_FONT_SCALE, //
-                GASHSLIT_FILL_RATIO //
+
+		customBossBars.put(1, () -> new CustomBossBar(
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_phase_1.png"),
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"),
+                GASHSLIT_BOSSBAR_WIDTH,
+                GASHSLIT_BOSSBAR_HEIGHT,
+                GASHSLIT_BOSSBAR_OFFSET_Y,
+                GASHSLIT_BOSSBAR_INCREMENT,
+                gashslitTitle,
+                GASHSLIT_TITLE_OFFSET_Y,
+                GASHSLIT_FONT_SCALE,
+                GASHSLIT_FILL_RATIO
         ));
-		// Gashslit Bossbar for Phase 2
-		customBossBars.put(2, () -> new FadingAnimationCustomBossBar(//
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_phase_1.png"), // prevBaseTexture (Frame)
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"), // prevOverlayTexture (Bars)
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_phase_2.png"), // baseTexture (Frame)
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"), // overlayTexture (Bars)
-                GASHSLIT_BOSSBAR_WIDTH, // barWidth
-                GASHSLIT_BOSSBAR_HEIGHT, // barHeight
-                GASHSLIT_BOSSBAR_OFFSET_Y, // baseOffsetY
-                GASHSLIT_BOSSBAR_INCREMENT, // verticalIncrement
-                gashslitTitle, // customTitle
-                GASHSLIT_TITLE_OFFSET_Y, // titleOffsetY
-                GASHSLIT_FONT_SCALE, //
-                GASHSLIT_FILL_RATIO, //
+
+		customBossBars.put(2, () -> new FadingAnimationCustomBossBar(
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_phase_1.png"),
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"),
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_phase_2.png"),
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"),
+                GASHSLIT_BOSSBAR_WIDTH,
+                GASHSLIT_BOSSBAR_HEIGHT,
+                GASHSLIT_BOSSBAR_OFFSET_Y,
+                GASHSLIT_BOSSBAR_INCREMENT,
+                gashslitTitle,
+                GASHSLIT_TITLE_OFFSET_Y,
+                GASHSLIT_FONT_SCALE,
+                GASHSLIT_FILL_RATIO,
                 40));
-		// Gashslit Bossbar for death
-		customBossBars.put(3, () -> new FadingAnimationCustomBossBar(//
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_phase_2.png"), // baseTexture (Frame)
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"), // overlayTexture (Bars)
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_death.png"), // baseTexture (Frame)
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"), // overlayTexture (Bars)
-                GASHSLIT_BOSSBAR_WIDTH, // barWidth
-                GASHSLIT_BOSSBAR_HEIGHT, // barHeight
-                GASHSLIT_BOSSBAR_OFFSET_Y, // baseOffsetY
-                GASHSLIT_BOSSBAR_INCREMENT, // verticalIncrement
-                gashslitTitle, // customTitle
-                GASHSLIT_TITLE_OFFSET_Y, // titleOffsetY
-                GASHSLIT_FONT_SCALE, //
-                GASHSLIT_FILL_RATIO, //
+
+		customBossBars.put(3, () -> new FadingAnimationCustomBossBar(
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_phase_2.png"),
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"),
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_death.png"),
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"),
+                GASHSLIT_BOSSBAR_WIDTH,
+                GASHSLIT_BOSSBAR_HEIGHT,
+                GASHSLIT_BOSSBAR_OFFSET_Y,
+                GASHSLIT_BOSSBAR_INCREMENT,
+                gashslitTitle,
+                GASHSLIT_TITLE_OFFSET_Y,
+                GASHSLIT_FONT_SCALE,
+                GASHSLIT_FILL_RATIO,
                 40));
-		// Gashslit Bossbar for final chance
-		customBossBars.put(4, () -> new FadingAnimationWithVibrationCustomBossBar(//
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_phase_2.png"), // baseTexture (Frame)
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"), // overlayTexture (Bars)
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_phase_3.png"), // baseTexture (Frame)
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"), // overlayTexture (Bars)
-                GASHSLIT_BOSSBAR_WIDTH, // barWidth
-                GASHSLIT_BOSSBAR_HEIGHT, // barHeight
-                GASHSLIT_BOSSBAR_OFFSET_Y, // baseOffsetY
-                GASHSLIT_BOSSBAR_INCREMENT, // verticalIncrement
-                gashslitTitle, // customTitle
-                GASHSLIT_TITLE_OFFSET_Y, // titleOffsetY
-                GASHSLIT_FONT_SCALE, //
-                GASHSLIT_FILL_RATIO, //
+
+		customBossBars.put(4, () -> new FadingAnimationWithVibrationCustomBossBar(
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_phase_2.png"),
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"),
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_phase_3.png"),
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"),
+                GASHSLIT_BOSSBAR_WIDTH,
+                GASHSLIT_BOSSBAR_HEIGHT,
+                GASHSLIT_BOSSBAR_OFFSET_Y,
+                GASHSLIT_BOSSBAR_INCREMENT,
+                gashslitTitle,
+                GASHSLIT_TITLE_OFFSET_Y,
+                GASHSLIT_FONT_SCALE,
+                GASHSLIT_FILL_RATIO,
                 40, 1));
-		// Gashslit Bossbar for death after final chance
-		customBossBars.put(5, () -> new FadingAnimationCustomBossBar(//
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_phase_3.png"), // baseTexture (Frame)
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"), // overlayTexture (Bars)
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_death.png"), // baseTexture (Frame)
-                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"), // overlayTexture (Bars)
-                GASHSLIT_BOSSBAR_WIDTH, // barWidth
-                GASHSLIT_BOSSBAR_HEIGHT, // barHeight
-                GASHSLIT_BOSSBAR_OFFSET_Y, // baseOffsetY
-                GASHSLIT_BOSSBAR_INCREMENT, // verticalIncrement
-                gashslitTitle, // customTitle
-                GASHSLIT_TITLE_OFFSET_Y, // titleOffsetY
-                GASHSLIT_FONT_SCALE, //
-                GASHSLIT_FILL_RATIO, //
+
+		customBossBars.put(5, () -> new FadingAnimationCustomBossBar(
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_phase_3.png"),
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"),
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_death.png"),
+                ResourceLocation.tryParse("invasioncodered:textures/screens/gashlit_bossbar_bars.png"),
+                GASHSLIT_BOSSBAR_WIDTH,
+                GASHSLIT_BOSSBAR_HEIGHT,
+                GASHSLIT_BOSSBAR_OFFSET_Y,
+                GASHSLIT_BOSSBAR_INCREMENT,
+                gashslitTitle,
+                GASHSLIT_TITLE_OFFSET_Y,
+                GASHSLIT_FONT_SCALE,
+                GASHSLIT_FILL_RATIO,
                 40));
-        Component stoneCutterManTitle = Component.translatable(Util.makeDescriptionId("bossbar", ResourceLocation.tryParse("invasioncodered:stonecutterman_bossbar"))).//
+        Component stoneCutterManTitle = Component.translatable(Util.makeDescriptionId("bossbar", ResourceLocation.tryParse("invasioncodered:stonecutterman_bossbar"))).
                 withStyle(ChatFormatting.GRAY);
-        customBossBars.put(6, () -> new CustomBossBar(//
-                null, // baseTexture (Frame)
-                ResourceLocation.tryParse("invasioncodered:textures/screens/stonecutterman_bossbar.png"), // overlayTexture (Bars)
-                STONECUTTERMAN_BOSSBAR_WIDTH, // barWidth
-                STONECUTTERMAN_BOSSBAR_HEIGHT, // barHeight
-                STONECUTTERMAN_BOSSBAR_OFFSET_Y, // baseOffsetY
-                STONECUTTERMAN_BOSSBAR_INCREMENT, // verticalIncrement
-                stoneCutterManTitle, // customTitle
-                STONECUTTERMAN_TITLE_OFFSET_Y, // titleOffsetY
-                STONECUTTERMAN_FONT_SCALE, //
-                STONECUTTERMAN_FILL_RATIO //
+        customBossBars.put(6, () -> new CustomBossBar(
+                null,
+                ResourceLocation.tryParse("invasioncodered:textures/screens/stonecutterman_bossbar.png"),
+                STONECUTTERMAN_BOSSBAR_WIDTH,
+                STONECUTTERMAN_BOSSBAR_HEIGHT,
+                STONECUTTERMAN_BOSSBAR_OFFSET_Y,
+                STONECUTTERMAN_BOSSBAR_INCREMENT,
+                stoneCutterManTitle,
+                STONECUTTERMAN_TITLE_OFFSET_Y,
+                STONECUTTERMAN_FONT_SCALE,
+                STONECUTTERMAN_FILL_RATIO
         ));
 	}
 	private final ResourceLocation baseTexture;
@@ -134,30 +140,15 @@ public class CustomBossBar {
 	private final Component customTitle;
 	private final float fontScale, fillRatio;
 
-	/**
-	* Constructs a new CustomBossBar.
-	* Dimensions and offsets for the overlay are now identical to the base texture.
-	*
-	* @param baseTexture The background (frame) texture.
-	* @param overlayTexture The fill (bars) texture. Assumes top half is empty state, bottom half is full state.
-	* @param barWidth The total rendering width of the boss bar.
-	* @param barHeight The rendering height of a single boss bar state.
-	* @param baseOffsetY The Y-offset starting point for rendering the textures on screen.
-	* @param verticalIncrement The value by which the bar increments vertically for multiple bosses.
-	* @param customTitle The customized Component for the boss name.
-	* @param titleOffsetY The Y-offset for rendering the title relative to the base bar's Y position.
-	* @param fontScale The scale multiplier for the font size (1.0F is default).
-	* @param fillRatio The ratio of the total width that actually contains the health bar (e.g., 0.72 for 72%).
-	*/
-	public CustomBossBar(ResourceLocation baseTexture, //
-			ResourceLocation overlayTexture, //
-			int barWidth, //
-			int barHeight, //
-			int baseOffsetY, //
-			int verticalIncrement, //
-			Component customTitle, //
-			int titleOffsetY, //
-			float fontScale, //
+	public CustomBossBar(ResourceLocation baseTexture,
+			ResourceLocation overlayTexture,
+			int barWidth,
+			int barHeight,
+			int baseOffsetY,
+			int verticalIncrement,
+			Component customTitle,
+			int titleOffsetY,
+			float fontScale,
 			float fillRatio) {
 		this.baseTexture = baseTexture;
 		this.overlayTexture = overlayTexture;
@@ -234,7 +225,7 @@ public class CustomBossBar {
 		if (this.hasBaseTexture) {
 			guiGraphics.blit(this.baseTexture, barX, barY, 0, 0, this.barWidth, this.barHeight, this.barWidth, this.barHeight);
 		}
-		// 2. Draw Overlay Bar
+
 		if (this.hasOverlay) {
 			guiGraphics.blit(this.overlayTexture, barX, barY, 0, 0, this.barWidth, this.barHeight, this.barWidth, this.barHeight * 2);
 			float activeBarWidth = this.barWidth * this.fillRatio;
@@ -244,7 +235,7 @@ public class CustomBossBar {
 				guiGraphics.blit(this.overlayTexture, barX, barY, 0, this.barHeight, renderWidth, this.barHeight, this.barWidth, this.barHeight * 2);
 			}
 		}
-		// 3. Draw Title
+
 		if (this.hasTitle) {
 			int originalTextWidth = Minecraft.getInstance().font.width(this.customTitle);
 			float scaledTextWidth = originalTextWidth * this.fontScale;

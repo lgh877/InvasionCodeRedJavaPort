@@ -1,6 +1,12 @@
 package com.sweegy.invasioncodered.client.gui;
 
+//? if <1.21.1 {
 import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
+//?} else {
+
+/*import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
+
+*///?}
 
 import net.minecraft.world.BossEvent;
 import net.minecraft.resources.ResourceLocation;
@@ -23,15 +29,15 @@ public class FadingAnimationCustomBossBar extends CustomBossBar {
 	protected long fadeStartTime = -1;
 
 	public FadingAnimationCustomBossBar(
-			//
-			ResourceLocation prevBaseTexture, ResourceLocation prevOverlayTexture, //
-			int prevBarWidth, int prevBarHeight, int prevBaseOffsetY, int prevVerticalIncrement, //
-			Component prevCustomTitle, int prevTitleOffsetY, float prevFontScale, float prevFillRatio, //
-			//
-			ResourceLocation baseTexture, ResourceLocation overlayTexture, //
-			int barWidth, int barHeight, int baseOffsetY, int verticalIncrement, //
-			Component customTitle, int titleOffsetY, float fontScale, float fillRatio, //
-			//
+
+			ResourceLocation prevBaseTexture, ResourceLocation prevOverlayTexture,
+			int prevBarWidth, int prevBarHeight, int prevBaseOffsetY, int prevVerticalIncrement,
+			Component prevCustomTitle, int prevTitleOffsetY, float prevFontScale, float prevFillRatio,
+
+			ResourceLocation baseTexture, ResourceLocation overlayTexture,
+			int barWidth, int barHeight, int baseOffsetY, int verticalIncrement,
+			Component customTitle, int titleOffsetY, float fontScale, float fillRatio,
+
 			int fadeOutTimeTicks) {
 		super(baseTexture, overlayTexture, barWidth, barHeight, baseOffsetY, verticalIncrement, customTitle, titleOffsetY, fontScale, fillRatio);
 		this.prevBaseTexture = prevBaseTexture;
@@ -50,30 +56,30 @@ public class FadingAnimationCustomBossBar extends CustomBossBar {
 	}
 
 	public FadingAnimationCustomBossBar(
-			//
+
 			ResourceLocation prevBaseTexture, ResourceLocation prevOverlayTexture, int prevBarWidth, int prevBarHeight, int prevBaseOffsetY, int prevVerticalIncrement, float prevFillRatio,
-			//
+
 			ResourceLocation baseTexture, ResourceLocation overlayTexture, int barWidth, int barHeight, int baseOffsetY, int verticalIncrement, float fillRatio,
-			//
+
 			int fadeOutTimeTicks) {
-		this(prevBaseTexture, prevOverlayTexture, //
-				prevBarWidth, prevBarHeight, prevBaseOffsetY, prevVerticalIncrement, null, 0, 1.0F, prevFillRatio, //
-				baseTexture, overlayTexture, //
-				barWidth, barHeight, baseOffsetY, verticalIncrement, null, 0, 1.0F, fillRatio, //
+		this(prevBaseTexture, prevOverlayTexture,
+				prevBarWidth, prevBarHeight, prevBaseOffsetY, prevVerticalIncrement, null, 0, 1.0F, prevFillRatio,
+				baseTexture, overlayTexture,
+				barWidth, barHeight, baseOffsetY, verticalIncrement, null, 0, 1.0F, fillRatio,
 				fadeOutTimeTicks);
 	}
 
-	public FadingAnimationCustomBossBar(//
-			ResourceLocation prevBaseTexture, ResourceLocation prevOverlayTexture, //
-			ResourceLocation baseTexture, ResourceLocation overlayTexture, //
-			int barWidth, int barHeight, int baseOffsetY, int verticalIncrement, //
-			Component customTitle, int titleOffsetY, float fontScale, float fillRatio, //
-			//
+	public FadingAnimationCustomBossBar(
+			ResourceLocation prevBaseTexture, ResourceLocation prevOverlayTexture,
+			ResourceLocation baseTexture, ResourceLocation overlayTexture,
+			int barWidth, int barHeight, int baseOffsetY, int verticalIncrement,
+			Component customTitle, int titleOffsetY, float fontScale, float fillRatio,
+
 			int fadeOutTimeTicks) {
-		this(prevBaseTexture, prevOverlayTexture, //
-				barWidth, barHeight, baseOffsetY, verticalIncrement, customTitle, titleOffsetY, fontScale, fillRatio, //
-				baseTexture, overlayTexture, //
-				barWidth, barHeight, baseOffsetY, verticalIncrement, customTitle, titleOffsetY, fontScale, fillRatio, //
+		this(prevBaseTexture, prevOverlayTexture,
+				barWidth, barHeight, baseOffsetY, verticalIncrement, customTitle, titleOffsetY, fontScale, fillRatio,
+				baseTexture, overlayTexture,
+				barWidth, barHeight, baseOffsetY, verticalIncrement, customTitle, titleOffsetY, fontScale, fillRatio,
 				fadeOutTimeTicks);
 	}
 

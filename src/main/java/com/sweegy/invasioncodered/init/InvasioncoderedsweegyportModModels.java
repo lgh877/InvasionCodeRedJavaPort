@@ -1,14 +1,33 @@
 package com.sweegy.invasioncodered.init;
 
+//? if >=1.21.1 {
+
+/*import net.neoforged.fml.common.EventBusSubscriber;
+
+*///?}
 import com.sweegy.invasioncodered.client.model.unprocessed.*;
+//? if <1.21.1 {
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.api.distmarker.Dist;
+//?} else {
+
+/*import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.api.distmarker.Dist;
+
+*///?}
 
 import com.sweegy.invasioncodered.client.model.*;
 
+//? if <1.21.1 {
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+//?} else {
+
+/*@EventBusSubscriber(value = Dist.CLIENT)
+
+*///?}
 public class InvasioncoderedsweegyportModModels {
 	@SubscribeEvent
 	public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {

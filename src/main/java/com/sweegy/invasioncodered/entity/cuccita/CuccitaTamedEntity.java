@@ -1,22 +1,30 @@
 package com.sweegy.invasioncodered.entity.cuccita;
 
 import com.sweegy.invasioncodered.client.model.animations.indices.CuccitaAnimationIndex;
+import com.sweegy.invasioncodered.entity.ai.goals.DoNothingGoalGlobal;
 import com.sweegy.invasioncodered.entity.ravager_hunter.RavagerHunterEntity;
 import com.sweegy.invasioncodered.entity.stonecutterman.StoneCutterManEntity;
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModEntities;
+import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModSounds;
 import com.sweegy.invasioncodered.interfaces.IUsingSimpleFadingAnims;
 import com.sweegy.invasioncodered.interfaces.SimpleFadingOutAnimation;
 import com.sweegy.invasioncodered.util.animation.EntityModelCache;
 import com.sweegy.invasioncodered.util.animation.SimpleFadingAnimationController;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -45,8 +53,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.phys.Vec3;
+//? if <1.21.1 {
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.network.PlayMessages;
+//?} else {
+
+/*import net.neoforged.neoforge.event.EventHooks;
+
+*///?}
 
 import javax.annotation.Nullable;
 import java.util.UUID;
@@ -55,6 +69,19 @@ public class CuccitaTamedEntity extends TamableAnimal implements IUsingSimpleFad
     private static final float LEASH_FOLLOW_DISTANCE = 10.0F;
     private static final float LEASH_PULL_DISTANCE = 10.0F;
     private static final float LEASH_BREAK_DISTANCE = 30.0F;
+
+    private static final int DEFLECTION_DURATION = 10;
+    private static final EntityDataAccessor<Boolean> DATA_deflecting =
+            SynchedEntityData.defineId(CuccitaTamedEntity.class, EntityDataSerializers.BOOLEAN);
+    private long deflectionUntil;
+
+    private static final EntityDataAccessor<Boolean> DATA_pouncing =
+            SynchedEntityData.defineId(CuccitaTamedEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Float> DATA_pouncePitch =
+            SynchedEntityData.defineId(CuccitaTamedEntity.class, EntityDataSerializers.FLOAT);
+    private CuccitaPounceGoal pounceGoal;
+    private float pouncePitchOld;
+    private float pouncePitch;
 
     private final SimpleFadingAnimationController simpleFade =
             new SimpleFadingAnimationController(3.0F, 3.0F);
@@ -66,13 +93,33 @@ public class CuccitaTamedEntity extends TamableAnimal implements IUsingSimpleFad
     @Nullable
     private BlockPos pendingLeashFencePos;
 
+    //? if <1.21.1 {
     public CuccitaTamedEntity(PlayMessages.SpawnEntity packet, Level level) {
         this(InvasioncoderedsweegyportModEntities.CUCCITA_TAMED.get(), level);
     }
 
+    //?}
     public CuccitaTamedEntity(EntityType<? extends CuccitaTamedEntity> type, Level level) {
         super(type, level);
         this.xpReward = 10;
+    }
+
+    @Override
+    //? if <1.21.1 {
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(DATA_deflecting, false);
+        this.entityData.define(DATA_pouncing, false);
+        this.entityData.define(DATA_pouncePitch, 0.0F);
+    //?} else {
+    
+    /*protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_deflecting, false);
+        builder.define(DATA_pouncing, false);
+        builder.define(DATA_pouncePitch, 0.0F);
+    
+    *///?}
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -90,9 +137,29 @@ public class CuccitaTamedEntity extends TamableAnimal implements IUsingSimpleFad
 
     @Override
     protected void registerGoals() {
+        goalSelector.addGoal(-1, new DoNothingGoalGlobal(this) {
+            @Override
+            protected boolean isInAction() {
+                return CuccitaTamedEntity.this.isDeflecting();
+            }
+        });
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
+        this.pounceGoal = new CuccitaPounceGoal(this, () -> this.isDeflecting() || this.isOrderedToSit(),
+                this::setPouncing, this::setPouncePitch){
+            @Override
+            protected void playSound(Mob mob){
+                mob.playSound(InvasioncoderedsweegyportModSounds.STONECUTTERMAN_ATTACK.get(), 1, mob.getRandom().nextFloat() * 1.5f + 0.5f);
+            }
+        };
+        goalSelector.addGoal(2, this.pounceGoal);
+        //? if <1.21.1 {
         goalSelector.addGoal(2, new FollowOwnerGoal(this, 1.0D, 9.0F, 4.0F, false));
+        //?} else {
+        
+        /*goalSelector.addGoal(2, new FollowOwnerGoal(this, 1.0D, 9.0F, 4.0F));
+        
+        *///?}
         goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.24D, true));
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.3D));
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
@@ -143,8 +210,70 @@ public class CuccitaTamedEntity extends TamableAnimal implements IUsingSimpleFad
         return super.isAlliedTo(entity);
     }
 
+    public boolean isDeflecting() {
+        return this.entityData.get(DATA_deflecting);
+    }
+
+    public boolean isPouncing() {
+        return this.entityData.get(DATA_pouncing);
+    }
+
+    private void setPouncing(boolean value) {
+        this.entityData.set(DATA_pouncing, value);
+    }
+
+    private void setPouncePitch(float pitch) {
+        this.entityData.set(DATA_pouncePitch, pitch);
+    }
+
+    public float getPouncePitch(float partialTicks) {
+        return Mth.lerp(Mth.clamp(partialTicks, 0.0F, 1.0F),
+                this.pouncePitchOld, this.pouncePitch);
+    }
+
+    @Override
+    public void travel(Vec3 movementInput) {
+
+        if (!level().isClientSide() && isPouncing() && pounceGoal != null) {
+            pounceGoal.limitTravel();
+            super.travel(Vec3.ZERO);
+        } else {
+            super.travel(movementInput);
+        }
+    }
+
+    void beginDeflection() {
+        if (this.level().isClientSide()) return;
+        if (pounceGoal != null && isPouncing()) pounceGoal.stop();
+        this.deflectionUntil = this.level().getGameTime() + DEFLECTION_DURATION;
+        this.entityData.set(DATA_deflecting, true);
+        this.getNavigation().stop();
+        this.setSpeed(0.0F);
+        this.setZza(0.0F);
+        this.setXxa(0.0F);
+    }
+
+    private void tickDeflection() {
+        if (!this.level().isClientSide() && this.isDeflecting()
+                && this.level().getGameTime() >= this.deflectionUntil) {
+            this.entityData.set(DATA_deflecting, false);
+        }
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity target) {
+        return !this.isDeflecting() && super.doHurtTarget(target);
+    }
+
     @Override
     public boolean hurt(DamageSource source, float amount) {
+        if (!this.swinging && source.getDirectEntity() instanceof Projectile projectile
+                && !source.is(DamageTypeTags.IS_EXPLOSION)) {
+            if (!this.level().isClientSide()) {
+                CuccitaProjectileDeflection.tryDeflect(this, projectile);
+            }
+            return false;
+        }
         Entity attacker = source.getEntity();
         if (attacker != null && isAlliedTo(attacker)) {
             return false;
@@ -163,7 +292,13 @@ public class CuccitaTamedEntity extends TamableAnimal implements IUsingSimpleFad
                 }
 
                 if (this.getRandom().nextInt(5) == 0
+                        //? if <1.21.1 {
                         && !ForgeEventFactory.onAnimalTame(this, player)) {
+                        //?} else {
+                        
+                        /*&& !EventHooks.onAnimalTame(this, player)) {
+                        
+                        *///?}
 
                     this.tame(player);
                     this.getNavigation().stop();
@@ -207,13 +342,28 @@ public class CuccitaTamedEntity extends TamableAnimal implements IUsingSimpleFad
     }
 
     @Override
+    //? if <1.21.1 {
     public boolean canBeLeashed(Player player) {
+    //?} else {
+    
+    /*public boolean canBeLeashed() {
+    
+    *///?}
         return true;
     }
 
     @Override
     public void tick() {
+        tickDeflection();
         super.tick();
+        //? if >=1.21.1 {
+        
+        /*tickExtendedLeash();
+        
+        *///?}
+        if (!level().isClientSide() && pounceGoal != null && isPouncing()) {
+            pounceGoal.afterMovement();
+        }
         updateSwingTime();
         if (!level().isClientSide() && isOrderedToSit() && getTarget() != null) {
             setTarget(null);
@@ -224,20 +374,27 @@ public class CuccitaTamedEntity extends TamableAnimal implements IUsingSimpleFad
     public void baseTick() {
         super.baseTick();
         if (level().isClientSide()) {
+            this.pouncePitchOld = this.pouncePitch;
+            this.pouncePitch = this.entityData.get(DATA_pouncePitch);
             handleClientAnimation();
         }
     }
 
     private void handleClientAnimation() {
-        simpleFade.transitionTo(animIdx);
-        simpleFade.tick();
-        if(swinging){
+        if (isDeflecting()) {
+            animIdx = CuccitaAnimationIndex.anims_shake;
+        } else if (swinging) {
             animIdx = CuccitaAnimationIndex.anims_attack;
-        } else if (walkAnimation.isMoving()) {
+        }else if (walkAnimation.isMoving()) {
             animIdx = CuccitaAnimationIndex.anims_run;
-        } else{
+        } else {
             animIdx = CuccitaAnimationIndex.anims_pose;
         }
+        if (simpleFade.getAnimIndex() != animIdx) {
+            animCache.lastAnimStep = -1;
+        }
+        simpleFade.transitionTo(animIdx);
+        simpleFade.tick();
     }
 
     @Override
@@ -290,7 +447,17 @@ public class CuccitaTamedEntity extends TamableAnimal implements IUsingSimpleFad
     }
 
     @Override
+    //? if <1.21.1 {
     protected void tickLeash() {
+    //?} else {
+    
+    /*public boolean handleLeashAtDistance(Entity holder, float distance) {
+        return false;
+    }
+
+    private void tickExtendedLeash() {
+    
+    *///?}
         if (level().isClientSide()) return;
 
         Entity holder = getLeashHolder();
@@ -315,13 +482,15 @@ public class CuccitaTamedEntity extends TamableAnimal implements IUsingSimpleFad
 
         float distance = distanceTo(holder);
         restrictTo(holder.blockPosition(), (int) LEASH_BREAK_DISTANCE - 5);
+        //? if <1.21.1 {
         onLeashDistance(distance);
+        //?}
         if (distance > LEASH_BREAK_DISTANCE) {
             dropLeash(true, true);
             clearRestriction();
             return;
         }
-        if (distance > LEASH_FOLLOW_DISTANCE
+        if (!isDeflecting() && !isPouncing() && distance > LEASH_FOLLOW_DISTANCE
                 && (getTarget() == null || !getTarget().isAlive())) {
             if ((tickCount & 3) == 0) {
                 getNavigation().moveTo(holder, 1.25D);

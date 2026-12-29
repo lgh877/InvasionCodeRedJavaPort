@@ -56,7 +56,13 @@ public class StoneCutterManRamMode2Action {
                         && entity.canBeSeenAsEnemy()
         );
 
+        //? if <1.21.1 {
         if (net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(mob.level(), mob))
+        //?} else {
+        
+        /*if (net.neoforged.neoforge.event.EventHooks.canEntityGrief(mob.level(), mob))
+        
+        *///?}
             for (BlockPos blockpos : BlockPos.betweenClosed(Mth.floor(hitbox.minX), Mth.floor(hitbox.minY), Mth.floor(hitbox.minZ), Mth.floor(hitbox.maxX), Mth.floor(hitbox.maxY), Mth.floor(hitbox.maxZ))) {
                 BlockState blockstate = mob.level().getBlockState(blockpos);
                 Block block = blockstate.getBlock();

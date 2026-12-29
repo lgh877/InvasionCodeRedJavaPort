@@ -1,4 +1,4 @@
-package com.sweegy.invasioncodered.client.model.unprocessed;// Made with Blockbench 5.1.3
+package com.sweegy.invasioncodered.client.model.unprocessed;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
@@ -16,7 +16,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class ModelStonecutterMan<T extends Entity> extends EntityModel<T> {
-	// This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
+
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.tryParse("invasioncodered:modelstonecutterman"), "main");
     public final ModelPart whole;
     public final ModelPart bone3;
@@ -98,8 +98,15 @@ public class ModelStonecutterMan<T extends Entity> extends EntityModel<T> {
     }
 
     @Override
+    //? if <1.21.1 {
     public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
         whole.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+    //?} else {
+    
+    /*public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+        whole.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
+    
+    *///?}
     }
 
 }

@@ -1,4 +1,10 @@
 package com.sweegy.invasioncodered.client.renderer.layer;
+//? if >=1.21.1 {
+
+
+/*import static com.sweegy.invasioncodered.client.renderer.CustomRenderTypes.packedColor;
+
+*///?}
 
 import com.sweegy.invasioncodered.client.renderer.CustomRenderTypes;
 import com.sweegy.invasioncodered.client.model.GashslitAnimatedModel;
@@ -41,9 +47,21 @@ public class GashslitSusanooLayer extends RenderLayer<GashslitEntity, GashslitAn
 			setRotation(model.leftArm, parentModel.leftArm);
 			setRotation(model.whole, parentModel.whole);
 			VertexConsumer vertexConsumer2 = bufferSource.getBuffer(CustomRenderTypes.customEnergySwirl2(LAYER_TEXTURE2, offset, offset));
+			//? if <1.21.1 {
 			parentModel.renderToBuffer(poseStack, vertexConsumer2, 15728640, OverlayTexture.NO_OVERLAY, progress, progress, progress, 1);
+			//?} else {
+			
+			/*parentModel.renderToBuffer(poseStack, vertexConsumer2, 15728640, OverlayTexture.NO_OVERLAY, packedColor(progress, progress, progress, 1));
+			
+			*///?}
 			VertexConsumer vertexConsumer = bufferSource.getBuffer(CustomRenderTypes.customEnergySwirl(LAYER_TEXTURE, offset, offset));
+			//? if <1.21.1 {
 			model.renderToBuffer(poseStack, vertexConsumer, 15728640, OverlayTexture.NO_OVERLAY, progress, progress, progress, 1);
+			//?} else {
+			
+			/*model.renderToBuffer(poseStack, vertexConsumer, 15728640, OverlayTexture.NO_OVERLAY, packedColor(progress, progress, progress, 1));
+			
+			*///?}
 		}
 	}
 

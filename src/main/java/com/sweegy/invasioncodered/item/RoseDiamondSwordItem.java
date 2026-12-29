@@ -1,4 +1,20 @@
 package com.sweegy.invasioncodered.item;
+//? if >=1.21.1 {
+
+
+/*import net.minecraft.world.entity.EquipmentSlotGroup;
+
+import net.minecraft.world.item.enchantment.Enchantments;
+
+import net.minecraft.world.level.block.Block;
+
+import net.minecraft.tags.BlockTags;
+
+import net.minecraft.tags.TagKey;
+
+import net.minecraft.core.registries.Registries;
+
+*///?}
 
 import com.sweegy.invasioncodered.entity.projectile.GashSlitSlashProjectileEntity;
 import com.sweegy.invasioncodered.entity.projectile.GashslitSlashBigProjectileEntity;
@@ -19,13 +35,17 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.entity.EquipmentSlot;
+//? if <1.21.1 {
 import net.minecraft.world.entity.MobType;
+//?}
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 
+//? if <1.21.1 {
 import java.util.Collection;
+//?}
 
 public class RoseDiamondSwordItem extends SwordItem implements ICustomGlint {
 
@@ -35,8 +55,14 @@ public class RoseDiamondSwordItem extends SwordItem implements ICustomGlint {
 
     private static final int DUAL_COOLDOWN = 6;
 
+    //? if <1.21.1 {
     public RoseDiamondSwordItem() {
         super(new Tier() {
+    //?} else {
+    
+    /*private static final Tier ROSE_DIAMOND = new Tier() {
+    
+    *///?}
             @Override
             public int getUses() {
                 return 7000;
@@ -53,8 +79,15 @@ public class RoseDiamondSwordItem extends SwordItem implements ICustomGlint {
             }
 
             @Override
+            //? if <1.21.1 {
             public int getLevel() {
                 return 0;
+            //?} else {
+            
+            /*public TagKey<Block> getIncorrectBlocksForDrops() {
+                return BlockTags.INCORRECT_FOR_WOODEN_TOOL;
+            
+            *///?}
             }
 
             @Override
@@ -66,7 +99,16 @@ public class RoseDiamondSwordItem extends SwordItem implements ICustomGlint {
             public Ingredient getRepairIngredient() {
                 return Ingredient.of();
             }
+        //? if <1.21.1 {
         }, 3, -2.4F, new Item.Properties());
+        //?} else {
+        
+    /*};
+
+    public RoseDiamondSwordItem() {
+        super(ROSE_DIAMOND, new Item.Properties().attributes(SwordItem.createAttributes(ROSE_DIAMOND, 3, -2.4F)));
+        
+        *///?}
     }
 
     @Override
@@ -104,12 +146,24 @@ public class RoseDiamondSwordItem extends SwordItem implements ICustomGlint {
         if (dualWielding) {
             InteractionHand nextHand = (clickedHand == InteractionHand.MAIN_HAND) ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
 
+            //? if <1.21.1 {
             clickedStack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(nextHand));
+            //?} else {
+            
+            /*clickedStack.hurtAndBreak(1, player, nextHand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+            
+            *///?}
             setNextAttackHand(player, nextHand);
             player.getCooldowns().addCooldown(this, DUAL_COOLDOWN);
 
         } else {
+            //? if <1.21.1 {
             clickedStack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(clickedHand));
+            //?} else {
+            
+            /*clickedStack.hurtAndBreak(1, player, clickedHand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+            
+            *///?}
             setNextAttackHand(player, clickedHand);
             player.getCooldowns().addCooldown(this, SINGLE_COOLDOWN);
         }
@@ -145,7 +199,13 @@ public class RoseDiamondSwordItem extends SwordItem implements ICustomGlint {
     }
 
     @Override
+    //? if <1.21.1 {
     public int getUseDuration(ItemStack stack) {
+    //?} else {
+    
+    /*public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
+    
+    *///?}
         return 72000;
     }
 
@@ -155,7 +215,13 @@ public class RoseDiamondSwordItem extends SwordItem implements ICustomGlint {
         if (level.isClientSide()) {
             return;
         }
+        //? if <1.21.1 {
         boolean secondPhase = player.getAttribute(InvasioncoderedsweegyportModAttributes.GASHSLIT_EQUITMENT_STATE_CHECKER.get()).getValue() > 9;
+        //?} else {
+        
+        /*boolean secondPhase = player.getAttribute(InvasioncoderedsweegyportModAttributes.GASHSLIT_EQUITMENT_STATE_CHECKER).getValue() > 9;
+        
+        *///?}
 
         float weaponDamage = calculateWeaponDamage(player, weaponStack);
 
@@ -198,7 +264,17 @@ public class RoseDiamondSwordItem extends SwordItem implements ICustomGlint {
             damage += getItemAttackDamage(weaponStack);
         }
 
+        //? if <1.21.1 {
         damage += EnchantmentHelper.getDamageBonus(weaponStack, MobType.UNDEFINED);
+        //?} else {
+        
+        /*var sharpness = player.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.SHARPNESS);
+        int sharpnessLevel = EnchantmentHelper.getItemEnchantmentLevel(sharpness, weaponStack);
+        if (sharpnessLevel > 0) {
+            damage += 0.5 * sharpnessLevel + 0.5;
+        }
+        
+        *///?}
 
         return (float) damage;
     }
@@ -207,11 +283,21 @@ public class RoseDiamondSwordItem extends SwordItem implements ICustomGlint {
         if (stack.isEmpty()) return 0.0;
 
         double bonus = 0.0;
+        //? if <1.21.1 {
         Collection<AttributeModifier> modifiers = stack.getAttributeModifiers(EquipmentSlot.MAINHAND).get(Attributes.ATTACK_DAMAGE);
 
         for (AttributeModifier modifier : modifiers) {
             if (modifier.getOperation() == AttributeModifier.Operation.ADDITION) {
                 bonus += modifier.getAmount();
+        //?} else {
+        
+        /*for (var entry : stack.getAttributeModifiers().modifiers()) {
+            if (entry.attribute().equals(Attributes.ATTACK_DAMAGE)
+                    && entry.slot().test(EquipmentSlot.MAINHAND)
+                    && entry.modifier().operation() == AttributeModifier.Operation.ADD_VALUE) {
+                bonus += entry.modifier().amount();
+        
+        *///?}
             }
         }
         return bonus;

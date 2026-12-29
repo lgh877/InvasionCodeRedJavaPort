@@ -1,4 +1,10 @@
 package com.sweegy.invasioncodered.entity.stonecutterman;
+//? if >=1.21.1 {
+
+
+/*import net.minecraft.server.level.ServerLevel;
+
+*///?}
 
 import com.sweegy.invasioncodered.client.model.animations.indices.GashslitAnimationIndex;
 import com.sweegy.invasioncodered.client.model.animations.indices.StoneCutterManAnimationIndex;
@@ -49,7 +55,9 @@ import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+//? if <1.21.1 {
 import net.minecraftforge.network.PlayMessages;
+//?}
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -78,18 +86,32 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
     public ArrayList<FadingOutAnimation> fadingAnims = new ArrayList<FadingOutAnimation>();
     public SpeedySlowRotMoveControl stoneCutterManMoveControl;
 
+    //? if <1.21.1 {
     public StoneCutterManEntity(PlayMessages.SpawnEntity packet, Level world) {
         this(InvasioncoderedsweegyportModEntities.STONECUTTER_MAN.get(), world);
     }
 
+    //?}
     public StoneCutterManEntity(EntityType<StoneCutterManEntity> type, Level world) {
         super(type, world);
+        //? if <1.21.1 {
         setMaxUpStep(1.6f);
+        //?} else {
+        
+        /*getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.6f);
+        
+        *///?}
         xpReward = 450;
         noCulling = true;
         setNoAi(false);
         setPersistenceRequired();
+        //? if <1.21.1 {
         setMaxUpStep(1.1f);
+        //?} else {
+        
+        /*getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.1f);
+        
+        *///?}
         stoneCutterManMoveControl = new SpeedySlowRotMoveControl(this);
         moveControl = stoneCutterManMoveControl;
     }
@@ -105,10 +127,22 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
 
     @Override
     @Nullable
+    //? if <1.21.1 {
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor p_34297_, DifficultyInstance p_34298_, MobSpawnType p_34299_, @Nullable SpawnGroupData p_34300_, @Nullable CompoundTag p_34301_) {
+    //?} else {
+    
+    /*public SpawnGroupData finalizeSpawn(ServerLevelAccessor p_34297_, DifficultyInstance p_34298_, MobSpawnType p_34299_, @Nullable SpawnGroupData p_34300_) {
+    
+    *///?}
         setActionState(StoneCutterManAnimationIndex.anims_intro);
         EntityUtil.setConfigattribute(this, InvasionCodeRedConfig.GASHSLIT_HEALTH_MULTIPLIER.get());
+        //? if <1.21.1 {
         return super.finalizeSpawn(p_34297_, p_34298_, p_34299_, p_34300_, p_34301_);
+        //?} else {
+        
+        /*return super.finalizeSpawn(p_34297_, p_34298_, p_34299_, p_34300_);
+        
+        *///?}
     }
 
     public List<FadingOutAnimation> getFadingAnims() {
@@ -206,8 +240,14 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
         );
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2, false) {
             @Override
+            //? if <1.21.1 {
             protected double getAttackReachSqr(LivingEntity entity) {
                 return -1;
+            //?} else {
+            
+            /*protected void checkAndPerformAttack(LivingEntity target) {
+            
+            *///?}
             }
         });
         this.targetSelector.addGoal(1, (new HurtByTargetGoal(this, Raider.class)));
@@ -263,7 +303,7 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
                 setActionState(actionState);
                 updatedActionInitially = true;
             }
-            //if (isAlive()) {
+
             attackerTracker.tick();
             if (actionState == 0) {
                 if ((tickCount & 7) == 0) {
@@ -277,7 +317,7 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
                     currentAction.execute(level(), this, getX(), getY(), getZ());
                 }
             }
-            //}
+
         }
         if (level().isClientSide()) {
             handleClientTick();
@@ -336,6 +376,7 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
     }
 
     @Override
+    //? if <1.21.1 {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(DATA_actionState, (byte) 0);
@@ -343,6 +384,17 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
         this.entityData.define(DATA_stopLegAnim, false);
         this.entityData.define(DATA_animSpeed, (byte) 1);
         this.entityData.define(DATA_moveTimestep, (byte) 1);
+    //?} else {
+    
+    /*protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_actionState, (byte) 0);
+        builder.define(DATA_updateAnim, false);
+        builder.define(DATA_stopLegAnim, false);
+        builder.define(DATA_animSpeed, (byte) 1);
+        builder.define(DATA_moveTimestep, (byte) 1);
+    
+    *///?}
     }
 
     @Override
@@ -407,9 +459,7 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
         } else if (super.isAlliedTo(p_32665_)) {
             return true;
         }
-//		else if (p_32665_ instanceof LivingEntity && ((LivingEntity) p_32665_).getMobType() == MobType.ILLAGER) {
-//			return this.getTeam() == null && p_32665_.getTeam() == null;
-//		}
+
         else {
             return (p_32665_ instanceof CuccitaEntity) || (p_32665_ instanceof CuccitaTamedEntity);
         }
@@ -420,9 +470,14 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
         return InvasioncoderedsweegyportModSounds.STONECUTTERMAN_HURT.get();
     }
 
-    //dummy codes for inheritance
     @Override
+    //? if <1.21.1 {
     public void applyRaidBuffs(int num, boolean logic) {
+    //?} else {
+    
+    /*public void applyRaidBuffs(ServerLevel level, int num, boolean logic) {
+    
+    *///?}
     }
 
     @Override

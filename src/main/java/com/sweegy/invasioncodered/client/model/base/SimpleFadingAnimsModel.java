@@ -10,17 +10,6 @@ import net.minecraft.world.entity.Entity;
 
 import java.util.function.Function;
 
-/**
- * Forge 1.20.1 counterpart of CrimsonSteveAPI's SimpleFadingAnimsModel.
- *
- * <p>Uses the project's existing BetterAnimsModel/HierarchicalModel path,
- * directly receiving an entity rather than a RenderState. It blends the
- * incoming animation with only the immediately previous animation.</p>
- *
- * <p>Call applyFadingAnims() after resetting ModelPart poses and before
- * any procedural adjustments. The animation indices must index the same
- * AnimationDefinition[] used by the entity.</p>
- */
 public abstract class SimpleFadingAnimsModel<E extends Entity & IUsingSimpleFadingAnims>
         extends BetterAnimsModel<E> {
 

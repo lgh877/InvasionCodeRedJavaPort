@@ -1,6 +1,12 @@
 package com.sweegy.invasioncodered.client.gui;
 
+//? if <1.21.1 {
 import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
+//?} else {
+
+/*import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
+
+*///?}
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
@@ -11,48 +17,48 @@ import java.util.concurrent.ThreadLocalRandom;
 public class FadingAnimationWithVibrationCustomBossBar extends FadingAnimationCustomBossBar {
 	private final float vibrationIntensity;
 
-	public FadingAnimationWithVibrationCustomBossBar(//
-			ResourceLocation prevBaseTexture, ResourceLocation prevOverlayTexture, //
-			int prevBarWidth, int prevBarHeight, int prevBaseOffsetY, int prevVerticalIncrement, //
-			Component prevCustomTitle, int prevTitleOffsetY, float prevFontScale, float prevFillRatio, //
-			ResourceLocation baseTexture, ResourceLocation overlayTexture, //
-			int barWidth, int barHeight, int baseOffsetY, int verticalIncrement, //
-			Component customTitle, int titleOffsetY, float fontScale, float fillRatio, //
+	public FadingAnimationWithVibrationCustomBossBar(
+			ResourceLocation prevBaseTexture, ResourceLocation prevOverlayTexture,
+			int prevBarWidth, int prevBarHeight, int prevBaseOffsetY, int prevVerticalIncrement,
+			Component prevCustomTitle, int prevTitleOffsetY, float prevFontScale, float prevFillRatio,
+			ResourceLocation baseTexture, ResourceLocation overlayTexture,
+			int barWidth, int barHeight, int baseOffsetY, int verticalIncrement,
+			Component customTitle, int titleOffsetY, float fontScale, float fillRatio,
 			int fadeOutTimeTicks, float vibrationIntensity) {
-		super(prevBaseTexture, prevOverlayTexture, //
-				prevBarWidth, prevBarHeight, prevBaseOffsetY, prevVerticalIncrement, //
-				prevCustomTitle, prevTitleOffsetY, prevFontScale, prevFillRatio, //
-				baseTexture, overlayTexture, //
-				barWidth, barHeight, baseOffsetY, verticalIncrement, //
-				customTitle, titleOffsetY, fontScale, fillRatio, //
+		super(prevBaseTexture, prevOverlayTexture,
+				prevBarWidth, prevBarHeight, prevBaseOffsetY, prevVerticalIncrement,
+				prevCustomTitle, prevTitleOffsetY, prevFontScale, prevFillRatio,
+				baseTexture, overlayTexture,
+				barWidth, barHeight, baseOffsetY, verticalIncrement,
+				customTitle, titleOffsetY, fontScale, fillRatio,
 				fadeOutTimeTicks);
 		this.vibrationIntensity = vibrationIntensity;
 	}
 
-	public FadingAnimationWithVibrationCustomBossBar(//
-			ResourceLocation prevBaseTexture, ResourceLocation prevOverlayTexture, //
-			int prevBarWidth, int prevBarHeight, int prevBaseOffsetY, int prevVerticalIncrement, float prevFillRatio, //
-			ResourceLocation baseTexture, ResourceLocation overlayTexture, //
-			int barWidth, int barHeight, int baseOffsetY, int verticalIncrement, float fillRatio, //
+	public FadingAnimationWithVibrationCustomBossBar(
+			ResourceLocation prevBaseTexture, ResourceLocation prevOverlayTexture,
+			int prevBarWidth, int prevBarHeight, int prevBaseOffsetY, int prevVerticalIncrement, float prevFillRatio,
+			ResourceLocation baseTexture, ResourceLocation overlayTexture,
+			int barWidth, int barHeight, int baseOffsetY, int verticalIncrement, float fillRatio,
 			int fadeOutTimeTicks, float vibrationIntensity) {
-		super(prevBaseTexture, prevOverlayTexture, //
-				prevBarWidth, prevBarHeight, prevBaseOffsetY, prevVerticalIncrement, prevFillRatio, //
-				baseTexture, overlayTexture, //
-				barWidth, barHeight, baseOffsetY, verticalIncrement, fillRatio, //
+		super(prevBaseTexture, prevOverlayTexture,
+				prevBarWidth, prevBarHeight, prevBaseOffsetY, prevVerticalIncrement, prevFillRatio,
+				baseTexture, overlayTexture,
+				barWidth, barHeight, baseOffsetY, verticalIncrement, fillRatio,
 				fadeOutTimeTicks);
 		this.vibrationIntensity = vibrationIntensity;
 	}
 
-	public FadingAnimationWithVibrationCustomBossBar(//
-			ResourceLocation prevBaseTexture, ResourceLocation prevOverlayTexture, //
-			ResourceLocation baseTexture, ResourceLocation overlayTexture, //
-			int barWidth, int barHeight, int baseOffsetY, int verticalIncrement, //
-			Component customTitle, int titleOffsetY, float fontScale, float fillRatio, //
+	public FadingAnimationWithVibrationCustomBossBar(
+			ResourceLocation prevBaseTexture, ResourceLocation prevOverlayTexture,
+			ResourceLocation baseTexture, ResourceLocation overlayTexture,
+			int barWidth, int barHeight, int baseOffsetY, int verticalIncrement,
+			Component customTitle, int titleOffsetY, float fontScale, float fillRatio,
 			int fadeOutTimeTicks, float vibrationIntensity) {
-		super(prevBaseTexture, prevOverlayTexture, //
-				baseTexture, overlayTexture, //
-				barWidth, barHeight, baseOffsetY, verticalIncrement, //
-				customTitle, titleOffsetY, fontScale, fillRatio, //
+		super(prevBaseTexture, prevOverlayTexture,
+				baseTexture, overlayTexture,
+				barWidth, barHeight, baseOffsetY, verticalIncrement,
+				customTitle, titleOffsetY, fontScale, fillRatio,
 				fadeOutTimeTicks);
 		this.vibrationIntensity = vibrationIntensity;
 	}

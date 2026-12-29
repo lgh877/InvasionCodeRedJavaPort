@@ -21,8 +21,10 @@ import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
+//? if <1.21.1 {
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
+//?}
 
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
@@ -51,8 +53,10 @@ import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.EntityDataAccessor;
+//? if <1.21.1 {
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
+//?}
 import net.minecraft.nbt.CompoundTag;
 
 import java.util.List;
@@ -75,13 +79,21 @@ public class GashslitEntity extends Raider implements IActionStateMob, IUsingFad
     private EntityModelCache animCache;
     private ActionCommand<GashslitEntity> currentAction;
 
+	//? if <1.21.1 {
 	public GashslitEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(InvasioncoderedsweegyportModEntities.GASHSLIT.get(), world);
 	}
 
+	//?}
 	public GashslitEntity(EntityType<GashslitEntity> type, Level world) {
 		super(type, world);
+		//? if <1.21.1 {
 		setMaxUpStep(1.6f);
+		//?} else {
+		
+		/*getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.6f);
+		
+		*///?}
 		xpReward = 450;
 		noCulling = true;
 		setNoAi(false);
@@ -92,12 +104,25 @@ public class GashslitEntity extends Raider implements IActionStateMob, IUsingFad
 
     @Override
     @Nullable
+    //? if <1.21.1 {
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor p_34297_, DifficultyInstance p_34298_, MobSpawnType p_34299_, @Nullable SpawnGroupData p_34300_, @Nullable CompoundTag p_34301_) {
+    //?} else {
+    
+    /*public SpawnGroupData finalizeSpawn(ServerLevelAccessor p_34297_, DifficultyInstance p_34298_, MobSpawnType p_34299_, @Nullable SpawnGroupData p_34300_) {
+    
+    *///?}
         EntityUtil.setConfigattribute(this, InvasionCodeRedConfig.GASHSLIT_HEALTH_MULTIPLIER.get());
+        //? if <1.21.1 {
         return super.finalizeSpawn(p_34297_, p_34298_, p_34299_, p_34300_, p_34301_);
+        //?} else {
+        
+        /*return super.finalizeSpawn(p_34297_, p_34298_, p_34299_, p_34300_);
+        
+        *///?}
     }
 
 	@Override
+	//? if <1.21.1 {
 	public Packet<ClientGamePacketListener> getAddEntityPacket() {
 		return NetworkHooks.getEntitySpawningPacket(this);
 	}
@@ -111,6 +136,18 @@ public class GashslitEntity extends Raider implements IActionStateMob, IUsingFad
 		this.entityData.define(DATA_isInAction, false);
 		this.entityData.define(DATA_swingType, (byte) 0);
 		this.entityData.define(DATA_phase, (byte) 0);
+	//?} else {
+	
+	/*protected void defineSynchedData(SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(DATA_actionState, (byte) 0);
+		builder.define(DATA_animSpeed, (byte) 1);
+		builder.define(DATA_updateAnim, false);
+		builder.define(DATA_isInAction, false);
+		builder.define(DATA_swingType, (byte) 0);
+		builder.define(DATA_phase, (byte) 0);
+	
+	*///?}
 	}
 
 	@Override
@@ -124,8 +161,14 @@ public class GashslitEntity extends Raider implements IActionStateMob, IUsingFad
 		goalSelector.addGoal(0, new DoNothingGoal(this));
 		goalSelector.addGoal(1, new MeleeAttackGoal(this, 1, false) {
 			@Override
+			//? if <1.21.1 {
 			protected double getAttackReachSqr(LivingEntity entity) {
 				return -1;
+			//?} else {
+			
+			/*protected void checkAndPerformAttack(LivingEntity target) {
+			
+			*///?}
 			}
 		});
         this.targetSelector.addGoal(1, (new HurtByTargetGoal(this, Raider.class)));
@@ -234,9 +277,9 @@ public class GashslitEntity extends Raider implements IActionStateMob, IUsingFad
 		return false;
 	}
 
-	public int actionTicks, actionProgress, prevActionState = 0, animIdx = 0, animSpeed = 1, prevPartialTicks = 0, //
-			legAnimTicks, legAnimTicksO, rageTicks = 0, rageTicksO = 0, //
-			dashAttackCooltime = 0, rangeAttackCooltime = 0, slowAttackCooltime = 0, batSummonCooltime = 0, blockCooltime = 0, barrageAtCooltime = 0, //
+	public int actionTicks, actionProgress, prevActionState = 0, animIdx = 0, animSpeed = 1, prevPartialTicks = 0,
+			legAnimTicks, legAnimTicksO, rageTicks = 0, rageTicksO = 0,
+			dashAttackCooltime = 0, rangeAttackCooltime = 0, slowAttackCooltime = 0, batSummonCooltime = 0, blockCooltime = 0, barrageAtCooltime = 0,
 			rangeAttackShootCount = 0, blockDuration = 0, quickAttackCount = 0;
 	public float animTicks = 0f, animTicksO = 0f, fadeInTicks = 5f, fadeInTicksO = 5f;
 	public ArrayList<FadingOutAnimation> fadingAnims = new ArrayList<FadingOutAnimation>();
@@ -301,7 +344,7 @@ public class GashslitEntity extends Raider implements IActionStateMob, IUsingFad
 	}
 
 	public boolean isInAction() {
-		return entityData.get(DATA_isInAction);//entityData.get(DATA_actionState) != 0;
+		return entityData.get(DATA_isInAction);
 	}
 
 	public boolean isInDeathAction() {
@@ -372,18 +415,18 @@ public class GashslitEntity extends Raider implements IActionStateMob, IUsingFad
 			Entity owner = ((TraceableEntity) p_32665_).getOwner();
 			return owner != null && this.isAlliedTo(owner);
 		}
-//		else if (p_32665_ instanceof LivingEntity && ((LivingEntity) p_32665_).getMobType() == MobType.ILLAGER) {
-//			return this.getTeam() == null && p_32665_.getTeam() == null;
-//		}
+
 		else {
 			return false;
 		}
 	}
 
+	//? if <1.21.1 {
 	@Override
 	public MobType getMobType() {
 		return MobType.ILLAGER;
 	}
+	//?}
 
 	@Override
 	public boolean removeWhenFarAway(double distanceToClosestPlayer) {
@@ -549,7 +592,13 @@ public class GashslitEntity extends Raider implements IActionStateMob, IUsingFad
     }
 
 	@Override
+	//? if <1.21.1 {
 	public boolean canChangeDimensions() {
+	//?} else {
+	
+	/*public boolean canUsePortal(boolean allowPassengers) {
+	
+	*///?}
 		return false;
 	}
 
@@ -580,7 +629,13 @@ public class GashslitEntity extends Raider implements IActionStateMob, IUsingFad
 	}
 
 	@Override
+	//? if <1.21.1 {
 	public void applyRaidBuffs(int num, boolean logic) {
+	//?} else {
+	
+	/*public void applyRaidBuffs(ServerLevel level, int num, boolean logic) {
+	
+	*///?}
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {

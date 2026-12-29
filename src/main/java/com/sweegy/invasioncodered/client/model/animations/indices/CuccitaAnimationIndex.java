@@ -4,11 +4,11 @@ import com.sweegy.invasioncodered.client.model.animations.CuccitaAnimation;
 import net.minecraft.client.animation.AnimationDefinition;
 
 public class CuccitaAnimationIndex {
-    public static final AnimationDefinition anims[] = {//
-            CuccitaAnimation.pose, //
-            CuccitaAnimation.run, //
-            CuccitaAnimation.attack, //
-            CuccitaAnimation.shake, //
+    public static final AnimationDefinition anims[] = {
+            CuccitaAnimation.pose,
+            CuccitaAnimation.run,
+            CuccitaAnimation.attack,
+            CuccitaAnimation.shake,
     };
     public static final int
             anims_pose = 0,

@@ -4,27 +4,27 @@ import com.sweegy.invasioncodered.client.model.animations.StonecutterManAnimatio
 import net.minecraft.client.animation.AnimationDefinition;
 
 public class StoneCutterManAnimationIndex {
-    public static final AnimationDefinition anims[] = {//
-            StonecutterManAnimation.dead, //
-            StonecutterManAnimation.runningpose, //
-            StonecutterManAnimation.attack, //
-            StonecutterManAnimation.attack2, //
-            StonecutterManAnimation.attack3, //
-            StonecutterManAnimation.ram, //
-            StonecutterManAnimation.air, //
-            StonecutterManAnimation.divedown, //
-            StonecutterManAnimation.spin, //
-            StonecutterManAnimation.spam, //
-            StonecutterManAnimation.intro, //
-            StonecutterManAnimation.dig, //
-            StonecutterManAnimation.knocked, //
-            StonecutterManAnimation.sidemove, //
-            StonecutterManAnimation.sidemove2, //
-            StonecutterManAnimation.airland, //
-            StonecutterManAnimation.digattack, //
-            StonecutterManAnimation.uppercut, //
-            StonecutterManAnimation.Explode, //
-            StonecutterManAnimation.prepare_spin, //
+    public static final AnimationDefinition anims[] = {
+            StonecutterManAnimation.dead,
+            StonecutterManAnimation.runningpose,
+            StonecutterManAnimation.attack,
+            StonecutterManAnimation.attack2,
+            StonecutterManAnimation.attack3,
+            StonecutterManAnimation.ram,
+            StonecutterManAnimation.air,
+            StonecutterManAnimation.divedown,
+            StonecutterManAnimation.spin,
+            StonecutterManAnimation.spam,
+            StonecutterManAnimation.intro,
+            StonecutterManAnimation.dig,
+            StonecutterManAnimation.knocked,
+            StonecutterManAnimation.sidemove,
+            StonecutterManAnimation.sidemove2,
+            StonecutterManAnimation.airland,
+            StonecutterManAnimation.digattack,
+            StonecutterManAnimation.uppercut,
+            StonecutterManAnimation.Explode,
+            StonecutterManAnimation.prepare_spin,
     };
 
     public static final int

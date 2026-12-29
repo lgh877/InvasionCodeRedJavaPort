@@ -1,7 +1,18 @@
 package com.sweegy.invasioncodered.client.renderer.layer;
 
+//? if <1.21.1 {
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
+//?} else {
+
+/*import net.minecraft.world.item.component.ResolvableProfile;
+
+import net.minecraft.core.component.DataComponents;
+
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+
+*///?}
 
 import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.AbstractSkullBlock;
@@ -16,8 +27,10 @@ import net.minecraft.world.entity.WalkAnimationState;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Entity;
+//? if <1.21.1 {
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.CompoundTag;
+//?}
 import net.minecraft.core.Direction;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
@@ -33,7 +46,9 @@ import java.util.Map;
 
 import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.PoseStack;
+//? if <1.21.1 {
 import com.mojang.authlib.GameProfile;
+//?}
 
 @OnlyIn(Dist.CLIENT)
 public class HierachicalHeadLayer<T extends LivingEntity, M extends EntityModel<T> & IHierachicalHeadedModel> extends RenderLayer<T, M> {
@@ -77,6 +92,7 @@ public class HierachicalHeadLayer<T extends LivingEntity, M extends EntityModel<
 				if (flag) {
 					p_116731_.translate(0.0F, 0.0625F, 0.0F);
 				}
+				//? if <1.21.1 {
 				GameProfile gameprofile = null;
 				if (itemstack.hasTag()) {
 					CompoundTag compoundtag = itemstack.getTag();
@@ -85,6 +101,11 @@ public class HierachicalHeadLayer<T extends LivingEntity, M extends EntityModel<
 					}
 				}
 				p_116731_.translate(-0.5D, 0.0D, -0.5D);
+				//?} else {
+				
+				/*ResolvableProfile gameprofile = itemstack.get(DataComponents.PROFILE);
+				
+				*///?}
 				SkullBlock.Type skullblock$type = ((AbstractSkullBlock) ((BlockItem) item).getBlock()).getType();
 				SkullModelBase skullmodelbase = this.skullModels.get(skullblock$type);
 				RenderType rendertype = SkullBlockRenderer.getRenderType(skullblock$type, gameprofile);

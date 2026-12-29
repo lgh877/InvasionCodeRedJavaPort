@@ -1,5 +1,11 @@
 package com.sweegy.invasioncodered.raid;
 
+//? if >=1.21.1 {
+
+/*import net.neoforged.fml.common.EventBusSubscriber;
+
+*///?}
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -11,10 +17,16 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.EntityType;
+//? if <1.21.1 {
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.ForgeRegistries;
+//?} else {
+
+/*import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+
+*///?}
 import org.slf4j.Logger;
 
 import java.util.ArrayList;
@@ -22,7 +34,13 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
+//? if <1.21.1 {
 @Mod.EventBusSubscriber(modid = InvasioncoderedsweegyportMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+//?} else {
+
+/*@EventBusSubscriber(modid = InvasioncoderedsweegyportMod.MODID)
+
+*///?}
 public class SpecialRaiderManager extends SimpleJsonResourceReloadListener {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final Gson GSON = new GsonBuilder().create();
@@ -126,7 +144,7 @@ public class SpecialRaiderManager extends SimpleJsonResourceReloadListener {
         if (entityId == null) {
             throw new JsonParseException(prefix + ": invalid entity type '" + entry.type + "'");
         }
-        EntityType<?> entityType = ForgeRegistries.ENTITY_TYPES.getValue(entityId);
+        EntityType<?> entityType = BuiltInRegistries.ENTITY_TYPE.getOptional(entityId).orElse(null);
         if (entityType == null) {
             throw new JsonParseException(prefix + ": unknown entity type " + entityId);
         }

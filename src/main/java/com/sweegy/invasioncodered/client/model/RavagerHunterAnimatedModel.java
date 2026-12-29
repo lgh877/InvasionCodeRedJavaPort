@@ -14,7 +14,6 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 
-
 public class RavagerHunterAnimatedModel extends ModelRavagerHunter<RavagerHunterEntity> implements IHierachicalHeadedModel, ArmedModel {
     private final ModelPart root;
     private final ModelPart[] allPartsFlat;
@@ -105,8 +104,15 @@ public class RavagerHunterAnimatedModel extends ModelRavagerHunter<RavagerHunter
 
     @Override
     public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer,
+                               //? if <1.21.1 {
                                int packedLight, int packedOverlay,
                                float red, float green, float blue, float alpha) {
         root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+                               //?} else {
+                               
+                               /*int packedLight, int packedOverlay, int color) {
+        root.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
+                               
+                               *///?}
     }
 }
