@@ -10,8 +10,8 @@ public class StoneCutterManUppercutAction {
         int t=tick(m,false);
         look(m,60);
         if (t==0) attackSound(m);
-        if (t==1) motion(m,0,0.6*sizeScale(m),1.4);
-        if (t<=9) hit(world,m,1.75,2.5,2.2,false,1f,false,1,false);
+        if (t==1) motion(m,0,m.getBbWidth()*0.8571428717399132,2.000000034059798);
+        if (t<=9) hit(world,m,2.500000042574747,3.571428632249638,3.142857196379682,false,1f,false,1,false);
         if (t>=10) next(m,new int[]{0,anims_roll,anims_ram,anims_divedown,anims_kick},new int[]{3,10,10,10,4});
     }
 }

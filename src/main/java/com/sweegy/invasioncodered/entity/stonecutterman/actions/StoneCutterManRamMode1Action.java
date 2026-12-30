@@ -28,7 +28,7 @@ public class StoneCutterManRamMode1Action {
             finish(m);
             return;
         }
-        double speed=2.4*sizeScale(m);
+        double speed=m.getBbWidth()*3.428571486959653;
         boolean close=m.distanceTo(target)-(m.getBbWidth()+target.getBbWidth())/2 < 2.857*m.getBbWidth();
         if (close && m.canBounce && m.onGround()) {
             m.getNavigation().stop();

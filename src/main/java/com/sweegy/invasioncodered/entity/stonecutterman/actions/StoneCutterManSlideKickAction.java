@@ -17,8 +17,8 @@ public class StoneCutterManSlideKickAction {
         m.setYRot(m.slideKickYaw);
         m.yBodyRot=m.slideKickYaw;
         m.setYHeadRot(m.slideKickYaw);
-        if (t>=2 && t<=7) motion(m,0,m.getDeltaMovement().y,1.4);
-        if (t>=3 && t<=10) damage(world,m,box(m,m.position(),m.slideKickYaw,1.4,2,2,false,false),1f,false,1,false,false,false);
+        if (t>=2 && t<=7) motion(m,0,m.getDeltaMovement().y,2.000000034059798);
+        if (t>=3 && t<=10) damage(world,m,box(m,m.position(),m.slideKickYaw,2.000000034059798,2.857142905799711,2.857142905799711,false,false),1f,false,1,false,false,false);
         if (m.onGround()) {
             // rolldirt 파티클을 위한 임시 파티클
             particles(m,ParticleTypes.POOF,m.position().add(0,0.2,0),5,0.4,0.05,0.4,0.04);

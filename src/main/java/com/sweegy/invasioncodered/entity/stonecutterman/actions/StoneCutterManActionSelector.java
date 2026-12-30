@@ -10,7 +10,7 @@ public class StoneCutterManActionSelector extends AbstractActionSelector<StoneCu
     public static final StoneCutterManActionSelector INSTANCE = new StoneCutterManActionSelector();
     private static final int[] IDS = {anims_attack,anims_attack2,anims_attack3,anims_intro,anims_intro_ram,anims_air,anims_roll,anims_kick,anims_running,anims_dirtattack};
     private static final int[] WEIGHTS = {9,11,9,10,12,6,8,5,10,10};
-    private static final double[] RANGES = {5.8,5.8,4.8,15.8,Double.POSITIVE_INFINITY,15.5,Double.POSITIVE_INFINITY,5.8,Double.POSITIVE_INFINITY,9.9};
+    private static final double[] RANGES = {8.285714426819162,8.285714426819162,6.857142973919306,22.57142895581772,Double.POSITIVE_INFINITY,22.14285751994776,Double.POSITIVE_INFINITY,8.285714426819162,Double.POSITIVE_INFINITY,14.14285738370857};
 
     private StoneCutterManActionSelector() {}
 
@@ -39,7 +39,7 @@ public class StoneCutterManActionSelector extends AbstractActionSelector<StoneCu
     private static void selectFallback(StoneCutterManEntity mob) {
         int[] ids = {anims_attack, anims_attack2, anims_attack3, anims_running, anims_doubleattack2};
         int[] weights = {10, 10, 10, 2, 2};
-        double[] ranges = {5.8, 5.8, 4.8, Double.POSITIVE_INFINITY, 3.0};
+        double[] ranges = {8.285714426819162, 8.285714426819162, 6.857142973919306, Double.POSITIVE_INFINITY, 4.285714358699567};
         int total = 0;
         for (int i = 0; i < ids.length; i++) {
             if (StoneCutterManCombat.within(mob, ranges[i], i != 3)) total += weights[i];

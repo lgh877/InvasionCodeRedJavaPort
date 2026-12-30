@@ -13,10 +13,10 @@ public class StoneCutterManJumpAction {
         if (t<2) look(m,60);
         if (t==2) {
             look(m,180);
-            motion(m,0,0.85*sizeScale(m),1.15);
+            motion(m,0,m.getBbWidth()*1.214285734964877,1.642857170834834);
             m.actionProgress=1;
-            double radius=2*sizeScale(m);
-            for (var target:m.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,m.getBoundingBox().inflate(radius,sizeScale(m),radius),e->enemy(m,e))) {
+            double radius=m.getBbWidth()*2.857142905799711;
+            for (var target:m.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,m.getBoundingBox().inflate(radius,m.getBbWidth()*1.428571452899855,radius),e->enemy(m,e))) {
                 double dx=target.getX()-m.getX(), dz=target.getZ()-m.getZ(), dist=Math.hypot(dx,dz);
                 if (dist>1e-6 && dist<=radius) { target.push(dx/dist*1.3,0.55,dz/dist*1.3); target.hurtMarked=true; }
             }

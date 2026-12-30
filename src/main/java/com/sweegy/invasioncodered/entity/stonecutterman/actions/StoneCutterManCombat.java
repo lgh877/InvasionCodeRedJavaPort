@@ -25,15 +25,14 @@ import net.minecraft.world.effect.MobEffects;
 public final class StoneCutterManCombat {
     private StoneCutterManCombat() {}
 
-    static double sizeScale(StoneCutterManEntity m) { return m.getBbWidth() / (double)0.7f; }
 
     static boolean within(StoneCutterManEntity m, double range, boolean height) {
         LivingEntity t = m.getTarget();
         if (t == null || !t.isAlive()) return false;
         double dy = t.getY() - m.getY();
-        double scale = sizeScale(m);
-        return Math.hypot(t.getX()-m.getX(), t.getZ()-m.getZ()) <= range * scale
-                && (!height || (dy >= -1.8 * scale && dy <= 2.0 * scale));
+        double width = m.getBbWidth();
+        return Math.hypot(t.getX()-m.getX(), t.getZ()-m.getZ()) <= range * width
+                && (!height || (dy >= width * -2.57142861521974 && dy <= width * 2.857142905799711));
     }
 
     static void look(StoneCutterManEntity m, float limit) {
@@ -55,8 +54,8 @@ public final class StoneCutterManCombat {
     static Vec3 local(StoneCutterManEntity m, double side, double y, double forward) {
         Vec3 f = VectorHelper.calculateFlatViewVector(m.yBodyRot);
         Vec3 s = VectorHelper.calculateFlatViewVector(m.yBodyRot - 90);
-        double scale = sizeScale(m);
-        return new Vec3((f.x*forward+s.x*side)*scale, y, (f.z*forward+s.z*side)*scale);
+        double width = m.getBbWidth();
+        return new Vec3((f.x*forward+s.x*side)*width, y, (f.z*forward+s.z*side)*width);
     }
 
     static void motion(StoneCutterManEntity m, double side, double y, double forward) {
@@ -65,7 +64,7 @@ public final class StoneCutterManCombat {
     }
 
     static void add(StoneCutterManEntity m, double side, double y, double forward) {
-        m.setDeltaMovement(m.getDeltaMovement().add(local(m, side, y*sizeScale(m), forward)));
+        m.setDeltaMovement(m.getDeltaMovement().add(local(m, side, y*m.getBbWidth(), forward)));
         m.hasImpulse = true;
     }
 
@@ -73,7 +72,8 @@ public final class StoneCutterManCombat {
         LivingEntity t = m.getTarget();
         if (t == null || !t.isAlive()) { motion(m,0,m.getDeltaMovement().y,0); return; }
         double dx=t.getX()-m.getX(), dz=t.getZ()-m.getZ(), d=Math.hypot(dx,dz);
-        double v=Math.min(Math.max(0,d-stop*sizeScale(m)),speed*sizeScale(m));
+        double width=m.getBbWidth();
+        double v=Math.min(Math.max(0,d-stop*width),speed*width);
         m.setDeltaMovement(d>1e-8 ? dx/d*v : 0,m.getDeltaMovement().y,d>1e-8 ? dz/d*v : 0);
         m.hasImpulse=true;
     }
@@ -90,8 +90,8 @@ public final class StoneCutterManCombat {
     }
 
     static RotatableHitbox box(StoneCutterManEntity m, Vec3 origin, float yaw, double w, double h, double d, boolean centered, boolean verticalCentered) {
-        double scale=sizeScale(m);
-        w*=scale; h*=scale; d*=scale;
+        double width=m.getBbWidth();
+        w*=width; h*=width; d*=width;
         Vec3 f=VectorHelper.calculateFlatViewVector(yaw);
         double offset=centered?0:d*0.5;
         return new RotatableHitbox(origin.add(f.x*offset,verticalCentered?0:h*0.5,f.z*offset),w,h,d,yaw,0,0);
@@ -151,7 +151,7 @@ public final class StoneCutterManCombat {
 
     static void ramHit(LevelAccessor world, StoneCutterManEntity m, boolean spin) {
         m.playSound(InvasioncoderedsweegyportModSounds.STONECUTTERMAN_ATTACK.get(),1,m.getRandom().nextFloat()*1.5f+0.5f);
-        damage(world,m,box(m,m.position(),m.yBodyRot,2,3,spin?2:2.5,spin,false),0.4736f,true,0,false,false,true);
+        damage(world,m,box(m,m.position(),m.yBodyRot,2.857142905799711,4.285714358699567,spin?2.857142905799711:3.571428632249638,spin,false),0.4736f,true,0,false,false,true);
         particles(m,InvasioncoderedsweegyportModParticleTypes.BLACK_SMOKE.get(),m.position().add(0,m.getEyeHeight(),0),3,m.getBbWidth()*0.5,m.getBbWidth()*0.25,m.getBbWidth()*0.5,0.01);
         if (!spin && m.onGround()) {
             // rolldirt 파티클을 위한 임시 파티클
