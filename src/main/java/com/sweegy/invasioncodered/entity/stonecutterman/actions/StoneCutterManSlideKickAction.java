@@ -23,6 +23,6 @@ public class StoneCutterManSlideKickAction {
             // rolldirt 파티클을 위한 임시 파티클
             particles(m,ParticleTypes.POOF,m.position().add(0,0.2,0),5,0.4,0.05,0.4,0.04);
         }
-        if (t>=14) finish(m);
+        if (t>=11) finish(m);
     }
 }
