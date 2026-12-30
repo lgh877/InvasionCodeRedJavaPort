@@ -181,6 +181,9 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
     public void setActionState(int input) {
         entityData.set(DATA_actionState, (byte) input);
         currentAction = StoneCutterManActions.COMMAND_MAP.get(input);
+        if (input > 0 && input < selectionAttempts.length) selectionAttempts[input] = 0;
+        if (input == anims_ram || input == anims_spin) selectionAttempts[anims_intro_ram] = 0;
+        if (input == anims_doubleattack2) selectionAttempts[anims_running] = 0;
         actionTicks = actionProgress = ramGroupTicks = 0;
         canBounce = false;
         spamAttackReady = false;

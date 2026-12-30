@@ -115,15 +115,26 @@ public final class StoneCutterManCombat {
                     if (m.level().getBlockState(pos).getBlock() instanceof LeavesBlock && box.isColliding(new AABB(pos.getX(),pos.getY(),pos.getZ(),pos.getX()+1,pos.getY()+1,pos.getZ()+1))) m.level().destroyBlock(pos,true,m);
                 }
         }
+        boolean isHit = false;
         boolean landed=false;
         for (LivingEntity t:world.getEntitiesOfClass(LivingEntity.class,box.getBoundingAABB(), e->enemy(m,e))) {
             if (!box.isColliding(t.getBoundingBox()) || (groundOnly && !nearGround(t))) continue;
             if (reset) t.invulnerableTime=0;
             if (t.hurt(m.damageSources().mobAttack(m),(float)m.getAttributeValue(Attributes.ATTACK_DAMAGE)*m.getDamageMultiplier()*multiplier)) {
+                isHit = true;
                 if (knockback>0 && m.getAttribute(Attributes.ATTACK_KNOCKBACK)!=null)
                     EntityUtil.applyKnockback(m,t,m.getAttributeValue(Attributes.ATTACK_KNOCKBACK)*knockback);
                 landed |= t==m.getTarget();
             }
+        }
+        if (isHit && (m.getActionState() == anims_attack || m.getActionState() == anims_attack2 || m.getActionState() == anims_attack3)) {
+            m.selectionAttempts[anims_intro]++;
+            m.selectionAttempts[anims_intro_ram]++;
+            m.selectionAttempts[anims_air]++;
+            m.selectionAttempts[anims_roll]++;
+            m.selectionAttempts[anims_kick]++;
+            m.selectionAttempts[anims_running]++;
+            m.selectionAttempts[anims_dirtattack]++;
         }
         if (regen && landed) {
             m.addEffect(new MobEffectInstance(MobEffects.REGENERATION,20,5,false,false));

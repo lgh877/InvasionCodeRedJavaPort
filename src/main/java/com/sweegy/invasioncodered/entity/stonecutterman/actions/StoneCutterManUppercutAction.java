@@ -12,6 +12,6 @@ public class StoneCutterManUppercutAction {
         if (t==0) attackSound(m);
         if (t==1) motion(m,0,1.4,1.4);
         if (t<=2) hit(world,m,1.75,2.5,2.2,false,1f,false,1,false);
-        if (t>=3) next(m,new int[]{0,anims_roll,anims_ram,anims_divedown,anims_kick},new int[]{3,10,10,10,4});
+        if (t>=9) next(m,new int[]{0,anims_roll,anims_ram,anims_divedown,anims_kick},new int[]{3,10,10,10,4});
     }
 }

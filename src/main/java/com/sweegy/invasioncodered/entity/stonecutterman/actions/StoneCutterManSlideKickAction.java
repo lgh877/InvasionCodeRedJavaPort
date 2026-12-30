@@ -11,12 +11,12 @@ public class StoneCutterManSlideKickAction {
         int t=tick(m,false);
         look(m,60);
         if (t==0) m.setNoGravity(false);
-        if (t<=2) motion(m,0,m.getDeltaMovement().y,1.4-0.45*t);
-        if (t<=2) hit(world,m,1.4,2.5,2.2,false,1f,false,1,false);
+        if (t<=5) motion(m,0,m.getDeltaMovement().y,1.4);
+        if (t>=1 && t<=8) hit(world,m,1.4,2.5,2.2,false,1f,false,1,false);
         if (m.onGround()) {
             // rolldirt 파티클을 위한 임시 파티클
             particles(m,ParticleTypes.POOF,m.position().add(0,0.2,0),5,0.4,0.05,0.4,0.04);
         }
-        if (t>=5) finish(m);
+        if (t>=14) finish(m);
     }
 }
