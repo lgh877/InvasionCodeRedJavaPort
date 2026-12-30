@@ -176,6 +176,7 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
         entityData.set(DATA_actionState, (byte) input);
         currentAction = StoneCutterManActions.COMMAND_MAP.get(input);
         actionTicks = actionProgress = 0;
+        setInAction(input != 0);
         entityData.set(DATA_updateAnim, !entityData.get(DATA_updateAnim));
         stoneCutterManMoveControl.rotationLimit = BASE_ROT_LIMIT;
         setNoGravity(false);
