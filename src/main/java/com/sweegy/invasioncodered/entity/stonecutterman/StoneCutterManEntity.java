@@ -8,6 +8,8 @@ package com.sweegy.invasioncodered.entity.stonecutterman;
 
 import static com.sweegy.invasioncodered.client.model.animations.indices.StoneCutterManAnimationIndex.*;
 import net.minecraft.world.phys.Vec3;
+import com.sweegy.invasioncodered.util.GroundWaveParticles;
+import com.sweegy.invasioncodered.util.SpreadGroundWaveParticles;
 import com.sweegy.invasioncodered.client.model.animations.indices.StoneCutterManAnimationIndex;
 import com.sweegy.invasioncodered.config.InvasionCodeRedConfig;
 import com.sweegy.invasioncodered.entity.ai.goals.AvoidTargetGoal;
@@ -70,6 +72,8 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
     public static final EntityDataAccessor<Boolean> DATA_stopLegAnim = SynchedEntityData.defineId(StoneCutterManEntity.class, EntityDataSerializers.BOOLEAN);
     public static final EntityDataAccessor<Byte> DATA_animSpeed = SynchedEntityData.defineId(StoneCutterManEntity.class, EntityDataSerializers.BYTE);
     public static final EntityDataAccessor<Byte> DATA_moveTimestep = SynchedEntityData.defineId(StoneCutterManEntity.class, EntityDataSerializers.BYTE);
+    private static final EntityDataAccessor<CompoundTag> DATA_groundWave = SynchedEntityData.defineId(StoneCutterManEntity.class, EntityDataSerializers.COMPOUND_TAG);
+    private GroundWaveParticles groundWave;
     private static final int BASE_ROT_LIMIT = 90;
 
     public final RecentAttackerTracker attackerTracker = new RecentAttackerTracker(this, 8);
@@ -342,7 +346,21 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
         }
     }
 
+    public void startGroundWave(Vec3 origin, float yaw, double length, double width, double groundSearch, int duration) {
+        if (!level().isClientSide()) {
+            entityData.set(DATA_groundWave, GroundWaveParticles.event(origin,yaw,length,width,groundSearch,duration,level().getGameTime()));
+        }
+    }
+
+    public void startGroundWave(Vec3 origin, float yaw, double length, double width, double maxGroundSearchHeight, int duration, double minRotation, double maxRotation, double branchChance, Vec3 baseSpreadDirection, double randomScale, double minVelocity, double maxVelocity) {
+        if (!level().isClientSide()) {
+            entityData.set(DATA_groundWave, SpreadGroundWaveParticles.spreadEvent(origin,yaw,length,width,maxGroundSearchHeight,duration,level().getGameTime(),minRotation,maxRotation,branchChance,baseSpreadDirection,randomScale,minVelocity,maxVelocity, 0.33, getBbWidth()));
+        }
+    }
+
     private void handleClientTick() {
+        if (groundWave == null) groundWave = new SpreadGroundWaveParticles();
+        groundWave.tick(this,entityData.get(DATA_groundWave));
         if (shouldUpdateAnim) {
             if (animTicks != 0 && prevActionState != 0) {
                 float duration = fadeOutDuration(prevActionState);
@@ -429,6 +447,7 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
         this.entityData.define(DATA_stopLegAnim, false);
         this.entityData.define(DATA_animSpeed, (byte) 1);
         this.entityData.define(DATA_moveTimestep, (byte) 1);
+        this.entityData.define(DATA_groundWave, new CompoundTag());
     //?} else {
     
     /*protected void defineSynchedData(SynchedEntityData.Builder builder) {
@@ -438,6 +457,7 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
         builder.define(DATA_stopLegAnim, false);
         builder.define(DATA_animSpeed, (byte) 1);
         builder.define(DATA_moveTimestep, (byte) 1);
+        builder.define(DATA_groundWave, new CompoundTag());
     
     *///?}
     }

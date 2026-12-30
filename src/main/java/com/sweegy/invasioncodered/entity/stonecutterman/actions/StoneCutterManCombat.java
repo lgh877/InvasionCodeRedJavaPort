@@ -6,11 +6,8 @@ import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModSounds;
 import com.sweegy.invasioncodered.init.InvasioncoderedsweegyportModParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.HitResult;
 import com.sweegy.invasioncodered.util.EntityUtil;
 import com.sweegy.invasioncodered.util.ServerLevelRelatedUtils;
 import com.sweegy.invasioncodered.util.math.RotatableHitbox;
@@ -149,21 +146,6 @@ public final class StoneCutterManCombat {
 
     static void attackSound(StoneCutterManEntity m) {
         m.playSound(InvasioncoderedsweegyportModSounds.STONECUTTERMAN_ATTACK.get());
-    }
-
-    static void dust(StoneCutterManEntity m, Vec3 origin, float yaw, int tick) {
-        double scale=sizeScale(m);
-        double distance=9.9*scale*(tick-17)/6.0;
-        Vec3 center=origin.add(VectorHelper.calculateFlatViewVector(yaw).scale(distance));
-        Vec3 side=VectorHelper.calculateFlatViewVector(yaw-90);
-        for (int i=-3;i<=3;i++) {
-            Vec3 pos=center.add(side.scale(i*3.7*scale/3.0));
-            var result=m.level().clip(new ClipContext(pos.add(0,2.5*scale,0),pos.add(0,-2.5*scale,0),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,m));
-            if (result.getType()==HitResult.Type.BLOCK) {
-                var state=m.level().getBlockState(result.getBlockPos());
-                if (!state.isAir()) particles(m,new BlockParticleOption(ParticleTypes.BLOCK,state),result.getLocation().add(0,0.05,0),4,0.15*scale,0.08*scale,0.15*scale,0.12);
-            }
-        }
     }
 
     static void ramHit(LevelAccessor world, StoneCutterManEntity m, boolean spin) {
