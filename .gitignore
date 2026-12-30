@@ -26,3 +26,4 @@ forge*changelog.txt
 
 # Generated Minecraft environments and version-specific compiler outputs.
 run-data/
+*.patch

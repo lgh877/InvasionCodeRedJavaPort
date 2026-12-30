@@ -1,0 +1,15 @@
+package com.sweegy.invasioncodered.entity.stonecutterman.actions;
+
+import static com.sweegy.invasioncodered.client.model.animations.indices.StoneCutterManAnimationIndex.*;
+import static com.sweegy.invasioncodered.entity.stonecutterman.actions.StoneCutterManCombat.*;
+import com.sweegy.invasioncodered.entity.stonecutterman.StoneCutterManEntity;
+import net.minecraft.world.level.LevelAccessor;
+
+public class StoneCutterManDiveDownAction {
+    public static void execute(LevelAccessor world, StoneCutterManEntity m, double x, double y, double z) {
+        int t=tick(m,false);
+        look(m,60);
+        if (t==0) { motion(m,0,-1.4,0.4); hit(world,m,1.75,2.5,2.2,false,1f,false,1,false); }
+        if (t>=3) next(m,new int[]{0,anims_dirtattack,anims_upperprep,anims_uppercut,anims_roll,anims_kick},new int[]{16,10,10,10,10,10});
+    }
+}

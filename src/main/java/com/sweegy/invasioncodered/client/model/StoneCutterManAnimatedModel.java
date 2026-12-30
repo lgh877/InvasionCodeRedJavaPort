@@ -33,7 +33,11 @@ public class StoneCutterManAnimatedModel extends ModelStonecutterMan<StoneCutter
                 part.resetPose();
             }
 
-            animateWalk(StonecutterManAnimation.runningpose, 1, Mth.lerp(ageInTicks - entity.tickCount, entity.sprintTickO, entity.sprintTick) * 0.2f, 1f, 1f);
+            if (entity.getActionState() == StoneCutterManAnimationIndex.anims_ram) {
+                animateWalk(StonecutterManAnimation.running_no_arms, ageInTicks, 1f, 1f, 1f);
+            } else if (entity.getActionState() != StoneCutterManAnimationIndex.anims_running) {
+                animateWalk(StonecutterManAnimation.runningpose, 1, Mth.lerp(ageInTicks - entity.tickCount, entity.sprintTickO, entity.sprintTick) * 0.2f, 1f, 1f);
+            }
             applyFadingAnims(entity, partialTicks, StoneCutterManAnimationIndex.anims);
 
         }
@@ -86,7 +90,7 @@ public class StoneCutterManAnimatedModel extends ModelStonecutterMan<StoneCutter
             animator.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
 
             float legAnimActive = Mth.lerp(ageInTicks - entity.tickCount, entity.legActiveTickO, entity.legActiveTick) * 0.2f;
-            if(legAnimActive > 0) {
+            if(legAnimActive > 0 && entity.getActionState() != StoneCutterManAnimationIndex.anims_ram && entity.getActionState() != StoneCutterManAnimationIndex.anims_running) {
                 float limbAmplitude = 1f + Mth.lerp(ageInTicks - entity.tickCount, entity.sprintTickO, entity.sprintTick) * 0.1f;
                 float limbAnim = Mth.cos(limbSwing * 0.6662F) * limbAmplitude * limbSwingAmount * legAnimActive;
 
@@ -101,7 +105,7 @@ public class StoneCutterManAnimatedModel extends ModelStonecutterMan<StoneCutter
         } else {
             cache.apply(allPartsFlat);
         }
-        this.trueHead.yRot = netHeadYaw / (180F / (float) Math.PI);
-        this.trueHead.xRot = headPitch / (180F / (float) Math.PI);
+        this.trueHead.yRot += netHeadYaw / (180F / (float) Math.PI);
+        this.trueHead.xRot += headPitch / (180F / (float) Math.PI);
     }
 }
