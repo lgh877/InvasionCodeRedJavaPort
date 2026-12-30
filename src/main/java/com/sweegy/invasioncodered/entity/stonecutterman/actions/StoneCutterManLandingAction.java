@@ -9,7 +9,7 @@ import net.minecraft.world.level.LevelAccessor;
 public class StoneCutterManLandingAction {
     public static void execute(LevelAccessor world, StoneCutterManEntity m, double x, double y, double z) {
         int t=tick(m,false);
-        if (t==0) { motion(m,0,m.getDeltaMovement().y,0); resistance(m); }
+        if (t==0) { motionVertical(m,m.getDeltaMovement().y); resistance(m); }
         if (t<=13) {
             float damage=(float)m.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)*m.getDamageMultiplier();
             for (var target:m.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,box(m,m.position(),m.yBodyRot,5.714285811599422,3.571428632249638,5.714285811599422,true,false).getBoundingAABB(),e->enemy(m,e))) {

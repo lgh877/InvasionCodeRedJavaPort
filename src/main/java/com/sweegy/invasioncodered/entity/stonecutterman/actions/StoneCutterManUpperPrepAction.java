@@ -9,7 +9,7 @@ public class StoneCutterManUpperPrepAction {
     public static void execute(LevelAccessor world, StoneCutterManEntity m, double x, double y, double z) {
         int t=tick(m,false);
         look(m,40);
-        motion(m,0,m.getDeltaMovement().y,0);
+        motionVertical(m,m.getDeltaMovement().y);
         if (t>=21) m.setActionState(anims_uppercut);
     }
 }

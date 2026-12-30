@@ -9,7 +9,7 @@ public class StoneCutterManDoubleAttackAction {
     public static void execute(LevelAccessor world, StoneCutterManEntity m, double x, double y, double z) {
         int t=tick(m,false);
         look(m,45);
-        motion(m,0,0,0);
+        stopMotion(m);
         if (t==0) m.setNoGravity(true);
         if (t==4 || t==20 || t==36) attackSound(m);
         if ((t>=3 && t<=4) || (t>=19 && t<=20)) approach(m,0.8219155711399959,1.142857162319884);

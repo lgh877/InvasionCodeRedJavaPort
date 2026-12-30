@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 public class StoneCutterManExplodeAction {
     public static void execute(LevelAccessor world, StoneCutterManEntity m, double x, double y, double z) {
         int t=tick(m,false);
-        motion(m,0,0,0);
+        stopMotion(m);
         if (t>=1 && t<44) particles(m,ParticleTypes.CAMPFIRE_COSY_SMOKE,m.position().add(0,m.getBbHeight()*0.5,0),(t+5)/10,0,0,0,(t+5)*0.01);
         if (t>=44) { m.level().explode(m,m.getX(),m.getY(),m.getZ(),6f,Level.ExplosionInteraction.MOB); m.setActionState(anims_dead); }
     }

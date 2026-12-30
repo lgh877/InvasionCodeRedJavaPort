@@ -9,9 +9,9 @@ import net.minecraft.world.level.LevelAccessor;
 public class StoneCutterManKnocked2Action {
     public static void execute(LevelAccessor world, StoneCutterManEntity m, double x, double y, double z) {
         int t=tick(m,false);
-        if (t==0) { m.setNoGravity(false); add(m,0,0.7142857264499277,0); }
+        if (t==0) { m.setNoGravity(false); addVertical(m,0.7142857264499277); }
         if (t>=1 && t<=7) {
-            add(m,0,0,-0.1000000017029899);
+            addForward(m,-0.1000000017029899);
             particles(m,InvasioncoderedsweegyportModParticleTypes.STONE_CUTTER_MAN_SIDE_STEP.get(),m.position().add(0,m.getEyeHeight(),0),1,0,0,0,0);
         }
         if (t>=7) { recovery(m); finish(m); }

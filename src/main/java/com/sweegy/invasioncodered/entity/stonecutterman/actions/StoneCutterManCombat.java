@@ -51,26 +51,54 @@ public final class StoneCutterManCombat {
         return m.actionTicks++;
     }
 
-    static Vec3 local(StoneCutterManEntity m, double side, double y, double forward) {
+    static Vec3 forwardVector(StoneCutterManEntity m, double seed) {
         Vec3 f = VectorHelper.calculateFlatViewVector(m.yBodyRot);
-        Vec3 s = VectorHelper.calculateFlatViewVector(m.yBodyRot - 90);
-        double width = m.getBbWidth();
-        return new Vec3((f.x*forward+s.x*side)*width, y, (f.z*forward+s.z*side)*width);
+        double speed = m.getBbWidth()*seed;
+        return new Vec3(f.x*speed, 0, f.z*speed);
     }
 
-    static void motion(StoneCutterManEntity m, double side, double y, double forward) {
-        m.setDeltaMovement(local(m, side, y, forward));
+    static void motionForward(StoneCutterManEntity m, double y, double seed) {
+        Vec3 f = VectorHelper.calculateFlatViewVector(m.yBodyRot);
+        double speed = m.getBbWidth()*seed;
+        m.setDeltaMovement(f.x*speed, y, f.z*speed);
         m.hasImpulse = true;
     }
 
-    static void add(StoneCutterManEntity m, double side, double y, double forward) {
-        m.setDeltaMovement(m.getDeltaMovement().add(local(m, side, y*m.getBbWidth(), forward)));
+    static void motionVertical(StoneCutterManEntity m, double y) {
+        m.setDeltaMovement(0, y, 0);
+        m.hasImpulse = true;
+    }
+
+    static void stopMotion(StoneCutterManEntity m) {
+        m.setDeltaMovement(Vec3.ZERO);
+        m.hasImpulse = true;
+    }
+
+    static void addForward(StoneCutterManEntity m, double seed) {
+        Vec3 f = VectorHelper.calculateFlatViewVector(m.yBodyRot);
+        double speed = m.getBbWidth()*seed;
+        Vec3 v = m.getDeltaMovement();
+        m.setDeltaMovement(v.x+f.x*speed, v.y, v.z+f.z*speed);
+        m.hasImpulse = true;
+    }
+
+    static void addSide(StoneCutterManEntity m, double seed) {
+        Vec3 s = VectorHelper.calculateFlatViewVector(m.yBodyRot - 90);
+        double speed = m.getBbWidth()*seed;
+        Vec3 v = m.getDeltaMovement();
+        m.setDeltaMovement(v.x+s.x*speed, v.y, v.z+s.z*speed);
+        m.hasImpulse = true;
+    }
+
+    static void addVertical(StoneCutterManEntity m, double seed) {
+        Vec3 v = m.getDeltaMovement();
+        m.setDeltaMovement(v.x, v.y+m.getBbWidth()*seed, v.z);
         m.hasImpulse = true;
     }
 
     static void approach(StoneCutterManEntity m, double speed, double stop) {
         LivingEntity t = m.getTarget();
-        if (t == null || !t.isAlive()) { motion(m,0,m.getDeltaMovement().y,0); return; }
+        if (t == null || !t.isAlive()) { motionVertical(m,m.getDeltaMovement().y); return; }
         double dx=t.getX()-m.getX(), dz=t.getZ()-m.getZ(), d=Math.hypot(dx,dz);
         double width=m.getBbWidth();
         double v=Math.min(Math.max(0,d-stop*width),speed*width);

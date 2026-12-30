@@ -10,8 +10,8 @@ public class StoneCutterManMeleeMode2Action {
     public static void execute(LevelAccessor world, StoneCutterManEntity m, double x, double y, double z) {
         int t=tick(m,false);
         if (t==2 || t==3) look(m,180);
-        if (t==3) { m.setNoGravity(true); motion(m,0,m.getBbWidth()*0.02857142905799711,0); }
-        if (t==4) { motion(m,0,0,0); approach(m,0.8219155711399959,0); }
+        if (t==3) { m.setNoGravity(true); motionVertical(m,m.getBbWidth()*0.02857142905799711); }
+        if (t==4) { stopMotion(m); approach(m,0.8219155711399959,0); }
         if (t==6) {
             m.setNoGravity(false);
             m.playSound(InvasioncoderedsweegyportModSounds.STONECUTTERMAN_ATTACK.get());
