@@ -25,7 +25,6 @@ import java.util.Set;
 import java.util.Objects;
 import java.util.function.UnaryOperator;
 
-/** Loads packaged numeric Bedrock keyframes into vanilla client animation definitions. */
 public final class ICRAnimationLoader {
     private static final String ROOT = "/assets/invasioncodered/invasioncodred_animations/";
 
@@ -104,9 +103,6 @@ public final class ICRAnimationLoader {
             throw new IllegalArgumentException("Animation length " + length + " precedes final key " + lastKey);
         }
         AnimationDefinition.Builder builder = AnimationDefinition.Builder.withLength(length);
-        // Vanilla computes elapsedTime % length for loops; static poses must not loop at length zero.
-        // Non-looping definitions (including hold_on_last_frame) hold their endpoint until the
-        // existing action/fade controller stops applying that definition.
         if (looping && length > 0.0F) builder.looping();
         for (Track track : tracks) {
             builder.addAnimation(track.bone(), new AnimationChannel(track.kind().target, toKeyframes(track.frames())));
@@ -132,8 +128,6 @@ public final class ICRAnimationLoader {
         }
 
         Vector3f convert(float x, float y, float z) {
-            // Use the same coordinate and scale conventions as the existing Java exports:
-            // degrees -> radians, Bedrock position Y -> model Y-down, and scale -> additive offset.
             return switch (this) {
                 case ROTATION -> KeyframeAnimations.degreeVec(x, y, z);
                 case POSITION -> KeyframeAnimations.posVec(x, y, z);
@@ -162,7 +156,6 @@ public final class ICRAnimationLoader {
                 throw new IllegalArgumentException("Duplicate animation keyframe time");
             }
         }
-        // A first key with a discontinuity and a positive timestamp needs an incoming pose at t=0.
         Frame first = frames.get(0);
         if (first.time() > 0.0F && !first.pre().equals(first.post())) {
             frames.add(0, new Frame(0.0F, first.pre(), first.pre(), false));
@@ -231,12 +224,6 @@ public final class ICRAnimationLoader {
         return keys;
     }
 
-    /**
-     * Bedrock can jump at a timestamp: interpolate from the previous post to the
-     * next pre, then use the next post at the timestamp itself. Vanilla channels
-     * have a single vector per key, so preserve the incoming vectors in the
-     * interpolation instead of inventing extra timestamps or discarding pre.
-     */
     private static AnimationChannel.Interpolation splitInterpolation(Vector3f[] incoming, boolean catmull) {
         return (dest, progress, keys, start, end, weight) -> {
             Vector3f from = keys[start].target();
