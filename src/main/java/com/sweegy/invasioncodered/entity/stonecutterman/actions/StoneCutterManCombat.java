@@ -55,7 +55,8 @@ public final class StoneCutterManCombat {
     static Vec3 local(StoneCutterManEntity m, double side, double y, double forward) {
         Vec3 f = VectorHelper.calculateFlatViewVector(m.yBodyRot);
         Vec3 s = VectorHelper.calculateFlatViewVector(m.yBodyRot - 90);
-        return new Vec3(f.x*forward+s.x*side, y, f.z*forward+s.z*side);
+        double scale = sizeScale(m);
+        return new Vec3((f.x*forward+s.x*side)*scale, y, (f.z*forward+s.z*side)*scale);
     }
 
     static void motion(StoneCutterManEntity m, double side, double y, double forward) {
@@ -64,7 +65,7 @@ public final class StoneCutterManCombat {
     }
 
     static void add(StoneCutterManEntity m, double side, double y, double forward) {
-        m.setDeltaMovement(m.getDeltaMovement().add(local(m, side, y, forward)));
+        m.setDeltaMovement(m.getDeltaMovement().add(local(m, side, y*sizeScale(m), forward)));
         m.hasImpulse = true;
     }
 
@@ -72,7 +73,7 @@ public final class StoneCutterManCombat {
         LivingEntity t = m.getTarget();
         if (t == null || !t.isAlive()) { motion(m,0,m.getDeltaMovement().y,0); return; }
         double dx=t.getX()-m.getX(), dz=t.getZ()-m.getZ(), d=Math.hypot(dx,dz);
-        double v=Math.min(Math.max(0,d-stop*sizeScale(m)),speed);
+        double v=Math.min(Math.max(0,d-stop*sizeScale(m)),speed*sizeScale(m));
         m.setDeltaMovement(d>1e-8 ? dx/d*v : 0,m.getDeltaMovement().y,d>1e-8 ? dz/d*v : 0);
         m.hasImpulse=true;
     }

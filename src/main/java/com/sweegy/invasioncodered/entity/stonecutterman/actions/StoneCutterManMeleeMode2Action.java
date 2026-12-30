@@ -10,7 +10,7 @@ public class StoneCutterManMeleeMode2Action {
     public static void execute(LevelAccessor world, StoneCutterManEntity m, double x, double y, double z) {
         int t=tick(m,false);
         if (t==2 || t==3) look(m,180);
-        if (t==3) { m.setNoGravity(true); motion(m,0,0.02,0); }
+        if (t==3) { m.setNoGravity(true); motion(m,0,0.02*sizeScale(m),0); }
         if (t==4) { motion(m,0,0,0); approach(m,0.57534089,0); }
         if (t==6) {
             m.setNoGravity(false);

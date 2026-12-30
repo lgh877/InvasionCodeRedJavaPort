@@ -13,7 +13,7 @@ public class StoneCutterManJumpAction {
         if (t<2) look(m,60);
         if (t==2) {
             look(m,180);
-            motion(m,0,0.85,1.15);
+            motion(m,0,0.85*sizeScale(m),1.15);
             m.actionProgress=1;
             double radius=2*sizeScale(m);
             for (var target:m.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,m.getBoundingBox().inflate(radius,sizeScale(m),radius),e->enemy(m,e))) {

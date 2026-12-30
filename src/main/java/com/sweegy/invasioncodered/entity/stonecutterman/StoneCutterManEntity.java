@@ -88,6 +88,7 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
     public final int[] selectionAttempts = new int[40];
     public Vec3 dirtOrigin;
     public float dirtYaw;
+    public float slideKickYaw;
     public float animSpeed = 1f;
     public float animTicks = 0f, animTicksO = 0f, fadeInTicks = 5f, fadeInTicksO = 5f;
     public boolean updatedActionInitially = false, shouldUpdateAnim = true, isProcessingDamage = true, isKnocked = false, spamAttackReady = false, isInAction = false, canBounce = false;
