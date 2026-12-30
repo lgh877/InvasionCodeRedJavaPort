@@ -12,8 +12,8 @@ public class StoneCutterManLandingAction {
         if (t==0) { motion(m,0,m.getDeltaMovement().y,0); resistance(m); }
         if (t<=13) {
             float damage=(float)m.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)*m.getDamageMultiplier();
-            for (var target:m.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,box(m.position(),m.yBodyRot,4,2.5,4,true,false).getBoundingAABB(),e->enemy(m,e))) {
-                if (Math.hypot(target.getX()-m.getX(),target.getZ()-m.getZ())>2) continue;
+            for (var target:m.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,box(m,m.position(),m.yBodyRot,4,2.5,4,true,false).getBoundingAABB(),e->enemy(m,e))) {
+                if (Math.hypot(target.getX()-m.getX(),target.getZ()-m.getZ())>2*sizeScale(m)) continue;
                 target.invulnerableTime=0;
                 target.hurt(m.damageSources().mobAttack(m),damage);
             }

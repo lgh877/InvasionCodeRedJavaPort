@@ -15,9 +15,10 @@ public class StoneCutterManJumpAction {
             look(m,180);
             motion(m,0,0.85,1.15);
             m.actionProgress=1;
-            for (var target:m.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,m.getBoundingBox().inflate(2,1,2),e->enemy(m,e))) {
+            double radius=2*sizeScale(m);
+            for (var target:m.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,m.getBoundingBox().inflate(radius,sizeScale(m),radius),e->enemy(m,e))) {
                 double dx=target.getX()-m.getX(), dz=target.getZ()-m.getZ(), dist=Math.hypot(dx,dz);
-                if (dist>1e-6 && dist<=2) { target.push(dx/dist*1.3,0.55,dz/dist*1.3); target.hurtMarked=true; }
+                if (dist>1e-6 && dist<=radius) { target.push(dx/dist*1.3,0.55,dz/dist*1.3); target.hurtMarked=true; }
             }
             particles(m,InvasioncoderedsweegyportModParticleTypes.STONE_CUTTER_LAND.get(),m.position().add(0,0.2,0),50,0,0,0,1);
         }

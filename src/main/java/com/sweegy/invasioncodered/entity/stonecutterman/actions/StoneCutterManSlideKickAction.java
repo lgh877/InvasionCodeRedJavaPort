@@ -10,7 +10,8 @@ public class StoneCutterManSlideKickAction {
     public static void execute(LevelAccessor world, StoneCutterManEntity m, double x, double y, double z) {
         int t=tick(m,false);
         look(m,60);
-        if (t==0) { m.setNoGravity(false); motion(m,0,0,0); approach(m,1.4,0.8); }
+        if (t==0) m.setNoGravity(false);
+        if (t<=2) motion(m,0,m.getDeltaMovement().y,1.4-0.45*t);
         if (t<=2) hit(world,m,1.4,2.5,2.2,false,1f,false,1,false);
         if (m.onGround()) {
             // rolldirt 파티클을 위한 임시 파티클
