@@ -213,6 +213,19 @@
       }
     ]
   },
+  "stonecutterman_intro_ram": {
+    "subtitle": "subtitles.invasioncodered.stonecutterman_intro_ram",
+    "sounds": [
+      {
+        "name": "invasioncodered:stonecutterman_intro2",
+        "stream": false
+      },
+      {
+        "name": "invasioncodered:stonecutterman_intro3",
+        "stream": false
+      }
+    ]
+  },
   "stonecutterman_spam": {
     "subtitle": "subtitles.invasioncodered.stonecutterman_spam",
     "sounds": [

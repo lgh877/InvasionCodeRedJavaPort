@@ -6,7 +6,8 @@ package com.sweegy.invasioncodered.entity.stonecutterman;
 
 *///?}
 
-import com.sweegy.invasioncodered.client.model.animations.indices.GashslitAnimationIndex;
+import static com.sweegy.invasioncodered.client.model.animations.indices.StoneCutterManAnimationIndex.*;
+import net.minecraft.world.phys.Vec3;
 import com.sweegy.invasioncodered.client.model.animations.indices.StoneCutterManAnimationIndex;
 import com.sweegy.invasioncodered.config.InvasionCodeRedConfig;
 import com.sweegy.invasioncodered.entity.ai.goals.AvoidTargetGoal;
@@ -75,10 +76,15 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
     public final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), ServerBossEvent.BossBarColor.WHITE, ServerBossEvent.BossBarOverlay.PROGRESS);
 
     public int actionTicks, actionProgress, prevActionState = 0,
-            animIdx = 0, animSpeed = 1, sprintTickO, sprintTick, legActiveTickO, legActiveTick,
+            animIdx = 0, sprintTickO, sprintTick, legActiveTickO, legActiveTick,
             spamComboCount = 0, spamComboSucceedCount = 0,
             screamCooltime = 0, ramModeCoolTime = 0, jumpAttackCooltime = 0,
             avoidTicks = 0;
+    public int ramGroupTicks;
+    public final int[] selectionAttempts = new int[40];
+    public Vec3 dirtOrigin;
+    public float dirtYaw;
+    public float animSpeed = 1f;
     public float animTicks = 0f, animTicksO = 0f, fadeInTicks = 5f, fadeInTicksO = 5f;
     public boolean updatedActionInitially = false, shouldUpdateAnim = true, isProcessingDamage = true, isKnocked = false, spamAttackReady = false, isInAction = false, canBounce = false;
     private EntityModelCache animCache;
@@ -175,7 +181,10 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
     public void setActionState(int input) {
         entityData.set(DATA_actionState, (byte) input);
         currentAction = StoneCutterManActions.COMMAND_MAP.get(input);
-        actionTicks = actionProgress = 0;
+        actionTicks = actionProgress = ramGroupTicks = 0;
+        canBounce = false;
+        spamAttackReady = false;
+        dirtOrigin = null;
         setInAction(input != 0);
         entityData.set(DATA_updateAnim, !entityData.get(DATA_updateAnim));
         stoneCutterManMoveControl.rotationLimit = BASE_ROT_LIMIT;
@@ -264,20 +273,18 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
     public boolean hurt(DamageSource source, float amount) {
         if (source.is(DamageTypes.IN_FIRE))
             return false;
-        if (this.getActionState() == GashslitAnimationIndex.anims_block) {
-            amount = 0.0F;
-        }
         this.isProcessingDamage = true;
         boolean tookDamage = super.hurt(source, amount);
         this.isProcessingDamage = false;
         if (tookDamage && this.isAlive() && !this.level().isClientSide()) {
-            int rand = random.nextInt(100);
-            if (rand < InvasionCodeRedConfig.STONE_CUTTER_MAN_KNOCK_CHANCE.get()) {
-                setActionState(StoneCutterManAnimationIndex.anims_knocked);
-            } else if (rand < InvasionCodeRedConfig.STONE_CUTTER_MAN_KNOCK_CHANCE.get() + InvasionCodeRedConfig.STONE_CUTTER_MAN_SIDE_MOVE_CHANCE.get()) {
-                setActionState(random.nextInt(2) == 1
-                        ? StoneCutterManAnimationIndex.anims_sidemove
-                        : StoneCutterManAnimationIndex.anims_sidemove2);
+            if (!isNoAi() && onGround()) {
+                int rand = random.nextInt(100);
+                if (rand < InvasionCodeRedConfig.STONE_CUTTER_MAN_KNOCK_CHANCE.get()) {
+                    int knock = random.nextInt(5);
+                    setActionState(knock < 3 ? anims_knocked : knock == 3 ? anims_knocked2 : anims_knocked3);
+                } else if (rand < InvasionCodeRedConfig.STONE_CUTTER_MAN_KNOCK_CHANCE.get() + InvasionCodeRedConfig.STONE_CUTTER_MAN_SIDE_MOVE_CHANCE.get()) {
+                    setActionState(random.nextBoolean() ? anims_sidemove : anims_sidemove2);
+                }
             }
             if (source.getEntity() instanceof LivingEntity attacker) {
                 this.attackerTracker.onAttackedBy(attacker);
@@ -301,11 +308,18 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
         if (!level().isClientSide()) {
             int actionState = getActionState();
             if (!updatedActionInitially) {
+                boolean ready = spamAttackReady, bounce = canBounce;
                 setActionState(actionState);
+                spamAttackReady = ready;
+                canBounce = bounce || actionState == anims_spin;
                 updatedActionInitially = true;
             }
 
             attackerTracker.tick();
+            if (isNoAi() && isAlive()) {
+                if (actionState != 0) setActionState(0);
+                return;
+            }
             if (actionState == 0) {
                 if ((tickCount & 7) == 0) {
                     LivingEntity target = getTarget();
@@ -326,27 +340,54 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
     }
 
     private void handleClientTick() {
-        animSpeed = entityData.get(DATA_animSpeed);
         if (shouldUpdateAnim) {
-            if (animTicks != 0 && prevActionState != 0)
-                getFadingAnims().add(new FadingOutAnimation(getFadingAnims(), animTicks, Math.min(animTicks, 5), prevActionState - 1, animSpeed));
+            if (animTicks != 0 && prevActionState != 0) {
+                float duration = fadeOutDuration(prevActionState);
+                FadingOutAnimation fade = new FadingOutAnimation(getFadingAnims(), animTicks, duration, prevActionState - 1, 1f);
+                fade.remainingFadeOutTime = duration * Math.min(fadeInTicks * 0.2f, 1f);
+                getFadingAnims().add(fade);
+            }
             prevActionState = animIdx = entityData.get(DATA_actionState);
             animTicks = animTicksO = fadeInTicks = fadeInTicksO = 0f;
             shouldUpdateAnim = false;
         }
+        animSpeed = switch (animIdx) {
+            case anims_air -> 3f;
+            case anims_sidemove, anims_sidemove2 -> 2f;
+            case anims_roll -> 1.5f;
+            default -> entityData.get(DATA_animSpeed);
+        };
 
         this.animTicksO = this.animTicks;
         this.animTicks = this.animTicks + this.animSpeed;
         this.fadeInTicksO = this.fadeInTicks;
         this.sprintTickO = this.sprintTick;
         this.legActiveTickO = this.legActiveTick;
-        this.fadeInTicks = Math.min(this.fadeInTicks + this.animSpeed, 5);
+        this.fadeInTicks = Math.min(this.fadeInTicks + 5f / fadeInDuration(animIdx), 5);
         this.sprintTick = isAggressive() ? Math.min(this.sprintTick + 1, 5) : Math.max(this.sprintTick - 1, 0);
-        this.legActiveTick = !isLegAnimStop() ? Math.min(this.legActiveTick + animSpeed, 5) : Math.max(this.legActiveTick - animSpeed, 0);
+        this.legActiveTick = !isLegAnimStop() ? Math.min(this.legActiveTick + Math.round(animSpeed), 5) : Math.max(this.legActiveTick - Math.round(animSpeed), 0);
 
         for (FadingOutAnimation anim : this.getFadingAnims()) {
             anim.tick();
         }
+    }
+
+    private static float fadeInDuration(int state) {
+        return switch (state) {
+            case anims_air -> 5f/3f;
+            case anims_sidemove, anims_sidemove2 -> 2.5f;
+            case anims_roll, anims_kick, anims_uppercut, anims_knocked2, anims_knocked3 -> 2f;
+            case anims_divedown -> 1f;
+            default -> 5f;
+        };
+    }
+
+    private static float fadeOutDuration(int state) {
+        return switch (state) {
+            case anims_roll, anims_kick, anims_uppercut -> 3f;
+            case anims_divedown -> 2f;
+            default -> 5f;
+        };
     }
 
     @Override
@@ -404,6 +445,7 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
         compound.putByte("DataactionState", this.entityData.get(DATA_actionState));
         compound.putBoolean("DataupdateAnim", this.entityData.get(DATA_updateAnim));
         compound.putBoolean("spamAttackReady", this.spamAttackReady);
+        compound.putBoolean("canBounce", this.canBounce);
         compound.putBoolean("isInAction", isInAction);
     }
 
@@ -412,12 +454,13 @@ public class StoneCutterManEntity extends Raider implements IActionStateMob, IUs
         super.readAdditionalSaveData(compound);
         if (compound.contains("DataactionState")) {
             this.entityData.set(DATA_actionState, compound.getByte("DataactionState"));
-            currentAction = StoneCutterManActions.COMMAND_MAP.get(entityData.get(DATA_actionState));
+            currentAction = StoneCutterManActions.COMMAND_MAP.get(getActionState());
         }
         if (compound.contains("DataupdateAnim"))
             this.entityData.set(DATA_updateAnim, compound.getBoolean("DataupdateAnim"));
         if (compound.contains("spamAttackReady"))
             spamAttackReady = compound.getBoolean("spamAttackReady");
+        canBounce = compound.getBoolean("canBounce");
         if (compound.contains("isInAction"))
             isInAction = compound.getBoolean("isInAction");
     }
