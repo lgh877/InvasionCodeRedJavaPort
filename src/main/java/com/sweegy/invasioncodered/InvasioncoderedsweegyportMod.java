@@ -58,7 +58,31 @@ public class InvasioncoderedsweegyportMod {
 	/*public InvasioncoderedsweegyportMod(IEventBus bus, ModContainer context) {
 	
 	*///?}
-        context.registerConfig(ModConfig.Type.COMMON, InvasionCodeRedConfig.SPEC, "InvasionCodeRedConfig.toml");
+        String configName = "InvasionCodeRedConfig.toml";
+        //? if <1.21.1 {
+        java.nio.file.Path configRoot = net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get();
+        //?} else {
+        /*java.nio.file.Path configRoot = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get();
+        *///?}
+        java.nio.file.Path oldConfig = configRoot.resolve(configName);
+        java.nio.file.Path newConfig = configRoot.resolve("invasioncodered").resolve(configName);
+        String configPath = "invasioncodered/" + configName;
+        try {
+            java.nio.file.Files.createDirectories(newConfig.getParent());
+            if (java.nio.file.Files.exists(oldConfig)) {
+                if (!java.nio.file.Files.exists(newConfig)) {
+                    java.nio.file.Files.move(oldConfig, newConfig);
+                    LOGGER.info("Migrated config to {}", newConfig);
+                } else {
+                    LOGGER.warn("Both config files exist; keeping {} and leaving {} untouched", newConfig, oldConfig);
+                }
+            }
+        } catch (java.io.IOException e) {
+            LOGGER.error("Failed to migrate config to {}", newConfig, e);
+            if (!java.nio.file.Files.exists(newConfig)) configPath = configName;
+        }
+        context.registerConfig(ModConfig.Type.COMMON, InvasionCodeRedConfig.SPEC, configPath);
+        com.sweegy.invasioncodered.raid.SpecialRaiderManager.initializeFiles();
 		//? if <1.21.1 {
 		MinecraftForge.EVENT_BUS.register(this);
 		IEventBus bus = context.getModEventBus();
