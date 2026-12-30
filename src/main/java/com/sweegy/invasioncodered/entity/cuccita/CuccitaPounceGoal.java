@@ -36,7 +36,7 @@ public class CuccitaPounceGoal extends Goal {
     public static final double MAX_VERTICAL_WIDTHS = 10.0D;
     public static final int COOLDOWN_TICKS = 40;
 
-    private static final int MAX_FLIGHT_TICKS = 80;
+    private static final int MAX_FLIGHT_TICKS = 160;
     private static final double GRAVITY = 0.08D;
     private static final double VERTICAL_DRAG = 0.98D;
     private static final double AIR_DRAG = 0.91D;
@@ -53,7 +53,6 @@ public class CuccitaPounceGoal extends Goal {
     private long nextAttempt;
     private int flightTicks;
     private boolean active;
-    private boolean hitAttempted;
 
     public CuccitaPounceGoal(Mob mob, BooleanSupplier blocked,
                              Consumer<Boolean> stateSetter, Consumer<Float> pitchSetter) {
@@ -75,7 +74,8 @@ public class CuccitaPounceGoal extends Goal {
         if (candidate == null || !candidate.isAlive() || !mob.canAttack(candidate)
                 || mob.isAlliedTo(candidate)) return false;
 
-        Vec3 offset = candidate.position().subtract(mob.position());
+        Vec3 offset = candidate.position().add(0.0D, candidate.getBbHeight() * 0.5D, 0.0D)
+                .subtract(mob.position());
         double width = mob.getBbWidth();
         double distanceSqr = offset.horizontalDistanceSqr();
         double minimum = width * MIN_HORIZONTAL_WIDTHS;
@@ -101,7 +101,6 @@ public class CuccitaPounceGoal extends Goal {
     @Override
     public void start() {
         active = true;
-        hitAttempted = false;
         flightTicks = 0;
         previousPosition = mob.position();
         launchOrigin = previousPosition;
@@ -179,12 +178,15 @@ public class CuccitaPounceGoal extends Goal {
         }
         Vec3 current = mob.position();
         flightTicks++;
-        if (!hitAttempted && target != null && target == mob.getTarget()
-                && target.isAlive() && mob.canAttack(target) && !mob.isAlliedTo(target)
-                && sweptContact(previousPosition, current, target)
-                && mob.hasLineOfSight(target)) {
-            hitAttempted = true;
-            if (mob.doHurtTarget(target)) {
+        double margin = mob.getBbWidth() * HIT_MARGIN_WIDTHS;
+        AABB area = mob.getBoundingBox().expandTowards(previousPosition.subtract(current)).inflate(margin);
+        float damage = (float) (mob.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5D);
+        for (LivingEntity victim : mob.level().getEntitiesOfClass(LivingEntity.class, area,
+                entity -> entity != mob && entity.isAlive() && mob.canAttack(entity)
+                        && !mob.isAlliedTo(entity))) {
+            if (!sweptContact(previousPosition, current, victim) || !mob.hasLineOfSight(victim)) continue;
+            victim.invulnerableTime = 0;
+            if (victim.hurt(mob.damageSources().mobAttack(mob), damage)) {
                 mob.swing(InteractionHand.MAIN_HAND);
             }
         }
@@ -254,7 +256,7 @@ public class CuccitaPounceGoal extends Goal {
         }
         double vy = lo;
 
-        double landingY = offset.y > 0.0D ? Math.max(0.0D, offset.y - width * 0.25D) : offset.y;
+        double landingY = offset.y;
         double y = 0.0D;
         double stepY = vy;
         double horizontalSum = 0.0D;
