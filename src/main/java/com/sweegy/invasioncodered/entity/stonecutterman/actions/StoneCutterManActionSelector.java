@@ -18,13 +18,12 @@ public class StoneCutterManActionSelector extends AbstractActionSelector<StoneCu
     protected void chooseAction(StoneCutterManEntity mob, Entity target, TargetContext ctx) {
         if (mob.avoidTicks > 0) { mob.avoidTicks--; return; }
         mob.spamAttackReady = false;
-        // One equal-weight candidate per existing 8-tick selection interval.
         switch (mob.getRandom().nextInt(6)) {
-            case 0 -> { if (StoneCutterManCombatV4.within(mob,5.8,true)) mob.setActionState(StoneCutterManAnimationIndex.anims_attack); }
-            case 1 -> { if (StoneCutterManCombatV4.within(mob,5.8,true)) mob.setActionState(StoneCutterManAnimationIndex.anims_attack2); }
-            case 2 -> { if (StoneCutterManCombatV4.within(mob,4.8,true)) mob.setActionState(StoneCutterManAnimationIndex.anims_attack3); }
+            case 0 -> { if (StoneCutterManCombat.within(mob,5.8,true)) mob.setActionState(StoneCutterManAnimationIndex.anims_attack); }
+            case 1 -> { if (StoneCutterManCombat.within(mob,5.8,true)) mob.setActionState(StoneCutterManAnimationIndex.anims_attack2); }
+            case 2 -> { if (StoneCutterManCombat.within(mob,4.8,true)) mob.setActionState(StoneCutterManAnimationIndex.anims_attack3); }
             case 3 -> {
-                if (StoneCutterManCombatV4.within(mob,15.8,false) && ++mob.screamCooltime >= 5) {
+                if (StoneCutterManCombat.within(mob,15.8,false) && ++mob.screamCooltime >= 5) {
                     mob.screamCooltime=0; mob.setActionState(StoneCutterManAnimationIndex.anims_intro);
                 }
             }

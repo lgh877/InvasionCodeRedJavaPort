@@ -25,7 +25,6 @@ public class StoneCutterManAnimationIndex {
             StonecutterManAnimation.uppercut,
             StonecutterManAnimation.Explode,
             StonecutterManAnimation.prepare_spin,
-            // New clips appended; never reorder the original action IDs.
             StonecutterManAnimation.pose,
             StonecutterManAnimation.idle,
             StonecutterManAnimation.running,

@@ -19,9 +19,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 
-/** Combat v4: actionTicks is a server tick counter, shared across ram phases. */
-public final class StoneCutterManCombatV4 {
-    private StoneCutterManCombatV4() {}
+public final class StoneCutterManCombat {
+    private StoneCutterManCombat() {}
 
     static boolean within(StoneCutterManEntity m, double range, boolean height) {
         LivingEntity t = m.getTarget();
@@ -63,7 +62,6 @@ public final class StoneCutterManCombatV4 {
         boolean landed=false;
         for (LivingEntity t:world.getEntitiesOfClass(LivingEntity.class,box.getBoundingAABB(), e->e!=m && e.isAlive() && !m.isAlliedTo(e) && e.canBeSeenAsEnemy())) {
             if (!box.isColliding(t.getBoundingBox())) continue;
-            // Continuous attacks retain vanilla damage immunity; do not force damage every tick.
             if (melee) t.invulnerableTime=0;
             if (t.hurt(m.damageSources().mobAttack(m),(float)m.getAttributeValue(Attributes.ATTACK_DAMAGE)*m.getDamageMultiplier()*multiplier)) {
                 EntityUtil.applyKnockback(m,t,m.getAttributeValue(Attributes.ATTACK_KNOCKBACK)*(multiplier>1?2:1));

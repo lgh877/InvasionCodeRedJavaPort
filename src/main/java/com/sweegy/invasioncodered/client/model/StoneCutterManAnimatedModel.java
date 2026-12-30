@@ -101,7 +101,6 @@ public class StoneCutterManAnimatedModel extends ModelStonecutterMan<StoneCutter
         } else {
             cache.apply(allPartsFlat);
         }
-        // The new stun clips animate trueHead. Add look tracking to the cached animation pose.
         this.trueHead.yRot += netHeadYaw / (180F / (float) Math.PI);
         this.trueHead.xRot += headPitch / (180F / (float) Math.PI);
     }

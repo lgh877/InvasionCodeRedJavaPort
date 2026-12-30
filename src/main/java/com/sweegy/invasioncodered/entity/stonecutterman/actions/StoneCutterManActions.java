@@ -11,20 +11,20 @@ public class StoneCutterManActions {
     public static final Map<Integer, ActionCommand<StoneCutterManEntity>> COMMAND_MAP = new HashMap<>();
 
     static {
-        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_attack, StoneCutterManCombatV4::execute);
-        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_attack2, StoneCutterManCombatV4::execute);
-        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_attack3, StoneCutterManCombatV4::execute);
-        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_dead, StoneCutterManCombatV4::execute);
-        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_knocked, StoneCutterManCombatV4::execute);
-        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_spam, StoneCutterManCombatV4::execute);
-        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_intro, StoneCutterManCombatV4::execute);
-        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_ram, StoneCutterManCombatV4::execute);
-        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_spin, StoneCutterManCombatV4::execute);
-        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_sidemove, StoneCutterManCombatV4::execute);
-        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_sidemove2, StoneCutterManCombatV4::execute);
-        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_air, StoneCutterManCombatV4::execute);
-        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_airland, StoneCutterManCombatV4::execute);
-        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_Explode, StoneCutterManCombatV4::execute);
-        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_intro_ram, StoneCutterManCombatV4::execute);
+        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_attack, StoneCutterManCombat::execute);
+        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_attack2, StoneCutterManCombat::execute);
+        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_attack3, StoneCutterManCombat::execute);
+        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_dead, StoneCutterManCombat::execute);
+        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_knocked, StoneCutterManCombat::execute);
+        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_spam, StoneCutterManCombat::execute);
+        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_intro, StoneCutterManCombat::execute);
+        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_ram, StoneCutterManCombat::execute);
+        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_spin, StoneCutterManCombat::execute);
+        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_sidemove, StoneCutterManCombat::execute);
+        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_sidemove2, StoneCutterManCombat::execute);
+        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_air, StoneCutterManCombat::execute);
+        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_airland, StoneCutterManCombat::execute);
+        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_Explode, StoneCutterManCombat::execute);
+        COMMAND_MAP.put(StoneCutterManAnimationIndex.anims_intro_ram, StoneCutterManCombat::execute);
     }
 }
