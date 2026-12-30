@@ -17,7 +17,7 @@ public class StoneCutterManMeleeMode2Action {
             m.playSound(InvasioncoderedsweegyportModSounds.STONECUTTERMAN_ATTACK.get());
             hit(world,m,2.500000042574747,2.857142905799711,2.857142905799711,false,1f,true,1,true);
         }
-        if (t==8 && within(m,6.142857247469378,true) && m.getRandom().nextInt(100)<30) {
+        if (t==8 && within(m,6.142857247469378,true) && m.getRandom().nextInt(1000)<99) {
             next(m,new int[]{anims_attack,anims_attack3},new int[]{1,1});
             return;
         }
