@@ -40,13 +40,16 @@ public class StoneCutterManActionSelector extends AbstractActionSelector<StoneCu
         int[] ids = {anims_attack, anims_attack2, anims_attack3, anims_running, anims_doubleattack2};
         int[] weights = {10, 10, 10, 2, 2};
         double[] ranges = {8.285714426819162, 8.285714426819162, 6.857142973919306, Double.POSITIVE_INFINITY, 4.285714358699567};
+        boolean doubleAttackReady = mob.selectionAttempts[anims_running] >= 5;
         int total = 0;
         for (int i = 0; i < ids.length; i++) {
+            if (i >= 3 && !doubleAttackReady) continue;
             if (StoneCutterManCombat.within(mob, ranges[i], i != 3)) total += weights[i];
         }
         if (total == 0) return;
         int choice = mob.getRandom().nextInt(total);
         for (int i = 0; i < ids.length; i++) {
+            if (i >= 3 && !doubleAttackReady) continue;
             if (!StoneCutterManCombat.within(mob, ranges[i], i != 3)) continue;
             choice -= weights[i];
             if (choice >= 0) continue;
