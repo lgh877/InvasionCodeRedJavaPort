@@ -15,7 +15,7 @@ public class StoneCutterManDirtAttackAction {
             m.dirtOrigin=m.position();
             m.dirtYaw=m.yBodyRot;
             double width=m.getBbWidth();
-            m.startGroundWave(m.dirtOrigin,m.dirtYaw,width*14.14285738370857,width*2.5,width*3.571428632249638,7,10,30,0.45,new net.minecraft.world.phys.Vec3(0,1,0),0.45,0.08,0.18);
+            m.startGroundWave(m.dirtOrigin,m.dirtYaw,width*14.14285738370857,width*7.4,width*3.571428632249638,7,10,30,0.45,new net.minecraft.world.phys.Vec3(0,1,0),0.45,0.08,0.18);
             addForward(m,-0.5714285811599422);
         }
         if (t>=17 && t<=23 && m.dirtOrigin!=null) {
