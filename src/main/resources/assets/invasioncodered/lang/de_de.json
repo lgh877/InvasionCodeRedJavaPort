@@ -51,7 +51,7 @@
   "advancements.invasioncodered.kill_stonecutter_man.descr": "Besiege den Steinsägen Mann zum ersten Mal",
   "advancements.invasioncodered.adventure.root.title": "Invasion Code Red",
   "advancements.invasioncodered.adventure.root.descr": "Willkommen zu Invasion Code Red",
-  "advancements.invasioncodered.obtain_cursed_ingot.title": "Das scheint ziemlich stark zu sein",
+  "advancements.invasioncodered.obtain_cursed_ingot.title": "Das scheint stark zu sein",
   "advancements.invasioncodered.obtain_cursed_ingot.descr": "Erhalte einen Verfluchten Barren",
   "advancements.invasioncodered.obtain_cursed_armors.title": "Ich bin so Verflucht",
   "advancements.invasioncodered.obtain_cursed_armors.descr": "Schnapp dir ein komplettes Set verfluchter Rüstung",
@@ -68,7 +68,7 @@
   "subtitles.invasioncodered.stonecutterman_intro": "Steinsägen Mann schreit",
   "subtitles.invasioncodered.stonecutterman_intro_ram": "Steinsägen Mann bereitet sich zum Aufladen vor",
   "subtitles.invasioncodered.stonecutterman_spam": "Steinsägen Mann spamt Attacken",
-  "subtitles.invasioncodered.stonecutterman_attack": "Steinsägen Mann sägen Gerräusche",
+  "subtitles.invasioncodered.stonecutterman_attack": "Steinsägen Mann sägen Geräusche",
   "bossbar.invasioncodered.gashslit_bossbar_first" : "Gashslit",
   "bossbar.invasioncodered.gashslit_bossbar_second" : "der Kaiser",
   "bossbar.invasioncodered.stonecutterman_bossbar" : "Steinsägen Mann"
